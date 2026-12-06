@@ -383,7 +383,7 @@ def main():
             if m.get('hasPage'):
                 build_member(m, lang)
     # /en/ -> /en/home-en/
-    write('en/', '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=home-en/"><link rel="canonical" href="home-en/"><a href="home-en/">English</a>')
+    write('en/', '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=home-en/index.html"><link rel="canonical" href="https://arsinarca.com/en/home-en/"><a href="home-en/index.html">English</a>')
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     for f in ('style.css', 'site.js'):
         shutil.copy2(os.path.join(ROOT, 'src', f), os.path.join(OUT, 'assets', f))

@@ -1,5 +1,15 @@
 // Art in a Box — μενού κινητού και γκαλερί (slider)
 document.addEventListener('DOMContentLoaded', () => {
+  // Όταν ανοίγει τοπικά (διπλό κλικ, file://), οι σύνδεσμοι σε φάκελο δείχνουν στο index.html του.
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href]').forEach((a) => {
+      const h = a.getAttribute('href');
+      if (/^[a-z]+:/i.test(h) || h.startsWith('#')) return;
+      const [path, hash] = h.split('#');
+      if (path === '' || path.endsWith('/')) a.setAttribute('href', path + 'index.html' + (hash ? '#' + hash : ''));
+      else if (path === '.' || path === './') a.setAttribute('href', 'index.html' + (hash ? '#' + hash : ''));
+    });
+  }
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.getElementById('nav');
   if (toggle && nav) {
