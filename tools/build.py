@@ -49,8 +49,18 @@ HERO = {
     'contact': '2021/11/footer-hero-big.jpg',
 }
 LOGO = '2025/02/cropped-logo-e1740239877154.jpg'
-GROUPS = {'artinabox': {'el': 'Art in a Box', 'en': 'Art in a Box'},
+GROUPS = {'artinabox': {'el': 'Art in a Box / Ars in Arca', 'en': 'Art in a Box / Ars in Arca'},
           'xaraktiki': {'el': 'Ομάδα Χαρακτικής', 'en': 'Printmaking Group'}}
+# ιστορικό ονομάτων της ομάδας (data/group.yaml)
+NAMES = load(os.path.join(DATA, 'group.yaml'))['names']
+
+
+def group_name(year):
+    """Το όνομα της ομάδας τη συγκεκριμένη χρονιά (Art in a Box ως το 2026, Ars in Arca από το 2027)."""
+    for n in NAMES:
+        if n['from'] <= int(year) <= (n.get('until') or 9999):
+            return n['name']
+    return NAMES[-1]['name']
 T = {
     'el': {'menu': ['Αρχική', 'Σχετικά με Εμάς', 'Η Ψυχή της Ομάδας', 'Μέλη Ομάδας', 'Δράσεις'], 'more': 'Περισσότερα',
            'skip': 'Μετάβαση στο περιεχόμενο', 'site': 'ArsInArca', 'footer': 'Art in a Box gr',
@@ -228,7 +238,8 @@ def sec_blocks(s, lang):
 
 
 def chips(e, lang):
-    return ''.join('<span class="chip">%s</span>' % E(GROUPS[g][lang]) for g in e.get('groups') or [] if g in GROUPS)
+    lab = lambda g: group_name(e['year']) if g == 'artinabox' else GROUPS[g][lang]
+    return ''.join('<span class="chip">%s</span>' % E(lab(g)) for g in e.get('groups') or [] if g in GROUPS)
 
 
 def ev_meta(e, lang):

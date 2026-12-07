@@ -1,0 +1,11 @@
+# Η ομάδα και τα ονόματά της ανά περίοδο.
+# Οι εκθέσεις με groups: [artinabox] παίρνουν αυτόματα το όνομα της χρονιάς τους.
+founded: 2020-04
+founder: Ελισσάβετ Διονυσοπούλου
+names:
+- name: Art in a Box
+  from: 2020
+  until: 2026
+- name: Ars in Arca
+  from: 2027          # από το Platforms Project 2027 «Homo Spectacularis — A Symposium»
+  until: null
