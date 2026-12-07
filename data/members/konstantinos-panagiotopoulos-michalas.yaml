@@ -109,8 +109,16 @@ sections:
     src: 2026/09/platforms26/work-konstantinos-panagiotopoulos-michalas.jpg
     title: ''
     html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  - t: work
+    src: 2026/09/platforms26/booth-11.jpg
+    title: ''
+    html: <p>Τραπέζι-χάρτης με αντικείμενα, στο δάπεδο της εγκατάστασης «Χαρτογραφήσεις», Platforms Project 2026.</p>
   en:
   - t: work
     src: 2026/09/platforms26/work-konstantinos-panagiotopoulos-michalas.jpg
     title: ''
     html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
+  - t: work
+    src: 2026/09/platforms26/booth-11.jpg
+    title: ''
+    html: <p>Map table with objects, on the floor of the <em>Mappings</em> installation, Platforms Project 2026.</p>
