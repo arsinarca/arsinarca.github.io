@@ -43,3 +43,18 @@ sections:
       3D Augmented Reality (AR) work</p>
 
       <p>Through digital means and the lens of the refugee condition, the work touches on the refugees’ survival and on the way people make the place they find themselves in their own homeland.</p><p>Drawn from photographs of the period, the refugees’ thirst for life overcomes every hardship, material or immaterial, and becomes a timeless record.</p><p>The floor of the work is a collage of photographs from the ERT S.A. Archive, the Petros Pavlidis Collection and the Hellenic Literary and Historical Archive (ELIA-MIET).</p>'
+- exhibition: 2026-platforms-project-xartografiseis
+  only: v2
+  title:
+    el: Χαρτογραφήσεις · Platforms Project 2026
+    en: Mappings · Platforms Project 2026
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-athanasios-beroutsos.jpg
+    title: Χαρτογραφήσεις (AR)
+    html: '<p>Έργο Επαυξημένης Πραγματικότητας (AR), 2026. Μια ανθρώπινη μορφή ως φωτεινό δίκτυο: οι κόμβοι του είναι τόποι και σταθμοί της βιογραφίας του καλλιτέχνη (Κερατσίνι, Baden, Αθήνα…). Ο επισκέπτης σκάναρε την κάρτα με τον QR κώδικα για να δει το δίκτυο.</p><p><a href="https://beroutsos.gr/ar-viewer/">beroutsos.gr/ar-viewer</a></p>'
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-athanasios-beroutsos.jpg
+    title: Mappings (AR)
+    html: <p>Augmented Reality (AR) work, 2026. A human figure as a glowing network whose nodes are places and moments of the artist’s life (Keratsini, Baden, Athens…). Visitors scanned the QR card to see the network.</p><p><a href="https://beroutsos.gr/ar-viewer/">beroutsos.gr/ar-viewer</a></p>

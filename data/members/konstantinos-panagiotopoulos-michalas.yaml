@@ -13,38 +13,53 @@ page:
 el:
   name: Κωνσταντίνος Παναγιωτόπουλος-Μιχαλάς
   quote: ''
-  bio: |-
-    <p>Ο Κωνσταντίνος Παναγιωτόπουλος-Μιχαλάς γεννήθηκε στις 18 Νοεμβρίου 1975 στην Αθήνα.</p>
+  bio: '<p>Ο Κωνσταντίνος Παναγιωτόπουλος-Μιχαλάς γεννήθηκε στις 18 Νοεμβρίου 1975 στην Αθήνα.</p>
+
     <p>Το 1990 ξεκίνησε την ενασχόλησή του με την ανθοδετική, τη δενδροκομία, την κηποτεχνία και την αρχιτεκτονική κήπων, παρακολουθώντας σεμινάρια στο Κτήμα Συγγρού, στο Μαρούσι. Παράλληλα, φοίτησε για τρία χρόνια σε σχολή κηπουρικής, ολοκληρώνοντας την εκπαίδευσή του στον συγκεκριμένο τομέα.</p>
+
     <p>Το 1997 ξεκίνησε να εργάζεται στο τυπογραφείο Κ. Μιχαλάς Α.Ε., αρχικά ως βοηθός βιβλιοδέτη και στη συνέχεια ως βιβλιοδέτης. Η επαγγελματική του δραστηριότητα στον χώρο της βιβλιοδεσίας διήρκεσε έως το 2003.</p>
+
     <p>Παράλληλα με την επαγγελματική του πορεία, από το 1997 έως το 2000 φοίτησε στη Σχολή Επαγγελματικής Εκπαίδευσης Χαλανδρίου, όπου σπούδασε Γραφιστικές Εφαρμογές.</p>
+
     <p>Από το 2004 έως το 2024 έζησε και δραστηριοποιήθηκε στην Τουρκία, στην Κωνσταντινούπολη και στο Μπόντρουμ, όπου απέκτησε εικοσαετή εμπειρία στον χώρο των αντικερί και της διακόσμησης.</p>
+
     <p>Κατά την παραμονή του στο Μπόντρουμ ξεκίνησε την ενασχόλησή του με τη ζωγραφική. Αρχικά πειραματίστηκε με την ελαιογραφία σε καμβά και στη συνέχεια στράφηκε στα ακρυλικά χρώματα και στην τεχνική του κολάζ. Η επαφή του με διαφορετικά υλικά και τεχνικές αποτέλεσε σημαντικό μέρος της καλλιτεχνικής του αναζήτησης και συνέβαλε στη διαμόρφωση της προσωπικής του εικαστικής έκφρασης.</p>
+
     <p>Από το 2018 συμμετέχει σε ομαδικές εκθέσεις στην Αθήνα, στο πλαίσιο του Platforms Project, παρουσιάζοντας έργα του σε διαφορετικές θεματικές.<br>
-    Το 2026 διευρύνει την καλλιτεχνική του δραστηριότητα, εξερευνώντας τον χώρο της χαρακτικής και της κολαγραφίας και αναζητώντας νέες δυνατότητες έκφρασης μέσα από διαφορετικές τεχνικές και εικαστικά μέσα.</p>
+
+    Το 2026 διευρύνει την καλλιτεχνική του δραστηριότητα, εξερευνώντας τον χώρο της χαρακτικής και της κολαγραφίας και αναζητώντας νέες δυνατότητες έκφρασης μέσα από διαφορετικές τεχνικές και εικαστικά μέσα.</p>'
   pageTitle: Κωνσταντίνος Παναγιωτόπουλος-Μιχαλάς - Έργα, Εκθέσεις & Συμμετοχές
 en:
   name: Konstantinos Panagiotopoulos-Michalas
   quote: ''
-  bio: |-
-    <p>Konstantinos Panagiotopoulos-Michalas was born on November 18, 1975, in Athens, Greece.</p>
+  bio: '<p>Konstantinos Panagiotopoulos-Michalas was born on November 18, 1975, in Athens, Greece.</p>
+
     <p>In 1990, he began his involvement with floral design, dendrology, horticulture, and garden architecture, attending seminars at the Syngrou Estate in Marousi. At the same time, he attended a horticultural school for three years, completing his training in the field.</p>
+
     <p>In 1997, he began working at the printing company K. Michalas S.A., initially as a bookbinding assistant and later as a bookbinder. His professional activity in the field of bookbinding continued until 2003.</p>
+
     <p>Alongside his professional career, from 1997 to 2000 he attended the School of Vocational Education in Chalandri, where he studied Graphic Design Applications.</p>
+
     <p>From 2004 to 2024, he lived and worked in Turkey, in Istanbul and Bodrum, where he gained twenty years of experience in the fields of antiques and interior decoration.</p>
+
     <p>During his time in Bodrum, he began his engagement with painting. He initially experimented with oil painting on canvas and subsequently turned to acrylic paints and collage techniques. His exploration of different materials and techniques became an important part of his artistic research and contributed to the development of his personal visual expression.</p>
+
     <p>Since 2018, he has participated in group exhibitions in Athens as part of the Platforms Project, presenting his work across different themes.<br>
-    In 2026, he further expands his artistic practice by exploring printmaking and collage, seeking new possibilities of expression through different techniques and visual media.</p>
+
+    In 2026, he further expands his artistic practice by exploring printmaking and collage, seeking new possibilities of expression through different techniques and visual media.</p>'
   pageTitle: Konstantinos Panagiotopoulos-Michalas - Projects, Exhibitions & Participations
 sections:
 - el:
   - t: rich
-    html: |-
-      <p>Συμμετοχές</p>
+    html: '<p>Συμμετοχές</p>
+
       <p>2018 — WE33 by Gallery – Προσωπογραφίες</p>
+
       <p>2019 — WE33 by Artia Gallery – Ο Πύργος της Βαβέλ</p>
+
       <p>2021 — WE33 by Artia Gallery – Urban Multitudes II</p>
-      <p>2023 — The Red Boat Projects – Το Κύμα</p>
+
+      <p>2023 — The Red Boat Projects – Το Κύμα</p>'
   - t: gallery
     items:
     - src: 2026/09/image0.jpeg
@@ -61,12 +76,15 @@ sections:
       caption: ''
   en:
   - t: rich
-    html: |-
-      <p>Participations</p>
+    html: '<p>Participations</p>
+
       <p>2018 — WE33 by Gallery – Portraits</p>
+
       <p>2019 — WE33 by Artia Gallery – The Tower of Babel</p>
+
       <p>2021 — WE33 by Artia Gallery – Urban Multitudes II</p>
-      <p>2023 — The Red Boat Projects – The Wave</p>
+
+      <p>2023 — The Red Boat Projects – The Wave</p>'
   - t: gallery
     items:
     - src: 2026/09/image0.jpeg
@@ -81,3 +99,18 @@ sections:
       caption: ''
     - src: 2026/09/image5.jpeg
       caption: ''
+- exhibition: 2026-platforms-project-xartografiseis
+  only: v2
+  title:
+    el: Χαρτογραφήσεις · Platforms Project 2026
+    en: Mappings · Platforms Project 2026
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-konstantinos-panagiotopoulos-michalas.jpg
+    title: ''
+    html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-konstantinos-panagiotopoulos-michalas.jpg
+    title: ''
+    html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>

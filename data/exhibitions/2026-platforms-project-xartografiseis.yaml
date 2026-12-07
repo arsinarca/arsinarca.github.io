@@ -13,8 +13,8 @@ subtitle:
   el: Platforms Project 2026
   en: Platforms Project 2026
 venue:
-  el: Περίπτερο 40 · Καπνεργοστάσιο της Βουλής των Ελλήνων, Αθήνα
-  en: Booth 40 · Tobacco Factory – Hellenic Parliament, Athens
+  el: Περίπτερο 40 · Καπνεργοστάσιο της Βουλής των Ελλήνων, Λένορμαν 218, Αθήνα
+  en: Booth 40 · Tobacco Factory of the Hellenic Parliament, 218 Lenorman St., Athens
 curator:
   el: Ελισσάβετ Διονυσοπούλου
   en: Elissavet Dionysopoulou
@@ -51,7 +51,48 @@ participants:
 - efi-terzi
 - konstantina-chasiakou
 text:
-  el: |-
-    <p>Στόχος του εγχειρήματος είναι η χαρτογράφηση της καλλιτεχνικής δράσης, όπως αυτή αναπτύσσεται στο πλαίσιο συλλογικών πρωτοβουλιών καλλιτεχνών, οι οποίοι αποφασίζουν να ενώσουν τις δυνάμεις τους αναζητώντας απαντήσεις σε καλλιτεχνικά ερωτήματα, δημιουργώντας τις λεγόμενες «πλατφόρμες».</p>
-  en: |-
-    <p>The objective of the project is to map artistic action as it is produced in the context of collective initiatives by artists who decide to join forces in seeking answers to artistic questions by creating the so-called platforms.</p>
+  el: '<p>Οι «Χαρτογραφήσεις» είναι συλλογική εικαστική εγκατάσταση με άξονα την ψυχογεωγραφία: τη σχέση των δημιουργών με τους χώρους που κατοικούν, διασχίζουν ή κρατούν στη μνήμη τους. Κάθε έργο λειτουργεί ως προσωπικό ίχνος, μια καταγραφή της καθημερινής περιπλάνησης, μιας διαδρομής, ενός τόπου μνήμης ή ενός γενέθλιου τοπίου.</p>
+
+    <p>Τα δισδιάστατα έργα τοποθετήθηκαν ασύμμετρα στον τοίχο, ως σημεία ενός νοητού χάρτη, και τα τρισδιάστατα στο δάπεδο μπροστά του, ως σταθμοί, εμπόδια και τόποι μνήμης. Νήματα, πινέζες και σημειώσεις σε χαρτάκια τα ένωσαν σε έναν τρισδιάστατο χάρτη που δεν δείχνει την πόλη ως γεωμετρία αλλά ως εμπειρία. Η τελική μορφή δεν ήταν προκαθορισμένη: διαμορφώθηκε κατά την τοποθέτηση, μέσα από τη συνάντηση των έργων.</p>
+
+    <p>Η πρόταση αντλεί από την περιπλάνηση (dérive) και τον ψυχογεωγραφικό χάρτη του Γκυ Ντεμπόρ και των Καταστασιακών. Κάποια νήματα έβγαιναν σκόπιμα έξω από το περίπτερο και μικροί «σταθμοί» με σημειώσεις και QR κώδικες απλώνονταν στον χώρο της έκθεσης, καλώντας τους επισκέπτες σε μια δική τους περιπλάνηση.</p>
+
+    <p>Στην εγκατάσταση συμμετείχαν επίσης μαθητές και μαθήτριες των καλλιτεχνικών εργαστηρίων του Δήμου Κερατσινίου–Δραπετσώνας (Γλυπτική, Αθανάσιος Μπερούτσος) και του Δήμου Γαλατσίου (Ζωγραφική και Χαρακτική, Ελισσάβετ Διονυσοπούλου· Κεραμική, Ανδρέας Κατσιλιέρης).</p>'
+  en: '<p><em>Mappings</em> is a collective installation built around psychogeography: the relationship of the artists with the places they live in, cross, or carry in their memory. Each work is a personal trace, a record of a daily wandering, a route, a place of memory or a native landscape.</p>
+
+    <p>Two-dimensional works were placed asymmetrically on the wall, as points on an imaginary map, and three-dimensional works on the floor in front of it, as stations, obstacles and places of memory. Threads, pins and handwritten notes joined them into a three-dimensional map that shows the city not as geometry but as experience. The final form was not fixed in advance: it took shape during installation, through the encounter of the works.</p>
+
+    <p>The proposal draws on Guy Debord and the Situationists: the dérive and the psychogeographic map. Some threads deliberately ran out of the booth, and small “stations” with notes and QR codes spread across the fair, inviting visitors on a wandering of their own.</p>
+
+    <p>Students of the municipal art workshops of Keratsini–Drapetsona (Sculpture, Athanasios Beroutsos) and Galatsi (Painting and Printmaking, Elissavet Dionysopoulou; Ceramics, Andreas Katsilieris) also took part in the installation.</p>'
+gallery:
+- src: 2026/09/platforms26/booth-01.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-02.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-03.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-04.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-05.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-06.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-07.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-08.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-09.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-10.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-11.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-12.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-13.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-14.jpg
+  caption: ''
+- src: 2026/09/platforms26/booth-15.jpg
+  caption: Τρισδιάστατο σχέδιο της εγκατάστασης / 3D plan of the installation

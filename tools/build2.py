@@ -27,7 +27,7 @@ T = {
            'since': 'από', 'proposal': 'πρόταση', 'formerly': 'πρώην Art in a Box', 'participants': 'Συμμετέχουν',
            'participations': 'Διαδρομές', 'allEvents': 'Όλες οι δράσεις', 'website': 'Ιστοσελίδα', 'former': 'Προηγούμενα μέλη',
            'skip': 'Μετάβαση στο περιεχόμενο', 'curator': 'Επιμέλεια', 'more': 'Η ομάδα →', 'next': 'Επόμενος σταθμός',
-           'see': 'Δες την πρόταση →', 'draftNote': 'Πρόταση · σε εξέλιξη', 'founder': 'Ιδρύτρια', 'names': 'Τα ονόματα της ομάδας',
+           'see': 'Δες την πρόταση →', 'draftNote': 'Πρόταση · σε εξέλιξη', 'founder': 'Ιδρύτρια', 'fromShow': 'Από την έκθεση', 'names': 'Τα ονόματα της ομάδας',
            'noWorks': 'Τα έργα έρχονται σύντομα.', 'members': 'Τα μέλη', 'video': 'Βίντεο'},
     'en': {'group': 'The group', 'artists': 'Artists', 'events': 'Events', 'other': 'ΕΛ',
            'lede': 'A city of boxes. Each member a box; each event a route between them.',
@@ -36,7 +36,7 @@ T = {
            'since': 'since', 'proposal': 'proposal', 'formerly': 'formerly Art in a Box', 'participants': 'Participants',
            'participations': 'Routes', 'allEvents': 'All events', 'website': 'Website', 'former': 'Former members',
            'skip': 'Skip to content', 'curator': 'Curated by', 'more': 'The group →', 'next': 'Next station',
-           'see': 'See the proposal →', 'draftNote': 'Proposal · in progress', 'founder': 'Founder', 'names': 'The names of the group',
+           'see': 'See the proposal →', 'draftNote': 'Proposal · in progress', 'founder': 'Founder', 'fromShow': 'From the exhibition', 'names': 'The names of the group',
            'noWorks': 'Works coming soon.', 'members': 'Members', 'video': 'Video'},
 }
 MARK = ('<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 11 15 5l12 6v13l-12 6-12-6z" fill="none" stroke="currentColor" stroke-width="2"/>'
@@ -418,6 +418,9 @@ def build_event(e, lang):
                     img(it['src'], 'l', cur), E(it['title']), img(it['src'], 'm', cur), E(it['title'] or m[lang]['name']),
                     ('<b>%s</b>' % E(it['title'])) if it['title'] else '', E(plain(it['html'])[:200])) for it in s['items'])
                 works.append('<div class="sec-title"><h3><a href="%s">%s</a></h3></div><div class="works">%s</div>' % (rel(apath(m, lang), cur), E(m[lang]['name']), figs))
+    gal = ''.join('<figure class="work"><button type="button" data-full="%s" data-title="%s"><img src="%s" alt="%s" loading="lazy"></button><figcaption>%s</figcaption></figure>' % (
+        img(g['src'], 'l', cur), E(plain(g.get('caption') or '')), img(g['src'], 'm', cur), E(plain(g.get('caption') or ev_title(e, lang))), E(plain(g.get('caption') or '')))
+        for g in e.get('gallery') or [])
     sub = tr(e.get('subtitle'), lang)
     poster = ('<img class="poster" src="%s" alt="">' % img(e['image'], 'l', cur)) if e.get('image') else ''
     body = f'''<div class="wrap">
@@ -429,6 +432,7 @@ def build_event(e, lang):
 {('<section class="block"><div class="prose">%s</div></section>' % strip_links(tr(e.get('text'), lang), cur)) if tr(e.get('text'), lang) else ''}
 {('<section class="block"><h2>%s</h2><div class="people">%s</div></section>' % (t['participants'], ''.join(people))) if people else ''}
 {('<section class="block"><h2>%s</h2>%s</section>' % (t['works'].capitalize(), ''.join(works))) if works else ''}
+{('<section class="block"><h2>%s</h2><div class="works">%s</div></section>' % (t['fromShow'], gal)) if gal else ''}
 </div>
 <dialog class="lb" aria-label="{t['works']}"><button type="button" class="x" aria-label="{t['close']}">×</button><button type="button" class="pv" aria-label="‹">←</button><button type="button" class="nx" aria-label="›">→</button><figure><img alt=""><figcaption></figcaption></figure></dialog>'''
     write(cur, page(lang, cur, ev_title(e, lang) + ' — Ars in Arca', body, 'events', epath(e, other(lang)),

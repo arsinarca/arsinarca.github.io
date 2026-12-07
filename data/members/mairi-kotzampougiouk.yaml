@@ -14,19 +14,22 @@ page:
 el:
   name: Μαίρη Κοτζαμπουγιούκ
   quote: Η τέχνη για την τέχνη και η τέχνη ως όργανο για την κοινωνική λύτρωση
-  bio: |-
-    <p>Γεννημένη το 1980 ζει και εργάζεται στην Αθήνα. Ολοκλήρωσε τις σπουδές της στην Πληροφορική, προγραμματισμό και δίκτυα. Μυήθηκε στη χαρακτική το 2017 και έχει συμμετάσχει σε διάφορες εικαστικές δράσεις της ομάδας από το 2020.<br>
+  bio: '<p>Γεννημένη το 1980 ζει και εργάζεται στην Αθήνα. Ολοκλήρωσε τις σπουδές της στην Πληροφορική, προγραμματισμό και δίκτυα. Μυήθηκε στη χαρακτική το 2017 και έχει συμμετάσχει σε διάφορες εικαστικές δράσεις της ομάδας από το 2020.<br>
+
     Επέλεξε να ασχοληθεί στον ελεύθερο χρόνο της με την Χαρακτική ως μέσο απεικόνισης της σκέψης, της φαντασίας και των συναισθημάτων που ταυτίζονται με την καθημερινότητά της.<br>
+
     Η δουλειά της χαρακτηρίζεται από τη χρήση διαφορετικών υλικών και τεχνικών χάραξης ανάλογα με την εκάστοτε θεματική που καταπιάνεται.<br>
-    Συμπορεύεται με την φιλοσοφία της ομάδας για πράσινη, μη τοξική χαρακτική και γι αυτό την ενδιαφέρει περισσότερο να πειραματίζεται με τεχνικές όπως κολλαγραφία, ξηρή χάραξη, plexiglass, mezzotint κ.α.</p>
+
+    Συμπορεύεται με την φιλοσοφία της ομάδας για πράσινη, μη τοξική χαρακτική και γι αυτό την ενδιαφέρει περισσότερο να πειραματίζεται με τεχνικές όπως κολλαγραφία, ξηρή χάραξη, plexiglass, mezzotint κ.α.</p>'
   pageTitle: Μαίρη Κοτζαμπουγιούκ - Έργα, Εκθέσεις & Συμμετοχές
 en:
   name: Mairi Kotzampougiouk
   quote: It is art for art's sake, and art as an instrument of social salvation".
-  bio: |-
-    <p>Born in 1980, the artist lives and works in Athens. She completed her studies in Informatics, Programming and Networks. She was initiated into engraving in 2017 and she has participated in various artistic actions of the team since 2020. <br>
+  bio: '<p>Born in 1980, the artist lives and works in Athens. She completed her studies in Informatics, Programming and Networks. She was initiated into engraving in 2017 and she has participated in various artistic actions of the team since 2020. <br>
+
     Choosing engraving as a pastime activity was a way of depicting her thoughts, her imagination and her emotions that identify with her daily life. <br>
-    Her work is characterised by the use of different materials and engraving techniques depending on the theme tackled. Her work goes along with the group’ s philosophy of green, non-toxic engraving and she is therefore more interested in experimenting with techniques such as collagraphy, dry etching, plexiglass,mezzotint, etc.</p>
+
+    Her work is characterised by the use of different materials and engraving techniques depending on the theme tackled. Her work goes along with the group’ s philosophy of green, non-toxic engraving and she is therefore more interested in experimenting with techniques such as collagraphy, dry etching, plexiglass,mezzotint, etc.</p>'
   pageTitle: Mairi Kotzampougiouk - Projects, Exhibitions & Participations
 sections:
 - exhibition: 2022-vouli-1922-epiviosi-ensomatosi
@@ -37,30 +40,44 @@ sections:
   - t: work
     src: 2025/03/20220920_184700-scaled.jpg
     title: Αμπού
-    html: |-
-      <p>Έτος δημιουργίας: 2022<br>
+    html: '<p>Έτος δημιουργίας: 2022<br>
+
       Ξηρή χάραξη</p>
+
       <p>Διαστάσεις: 30×35 εκ.</p>
+
       <p>Αμπού..! (Αχού το!)<br>
+
       Το καλωσόρισμα του ο παππού ό,τι απέμεινε από τις παιδικές μου μνήμες, αυτό και το όνομά μου, Μαίρη όχι Μαρία Μαίρη από το χαϊδευτικό του Μύριαμ το Μέρημ που συνηθιζόταν να προσφωνούν την Παναγία. Και για κληρονομιά ένα επώνυμο κοτζαμπουγιούκ από το παρατσούκλι “Κοτζαμπογιούκογλου” (κοτζάμ=μεγάλος, μπουγιουκ=μπουγιόζος, όγλου= ο γιος), ο γιος του μεγαλόσωμου άντρα, καθότις ήταν γεωκτήμονας με μεγάλη περιουσία στην Αττάλεια της Μικράς Ασίας.<br>
+
       Στην πραγματικότητα το επίθετό μας ήταν Χριστοφίδης.<br>
+
       Μία ιστορία που υφαίνεται, μία πορτοκαλιά γεμάτη καρπούς, μία πόρτα χτισμένη πέτρα πέτρα…<br>
-      Μια βαλίτσα εργαλεία και γνώση. φέρανε την καθημερινότητά τους και την προσαρμόσανε, σύμφωνα με τις ανάγκες της εποχής, στις όποιες συνθήκες έπρεπε να επιβιώσουν, με εντιμότητα αξιοπρέπεια και σεβασμό στη Μεγάλη Μάνα Ελλάδα τα μικρά της παιδιά από τη Μικρά Ασία.</p>
+
+      Μια βαλίτσα εργαλεία και γνώση. φέρανε την καθημερινότητά τους και την προσαρμόσανε, σύμφωνα με τις ανάγκες της εποχής, στις όποιες συνθήκες έπρεπε να επιβιώσουν, με εντιμότητα αξιοπρέπεια και σεβασμό στη Μεγάλη Μάνα Ελλάδα τα μικρά της παιδιά από τη Μικρά Ασία.</p>'
   en:
   - t: work
     src: 2025/03/20220920_184700-scaled.jpg
     title: Abu
-    html: |-
-      <p>Title: “Abu..!” (Oh, come on..!)<br>
+    html: '<p>Title: “Abu..!” (Oh, come on..!)<br>
+
       Year of creation: 2022<br>
+
       Dry etching<br>
+
       Dimensions: 30×35 cm</p>
+
       <p>Abu!<br>
+
       The welcome of my grandfather, what is left of my childhood memories, that and my name, Mary, not Maria, Mary, from the affectionate Miriam, the Merim that was used to address the Virgin Mary. And as an inheritance, a surname, Kotzampougiouk, from the nickname “Kotzampougioukoglou”<br>
+
       kotzam=big, mpougiouk=bulky, oglou=son), the son of the bulky man, as he was a landowner with a large estate in Antalya, Asia Minor.<br>
+
       In reality, our surname was Christofides.<br>
+
       A story that is woven, an orange tree full of fruit, a door built stone by stone…<br>
-      A suitcase of tools and knowledge. They brought their daily lives and adapted them, according to the needs of the time, to whatever conditions they had to survive, with honesty, dignity and respect for Great Mother Greece, her little children from Asia Minor.</p>
+
+      A suitcase of tools and knowledge. They brought their daily lives and adapted them, according to the needs of the time, to whatever conditions they had to survive, with honesty, dignity and respect for Great Mother Greece, her little children from Asia Minor.</p>'
 - exhibition: 2024-minas-marathoniou-dromou
   title:
     el: ΜΗΝΑΣ ΜΑΡΑΘΩΝΙΟΥ ΔΡΟΜΟΥ
@@ -69,19 +86,22 @@ sections:
   - t: work
     src: 2025/03/20240927_230048-scaled.jpg
     title: Stay Strong
-    html: |-
-      <p>Έτος δημιουργίας: 2024<br>
+    html: '<p>Έτος δημιουργίας: 2024<br>
+
       Ξηρή χάραξη <br>
-      Διαστάσεις: 30×40 εκ</p>
+
+      Διαστάσεις: 30×40 εκ</p>'
   en:
   - t: work
     src: 2025/03/20240927_230048-scaled.jpg
     title: Stay Strong
-    html: |-
-      <p>Title: “Stay Strong”<br>
+    html: '<p>Title: “Stay Strong”<br>
+
       Year of creation: 2024<br>
+
       Dry etching<br>
-      Dimensions: 30×40 cm</p>
+
+      Dimensions: 30×40 cm</p>'
 - exhibition: 2020-to-profil-tou-egkleismou
   title:
     el: 2020 ΕΟΣ gallery
@@ -90,26 +110,36 @@ sections:
   - t: work
     src: 2025/03/20250302_122916.jpg
     title: Ανατροπή
-    html: |-
-      <p>Έτος δημιουργίας: 2020<br>
+    html: '<p>Έτος δημιουργίας: 2020<br>
+
       Κατασκευή<br>
+
       Διαστάσεις: 13×14×13 εκ.<br>
+
       Ανατροπή! <br>
+
       Τα δεδομένα δεν υφίσταται γίνονται πλέον ζητούμενα και ο χρόνος φλερτάρει προκλητικά με το άγνωστο, το πρωτόγνωρο, το εξωπραγματικό. Εγκλισμός ή Αποκλεισμός;<br>
+
       Απαισιόδοξη Θετικότητα ή Αισιοδοξη Αρνητικότητα; Η μόνη απόδραση είναι με το Νού. Ταξιδεύεις με τον Νού… χωρίς όρια, χωρίς φραγμούς και σύνορα, ενώ ο χρόνος μετρά αντίστροφα.. <br>
-      Άραγε Αρχίζει η Τελειώνει;</p>
+
+      Άραγε Αρχίζει η Τελειώνει;</p>'
   en:
   - t: work
     src: 2025/03/20250302_122916.jpg
     title: Overturn
-    html: |-
-      <p>Title: “Overturn”<br>
+    html: '<p>Title: “Overturn”<br>
+
       Year of creation: 2020<br>
+
       Construction<br>
+
       Dimensions: 13×14×13 cm</p>
+
       <p>The data no longer exist are now sought after and time flirts provocatively with the unknown, the unprecedented, the unreal. Inclination or Exclusion?<br>
+
       Pessimistic Positivity or Optimistic Negativity? The only escape is with the Mind. You can travel with the Mind… without limits, without barriers and borders, while time counts down..<br>
-      Does it Begin or End?</p>
+
+      Does it Begin or End?</p>'
 - exhibition: 2023-cheap-art
   title:
     el: CheapArt – 2023
@@ -118,152 +148,200 @@ sections:
   - t: gallery
     items:
     - src: 2025/03/20250302_132534.jpg
-      caption: |-
-        <p><strong>Σ' αγαπώ (Μου επιτρέπεις;)</strong><br>
+      caption: '<p><strong>Σ'' αγαπώ (Μου επιτρέπεις;)</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Ξηρή χάραξη <br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20231208_205150.jpg
-      caption: |-
-        <p><strong>Έρωτας ή τίποτα</strong><br>
+      caption: '<p><strong>Έρωτας ή τίποτα</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Λινόλεουμ<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20250302_132504.jpg
-      caption: |-
-        <p><strong>Ποιός είσαι;</strong><br>
+      caption: '<p><strong>Ποιός είσαι;</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Λινόλεουμ<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20250302_132636.jpg
-      caption: |-
-        <p><strong>Greece mind the G.A.P. (Greek Art Projects)</strong><br>
+      caption: '<p><strong>Greece mind the G.A.P. (Greek Art Projects)</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20250302_132630.jpg
-      caption: |-
-        <p><strong>Ας μην το κρύβουμε, διψάμε για ουρανό</strong><br>
+      caption: '<p><strong>Ας μην το κρύβουμε, διψάμε για ουρανό</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20250302_132618.jpg
-      caption: |-
-        <p><strong>Υποβρύχιος Ήλιος</strong><br>
+      caption: '<p><strong>Υποβρύχιος Ήλιος</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20231213_184802.jpg
-      caption: |-
-        <p><strong>Όρα το μέλλον</strong><br>
+      caption: '<p><strong>Όρα το μέλλον</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20250302_132609.jpg
-      caption: |-
-        <p><strong>Ανάμεσα στην μέρα και τη νύχτα</strong><br>
+      caption: '<p><strong>Ανάμεσα στην μέρα και τη νύχτα</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20250302_132601.jpg
-      caption: |-
-        <p><strong>Γλυκό Κυδώνι</strong><br>
+      caption: '<p><strong>Γλυκό Κυδώνι</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20250302_132554.jpg
-      caption: |-
-        <p><strong>Αττάρ</strong><br>
+      caption: '<p><strong>Αττάρ</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20250302_132542.jpg
-      caption: |-
-        <p><strong>Επέτειος</strong><br>
+      caption: '<p><strong>Επέτειος</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20250302_132513.jpg
-      caption: |-
-        <p><strong>Πριν η πρώτη αστραπή έρθει</strong><br>
+      caption: '<p><strong>Πριν η πρώτη αστραπή έρθει</strong><br>
+
         Έτος δημιουργίας: 2023<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
   en:
   - t: gallery
     items:
     - src: 2025/03/20250302_132534.jpg
-      caption: |-
-        <p><strong>I Love you (Will You Allow Me?)</strong><br>
+      caption: '<p><strong>I Love you (Will You Allow Me?)</strong><br>
+
         Year of Creation: 2023<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20231208_205150.jpg
-      caption: |-
-        <p><strong>Love or Nothing</strong><br>
+      caption: '<p><strong>Love or Nothing</strong><br>
+
         Year of Creation: 2023<br>
+
         Linoleum<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20250302_132504.jpg
-      caption: |-
-        <p><strong>Who are you?</strong><br>
+      caption: '<p><strong>Who are you?</strong><br>
+
         Year of Creation: 2023<br>
+
         Linoleum<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20250302_132636.jpg
-      caption: |-
-        <p><strong>Greece mind the G.A.P. (Greek Art Projects)</strong><br>
+      caption: '<p><strong>Greece mind the G.A.P. (Greek Art Projects)</strong><br>
+
         Year of Creation: 2023<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20250302_132630.jpg
-      caption: |-
-        <p><strong>Let's not hide it, we're thirsty for heaven</strong><br>
+      caption: '<p><strong>Let''s not hide it, we''re thirsty for heaven</strong><br>
+
         Year of Creation: 2023<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20250302_132618.jpg
-      caption: |-
-        <p><strong>Underwater Sun</strong><br>
+      caption: '<p><strong>Underwater Sun</strong><br>
+
         Year of Creation: 2023<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20231213_184802.jpg
-      caption: |-
-        <p><strong>Envision the Future</strong><br>
+      caption: '<p><strong>Envision the Future</strong><br>
+
         Year of Creation: 2023<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20250302_132609.jpg
-      caption: |-
-        <p><strong>Between Day and Night</strong><br>
+      caption: '<p><strong>Between Day and Night</strong><br>
+
         Year of Creation: 2023<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20250302_132601.jpg
-      caption: |-
-        <p><strong>Quince spoon dessert</strong><br>
+      caption: '<p><strong>Quince spoon dessert</strong><br>
+
         Year of Creation: 2023<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20250302_132554.jpg
-      caption: |-
-        <p><strong>Attar</strong><br>
+      caption: '<p><strong>Attar</strong><br>
+
         Year of Creation: 2023<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20250302_132542.jpg
-      caption: |-
-        <p><strong>Anniversary</strong><br>
+      caption: '<p><strong>Anniversary</strong><br>
+
         Year of Creation: 2023<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20250302_132513.jpg
-      caption: |-
-        <p><strong>Before the first lightning strikes</strong><br>
+      caption: '<p><strong>Before the first lightning strikes</strong><br>
+
         Year of Creation: 2023<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
 - exhibition: 2024-cheap-art
   title:
     el: CheapArt – 2024
@@ -272,149 +350,212 @@ sections:
   - t: gallery
     items:
     - src: 2025/03/20241213_194824.jpg
-      caption: |-
-        <p><strong>Αστυνομία</strong><br>
+      caption: '<p><strong>Αστυνομία</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Λινόλεουμ <br>
-        Διαστάσεις: 18×20 εκ.</p>
+
+        Διαστάσεις: 18×20 εκ.</p>'
     - src: 2025/03/20241213_194917-scaled.jpg
-      caption: |-
-        <p><strong>Σκέψεις που δεν μπορείς να ελέγξεις</strong><br>
+      caption: '<p><strong>Σκέψεις που δεν μπορείς να ελέγξεις</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Λινόλεουμ <br>
-        Διαστάσεις: 18×18 εκ.</p>
+
+        Διαστάσεις: 18×18 εκ.</p>'
     - src: 2025/03/20241213_194929-scaled.jpg
-      caption: |-
-        <p><strong>Μύδια ή Media</strong><br>
+      caption: '<p><strong>Μύδια ή Media</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Λινόλεουμ <br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20241213_194921.jpg
-      caption: |-
-        <p><strong>Αλυσοδεμένη Αγάπη</strong><br>
+      caption: '<p><strong>Αλυσοδεμένη Αγάπη</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Λινόλεουμ <br>
-        Διαστάσεις: 13×21 εκ.</p>
+
+        Διαστάσεις: 13×21 εκ.</p>'
     - src: 2025/03/20241213_194850.jpg
-      caption: |-
-        <p><strong>Μονόπρακτο</strong><br>
+      caption: '<p><strong>Μονόπρακτο</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Λινόλεουμ <br>
-        Διαστάσεις: 20×19 εκ.</p>
+
+        Διαστάσεις: 20×19 εκ.</p>'
     - src: 2025/03/20241213_194908.jpg
-      caption: |-
-        <p><strong>Ghosting</strong><br>
+      caption: '<p><strong>Ghosting</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Ξυλογραφία<br>
-        Διαστάσεις: 22×22 εκ.</p>
+
+        Διαστάσεις: 22×22 εκ.</p>'
     - src: 2025/03/20241213_194904.jpg
-      caption: |-
-        <p><strong>Vocalise</strong><br>
+      caption: '<p><strong>Vocalise</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Ξυλογραφία<br>
-        Διαστάσεις: 11×21 εκ.</p>
+
+        Διαστάσεις: 11×21 εκ.</p>'
     - src: 2025/03/20241213_194828.jpg
-      caption: |-
-        <p><strong>Σιμούργκ</strong><br>
+      caption: '<p><strong>Σιμούργκ</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20241213_194845.jpg
-      caption: |-
-        <p><strong>Όνειρο μέσα σε όνειρο</strong><br>
+      caption: '<p><strong>Όνειρο μέσα σε όνειρο</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Ξηρή χάραξη <br>
-        Διαστάσεις: 17×17 εκ.</p>
+
+        Διαστάσεις: 17×17 εκ.</p>'
     - src: 2025/03/20241213_194859-scaled.jpg
-      caption: |-
-        <p><strong>Μπιρέν</strong><br>
+      caption: '<p><strong>Μπιρέν</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 13×20 εκ.</p>
+
+        Διαστάσεις: 13×20 εκ.</p>'
     - src: 2025/03/20241213_194913-scaled.jpg
-      caption: |-
-        <p><strong>Ο Απόλυτος Έρωτας</strong><br>
+      caption: '<p><strong>Ο Απόλυτος Έρωτας</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Ξηρή χάραξη<br>
-        Διαστάσεις: 13×20 εκ.</p>
+
+        Διαστάσεις: 13×20 εκ.</p>'
     - src: 2025/03/20241212_191025-scaled.jpg
-      caption: |-
-        <p><strong>Παραχαράξεις 500 Ευρώ</strong><br>
+      caption: '<p><strong>Παραχαράξεις 500 Ευρώ</strong><br>
+
         Έτος δημιουργίας: 2024<br>
+
         Όρθιο ξύλο<br>
-        Διαστάσεις: 15×15 εκ.</p>
+
+        Διαστάσεις: 15×15 εκ.</p>'
   en:
   - t: gallery
     items:
     - src: 2025/03/20241213_194824.jpg
-      caption: |-
-        <p><strong>Police</strong><br>
+      caption: '<p><strong>Police</strong><br>
+
         Year of creation: 2024<br>
+
         Linoleum<br>
-        Dimensions: 18×20 cm</p>
+
+        Dimensions: 18×20 cm</p>'
     - src: 2025/03/20241213_194917-scaled.jpg
-      caption: |-
-        <p><strong>Thoughts that you can't control</strong><br>
+      caption: '<p><strong>Thoughts that you can''t control</strong><br>
+
         Year of creation: 2024<br>
+
         Linoleum<br>
-        Dimensions: 18×18 cm</p>
+
+        Dimensions: 18×18 cm</p>'
     - src: 2025/03/20241213_194929-scaled.jpg
-      caption: |-
-        <p><strong>Clams or Media</strong><br>
+      caption: '<p><strong>Clams or Media</strong><br>
+
         Year of creation: 2024<br>
+
         Linoleum<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20241213_194921.jpg
-      caption: |-
-        <p><strong>Chained love</strong><br>
+      caption: '<p><strong>Chained love</strong><br>
+
         Year of creation: 2024<br>
+
         Linoleum<br>
-        Dimensions: 13×21 cm</p>
+
+        Dimensions: 13×21 cm</p>'
     - src: 2025/03/20241213_194850.jpg
-      caption: |-
-        <p><strong>One Act</strong><br>
+      caption: '<p><strong>One Act</strong><br>
+
         Year of creation: 2024<br>
+
         Linoleum<br>
-        Dimensions: 20×19 cm</p>
+
+        Dimensions: 20×19 cm</p>'
     - src: 2025/03/20241213_194908.jpg
-      caption: |-
-        <p><strong>Ghosting</strong><br>
+      caption: '<p><strong>Ghosting</strong><br>
+
         Year of creation: 2024<br>
+
         Woodcut<br>
-        Dimensions: 22×22 cm</p>
+
+        Dimensions: 22×22 cm</p>'
     - src: 2025/03/20241213_194904.jpg
-      caption: |-
-        <p><strong>Vocalise</strong><br>
+      caption: '<p><strong>Vocalise</strong><br>
+
         Year of creation: 2024<br>
+
         Woodcut<br>
-        Dimensions: 11×21 cm</p>
+
+        Dimensions: 11×21 cm</p>'
     - src: 2025/03/20241213_194828.jpg
-      caption: |-
-        <p><strong>Simurk</strong><br>
+      caption: '<p><strong>Simurk</strong><br>
+
         Year of creation: 2024<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20241213_194845.jpg
-      caption: |-
-        <p><strong>Dreams within a dream</strong><br>
+      caption: '<p><strong>Dreams within a dream</strong><br>
+
         Year of creation: 2024<br>
+
         Dry etching<br>
-        Dimensions: 17×17 cm</p>
+
+        Dimensions: 17×17 cm</p>'
     - src: 2025/03/20241213_194859-scaled.jpg
-      caption: |-
-        <p><strong>Biren</strong><br>
+      caption: '<p><strong>Biren</strong><br>
+
         Year of creation: 2024<br>
+
         Dry etching<br>
-        Dimensions: 13×20 cm</p>
+
+        Dimensions: 13×20 cm</p>'
     - src: 2025/03/20241213_194913-scaled.jpg
-      caption: |-
-        <p><strong>The ultimate Love</strong><br>
+      caption: '<p><strong>The ultimate Love</strong><br>
+
         Year of creation: 2024<br>
+
         Dry etching<br>
-        Dimensions: 13×20 cm</p>
+
+        Dimensions: 13×20 cm</p>'
     - src: 2025/03/20241212_191025-scaled.jpg
-      caption: |-
-        <p><strong>Counterfeits 500 Euro</strong><br>
+      caption: '<p><strong>Counterfeits 500 Euro</strong><br>
+
         Year of creation: 2024<br>
+
         Vertical wood<br>
-        Dimensions: 15×15 cm</p>
+
+        Dimensions: 15×15 cm</p>'
+- exhibition: 2026-platforms-project-xartografiseis
+  only: v2
+  title:
+    el: Χαρτογραφήσεις · Platforms Project 2026
+    en: Mappings · Platforms Project 2026
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-mairi-kotzampougiouk.jpg
+    title: ''
+    html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-mairi-kotzampougiouk.jpg
+    title: ''
+    html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>

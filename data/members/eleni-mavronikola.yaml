@@ -448,3 +448,18 @@ sections:
       Dimensions: 35 × 50 cm</p>
 
       <p>Stranger, carrying a wounded past on your back and seeking other homelands, pass through this Gate… break its chains… keep your roots in the Light.</p>'
+- exhibition: 2026-platforms-project-xartografiseis
+  only: v2
+  title:
+    el: Χαρτογραφήσεις · Platforms Project 2026
+    en: Mappings · Platforms Project 2026
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-eleni-mavronikola.jpg
+    title: ''
+    html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-eleni-mavronikola.jpg
+    title: ''
+    html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>

@@ -88,3 +88,18 @@ sections:
       Dimensions: 75 × 67 cm</p>
 
       <p>A refugee’s bundle, tied in haste in a bedsheet: a life being lost, a life beginning, and faith in the mind’s power to build a whole world from a honeycomb.</p>'
+- exhibition: 2026-platforms-project-xartografiseis
+  only: v2
+  title:
+    el: Χαρτογραφήσεις · Platforms Project 2026
+    en: Mappings · Platforms Project 2026
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-elissavet-dionysopoulou.jpg
+    title: ''
+    html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-elissavet-dionysopoulou.jpg
+    title: ''
+    html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
