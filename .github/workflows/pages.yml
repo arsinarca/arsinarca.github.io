@@ -1,0 +1,57 @@
+# Χτίζει και δημοσιεύει το site σε κάθε αλλαγή στο main.
+#   /      -> v1 (πιστό αντίγραφο του παλιού site, docs/)
+#   /v2/   -> v2 (Ars in Arca, η πόλη από κουτιά)
+name: Χτίσιμο & δημοσίευση
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml pillow
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Ενιαίο script της 3D σκηνής (Three.js + app.js)
+        run: |
+          npm install --no-save three@0.170.0 esbuild@0.24
+          npx esbuild src2/app.js --bundle --minify --format=iife --target=es2019 --legal-comments=eof --outfile=src2/app.bundle.js
+      - name: v1 -> docs/
+        run: python tools/build.py
+      - name: v2 -> site-v2/
+        run: python tools/build2.py
+      - name: Συναρμολόγηση
+        run: |
+          mkdir -p _site/v2
+          cp -r docs/. _site/
+          cp -r site-v2/. _site/v2/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
