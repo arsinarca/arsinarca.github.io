@@ -38,6 +38,18 @@
 
 Χρειάζεται Python 3 με `pip install pyyaml pillow`.
 
-## GitHub Pages
+## Δύο εκδοχές
 
-Settings → Pages → *Deploy from a branch* → `main` / `/docs`. Το `docs/CNAME` ορίζει το domain `arsinarca.com`.
+- **v1** (`docs/`, `tools/build.py`, `src/`): πιστό αντίγραφο του παλιού site.
+- **v2** (`site-v2/`, `tools/build2.py`, `src2/`): *Ars in Arca — η πόλη από κουτιά* (3D, Three.js). Τοπικά: διπλό κλικ στο `v2.html`.
+  Η 3D σκηνή είναι το `src2/app.js`· το `src2/app.bundle.js` (μαζί με το Three.js) φτιάχνεται με
+  `npx esbuild src2/app.js --bundle --minify --format=iife --outfile=src2/app.bundle.js` (το GitHub το κάνει μόνο του).
+
+## GitHub (όπως το site της Ψαρρού)
+
+Οργανισμός `arsinarca`, repository `arsinarca.github.io` → https://arsinarca.github.io/ (v1) και /v2/ (v2).
+Σε κάθε push το GitHub Actions χτίζει και δημοσιεύει και τις δύο.
+
+1. Μία φορά: Actions → *set up a workflow yourself* → επικόλληση του `tools/github-pages.yml` → Commit.
+2. Μία φορά: Settings → Pages → Source: **GitHub Actions**.
+3. Από εκεί και πέρα: αλλαγή σε `data/*.yaml` (και από το github.com) → αυτόματη δημοσίευση σε 1–2 λεπτά.

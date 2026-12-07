@@ -1,6 +1,15 @@
-_export/
+# Το υλικό του παλιού WordPress: κρατάμε ΜΟΝΟ τις εικόνες (_export/uploads/),
+# γιατί από αυτές χτίζει το GitHub. Οι αποθηκευμένες σελίδες και τα zip μένουν εκτός.
+_export/*
+!_export/uploads/
 _design/
 __pycache__/
+node_modules/
 *.zip
+*.tar
 .DS_Store
 Thumbs.db
+# παράγονται από το GitHub σε κάθε αλλαγή
+site-v2/
+src2/app.bundle.js
+_site/
