@@ -425,7 +425,6 @@ def build_founder(lang):
   <div class="col">
     <h2 class="display">{E(b[2]['text'])}</h2>
     <div class="rich">{fix_links(b[3]['html'], cur)}</div>
-    <img class="signature" src="{up(b[4]['src'], cur)}" alt="" loading="lazy">
     {block(b[5], cur, lang)}
   </div>
 </section>
