@@ -125,8 +125,16 @@ sections:
     src: 2026/09/platforms26/work-despoina-syregkou.jpg
     title: ''
     html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  - t: work
+    src: 2026/09/platforms26/booth-12.jpg
+    title: ''
+    html: <p>Το φωτισμένο σπίτι, στο δάπεδο της εγκατάστασης «Χαρτογραφήσεις», Platforms Project 2026.</p>
   en:
   - t: work
     src: 2026/09/platforms26/work-despoina-syregkou.jpg
     title: ''
     html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
+  - t: work
+    src: 2026/09/platforms26/booth-12.jpg
+    title: ''
+    html: <p>The lit house, on the floor of the <em>Mappings</em> installation, Platforms Project 2026.</p>
