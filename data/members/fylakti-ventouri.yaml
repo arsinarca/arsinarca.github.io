@@ -1,0 +1,21 @@
+# Μέλος της ομάδας. status: active | past · since/until: χρονιές · photo: διαδρομή στο uploads ή κενό
+slug: fylakti-ventouri
+order: 200
+status: active
+since: 2026
+until: null
+photo: null
+links: []
+website: null
+page: null
+el:
+  name: Φυλακτή Βεντούρη
+  quote: ''
+  bio: ''
+  pageTitle: ''
+en:
+  name: Fylakti Ventouri
+  quote: ''
+  bio: ''
+  pageTitle: ''
+sections: []

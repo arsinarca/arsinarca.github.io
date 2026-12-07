@@ -73,6 +73,8 @@ SOCIAL = {'facebook': 'https://www.facebook.com/groups/4151988291507275/', 'inst
 
 
 def member_path(m, lang):
+    if m.get('status') == 'founder':
+        return PATHS[lang]['founder']
     if m.get('page') and m['page'].get(lang):
         return m['page'][lang]
     return PATHS[lang]['members'] + m['slug'] + '/'
@@ -435,6 +437,8 @@ def build_members(lang):
     for m in MEMBERS:
         d = m[lang]
         href = rel(member_path(m, lang), cur)
+        if m.get('status') == 'founder':
+            continue
         if m.get('status', 'active') != 'active':
             years = '%s–%s' % (m.get('since') or '', m.get('until') or '')
             former.append('<li><a href="%s">%s<span class="fname">%s</span><span class="fyears">%s</span></a></li>'
@@ -606,7 +610,8 @@ def main():
     for lang in LANGS:
         build_home(lang); build_about(lang); build_founder(lang); build_members(lang); build_events(lang)
         for m in MEMBERS:
-            build_member(m, lang)
+            if m.get('status') != 'founder':
+                build_member(m, lang)
         for e in EXS:
             build_event(e, lang)
     write('en/', '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=home-en/index.html"><link rel="canonical" href="https://arsinarca.com/en/home-en/"><a href="home-en/index.html">English</a>')

@@ -1,0 +1,23 @@
+# Ιδρύτρια (status: founder): η σελίδα της είναι η «Η Ψυχή της Ομάδας» (data/pages.yaml → founder)
+slug: elissavet-dionysopoulou
+order: 1
+status: founder
+since: 2020
+until: null
+photo: 2026/09/IMG_20211203_150446_285.webp
+links:
+- https://www.facebook.com/elizabeth.dionyssopoulou
+- https://www.instagram.com/elizabethdionyssopoulou/
+website: null
+page: null
+el:
+  name: Ελισσάβετ Διονυσοπούλου
+  quote: ''
+  bio: ''
+  pageTitle: ''
+en:
+  name: Elissavet Dionysopoulou
+  quote: ''
+  bio: ''
+  pageTitle: ''
+sections: []
