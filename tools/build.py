@@ -1,69 +1,124 @@
-"""Χτίζει το στατικό site του arsinarca.com στον φάκελο docs/ από το data/site.json.
+"""Χτίζει το στατικό site του arsinarca.com στον φάκελο docs/.
 
     python3 tools/build.py
 
-Οι διευθύνσεις (URLs) είναι ίδιες με του παλιού WordPress site, ώστε να μη
-σπάσει κανένας σύνδεσμος. Οι εικόνες μπαίνουν στο docs/wp-content/uploads/.
+Δεδομένα:
+  data/pages.yaml               αρχική, σχετικά, ιδρύτρια
+  data/members/<slug>.yaml      ένα αρχείο ανά μέλος (ενεργό ή προηγούμενο)
+  data/exhibitions/<slug>.yaml  ένα αρχείο ανά έκθεση/δράση
+Εικόνες: _export/uploads/<έτος>/<μήνας>/... -> docs/wp-content/uploads/...
+Βγάζει επίσης το ΕΛΛΕΙΨΕΙΣ.md: τι λείπει ανά μέλος και έκθεση.
 """
-import json, os, re, shutil, html, urllib.parse
+import os, re, glob, shutil, html, urllib.parse, datetime
+import yaml
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'docs')
 SRC_UP = os.path.join(ROOT, '_export', 'uploads')
-SITE = json.load(open(os.path.join(ROOT, 'data', 'site.json'), encoding='utf8'))
+DATA = os.path.join(ROOT, 'data')
 DOMAIN = 'arsinarca.com'
 MAXW = 1920
-
+TODAY = datetime.date.today().isoformat()
 E = html.escape
+LANGS = ('el', 'en')
+
+
+def load(p):
+    return yaml.safe_load(open(p, encoding='utf8'))
+
+
+PAGES = load(os.path.join(DATA, 'pages.yaml'))
+MEMBERS = sorted((load(f) for f in glob.glob(os.path.join(DATA, 'members', '[!_]*.yaml'))), key=lambda m: (m.get('order', 999), m['slug']))
+ALL_EX = [load(f) for f in glob.glob(os.path.join(DATA, 'exhibitions', '[!_]*.yaml'))]
+EXS = sorted((e for e in ALL_EX if not e.get('draft')), key=lambda e: (str(e.get('date') or e['year']), e['slug']), reverse=True)
+EXBY = {e['slug']: e for e in EXS}
+MBY = {m['slug']: m for m in MEMBERS}
 
 # ---------------------------------------------------------------- διαδρομές
 PATHS = {
-    'el': {'home': '', 'about': 'σχετικά-με-εμάς/', 'founder': 'διονυσοπούλου-ελισσάβετ/', 'members': 'μέλη/'},
-    'en': {'home': 'en/home-en/', 'about': 'en/about/', 'founder': 'en/elizabeth-dionyssopoulou/', 'members': 'en/team-members/'},
+    'el': {'home': '', 'about': 'σχετικά-με-εμάς/', 'founder': 'διονυσοπούλου-ελισσάβετ/', 'members': 'μέλη/', 'events': 'δράσεις/'},
+    'en': {'home': 'en/home-en/', 'about': 'en/about/', 'founder': 'en/elizabeth-dionyssopoulou/', 'members': 'en/team-members/', 'events': 'en/events/'},
 }
 HERO = {
     'home': '2025/02/thumbnail.jpg',
     'about': '2026/09/0-02-05-a63ded5087b37a98f4060bf924a2d449fda6835d958eb7c5a30d52c9fbf0231d_71fb5d8e0801bb53-e1788790278770.jpg',
     'founder': '2026/09/0-02-05-a5d7691a701928d1d41c8921de50e784006bff4366b940076292617746d89e83_6ac4ea9d2715c2ad.jpg',
     'members': '2026/09/0-02-05-72df2d65d6abcee42c270b7e5b02f84d4347186a631c5b358d5824a3df5c3eab_40cecbd394707ee4.jpg',
-    'events': '2026/09/FB-cover-2026-teliko-τελικο-scaled.png',
+    'events': '2026/09/cheap-art.jpg',
     'contact': '2021/11/footer-hero-big.jpg',
 }
 LOGO = '2025/02/cropped-logo-e1740239877154.jpg'
+GROUPS = {'artinabox': {'el': 'Art in a Box', 'en': 'Art in a Box'},
+          'xaraktiki': {'el': 'Ομάδα Χαρακτικής', 'en': 'Printmaking Group'}}
 T = {
-    'el': {'menu': ['Αρχική', 'Σχετικά με Εμάς', 'Η Ψυχή της Ομάδας', 'Μέλη Ομάδας'], 'more': 'Περισσότερα',
+    'el': {'menu': ['Αρχική', 'Σχετικά με Εμάς', 'Η Ψυχή της Ομάδας', 'Μέλη Ομάδας', 'Δράσεις'], 'more': 'Περισσότερα',
            'skip': 'Μετάβαση στο περιεχόμενο', 'site': 'ArsInArca', 'footer': 'Art in a Box gr',
            'prev': 'Προηγούμενο', 'next': 'Επόμενο', 'menuBtn': 'Μενού',
-           'desc': 'Ψυχογεωγραφία και Εικαστικές Αναπαραστάσεις του δημόσιου χώρου'},
-    'en': {'menu': ['Home', 'About', 'The Heart of the Team', 'Team Members'], 'more': 'Read More',
+           'desc': 'Ψυχογεωγραφία και Εικαστικές Αναπαραστάσεις του δημόσιου χώρου',
+           'events': 'Δράσεις & Εκθέσεις', 'all': 'Όλες', 'upcoming': 'Προσεχώς', 'allEvents': 'Όλες οι δράσεις',
+           'participants': 'Συμμετέχουν', 'works': 'Έργα', 'curator': 'Επιμέλεια', 'former': 'Προηγούμενα μέλη',
+           'participations': 'Συμμετοχές σε δράσεις της ομάδας',
+           'worksTitle': 'Έργα, Εκθέσεις & Συμμετοχές', 'website': 'Προσωπική ιστοσελίδα'},
+    'en': {'menu': ['Home', 'About', 'The Heart of the Team', 'Team Members', 'Events'], 'more': 'Read More',
            'skip': 'Skip to content', 'site': 'ArsInArca', 'footer': 'Art in a Box gr',
            'prev': 'Previous', 'next': 'Next', 'menuBtn': 'Menu',
-           'desc': 'Psychogeography and Visual Representations of Public Space'},
+           'desc': 'Psychogeography and Visual Representations of Public Space',
+           'events': 'Events & Exhibitions', 'all': 'All', 'upcoming': 'Upcoming', 'allEvents': 'All events',
+           'participants': 'Participants', 'works': 'Works', 'curator': 'Curated by', 'former': 'Former members',
+           'participations': 'Participation in group events',
+           'worksTitle': 'Projects, Exhibitions & Participations', 'website': 'Personal website'},
 }
-MEMBER_SITE = {'elina-kechagiadaki': 'https://ekehayedaki.com/', 'athanasios-beroutsos': 'https://www.beroutsos.gr/',
-               'nikos-lampropoulos': 'https://www.nikosmine.com/'}
 SOCIAL = {'facebook': 'https://www.facebook.com/groups/4151988291507275/', 'instagram': 'https://www.instagram.com/artinabox.gr/'}
+
+
+def member_path(m, lang):
+    if m.get('page') and m['page'].get(lang):
+        return m['page'][lang]
+    return PATHS[lang]['members'] + m['slug'] + '/'
+
+
+def ev_path(e, lang):
+    return PATHS[lang]['events'] + e['slug'] + '/'
+
+
+def tr(d, lang):
+    """Κείμενο στη γλώσσα, αλλιώς στην άλλη γλώσσα."""
+    if not d:
+        return ''
+    if isinstance(d, str):
+        return d
+    return d.get(lang) or d.get('en' if lang == 'el' else 'el') or ''
+
+
+# συμμετοχές: λίστα participants + ενότητες μελών με exhibition
+PART = {e['slug']: list(dict.fromkeys(e.get('participants') or [])) for e in ALL_EX}
+for _m in MEMBERS:
+    for _s in _m.get('sections') or []:
+        _ex = _s.get('exhibition')
+        if _ex in PART and _m['slug'] not in PART[_ex]:
+            PART[_ex].append(_m['slug'])
+
+
+def member_exs(m):
+    return [e for e in EXS if m['slug'] in PART.get(e['slug'], [])]
+
 
 # ------------------------------------------------------------- βοηθητικά
 used_images = set()
 
 
 def up(src, cur):
-    """URL εικόνας από uploads, σχετικό με την τρέχουσα σελίδα."""
     used_images.add(src)
     return rel('wp-content/uploads/' + src, cur)
 
 
 def rel(target, cur):
-    """Σχετικός σύνδεσμος από τη σελίδα cur (π.χ. 'μέλη/') προς target."""
-    depth = cur.count('/')
-    r = '../' * depth + target
+    r = '../' * cur.count('/') + target
     return urllib.parse.quote(r or './', safe='/#?=&.:-_~%')
 
 
 def link(href, cur):
-    """Μετατρέπει έναν σύνδεσμο: τα arsinarca.com γίνονται σχετικά. Επιστρέφει (url, εξωτερικός)."""
     href = html.unescape(href)
     if '@' in href and not href.startswith(('http', 'mailto:')):
         href = 'mailto:' + href
@@ -80,7 +135,7 @@ def fix_links(h, cur):
     def sub(m):
         url, ext = link(m.group(1), cur)
         return 'href="%s"%s' % (E(url), ' target="_blank" rel="noopener"' if ext else '')
-    return re.sub(r'href="([^"]*)"', sub, h)
+    return re.sub(r'href="([^"]*)"', sub, h or '')
 
 
 ICONS = {
@@ -103,12 +158,22 @@ def kind(href):
 
 def social(hrefs, cls='social'):
     out = []
-    for h in hrefs:
+    for h in hrefs or []:
         k = kind(h)
-        url = h if h.startswith('http') or h.startswith('mailto') else ('mailto:' + h if '@' in h else 'https://' + h)
-        out.append('<a class="ic ic-%s" href="%s" target="_blank" rel="noopener" aria-label="%s">%s</a>'
-                   % (k, E(url), k.capitalize(), ICONS[k]))
-    return '<div class="%s">%s</div>' % (cls, ''.join(out))
+        url = h if h.startswith(('http', 'mailto')) else ('mailto:' + h if '@' in h else 'https://' + h)
+        out.append('<a class="ic ic-%s" href="%s" target="_blank" rel="noopener" aria-label="%s">%s</a>' % (k, E(url), k.capitalize(), ICONS[k]))
+    return '<div class="%s">%s</div>' % (cls, ''.join(out)) if out else ''
+
+
+def initials(name):
+    parts = [p for p in re.split(r'[\s\-]+', name) if p]
+    return ''.join(p[0] for p in parts[:2]).upper()
+
+
+def portrait(m, lang, cur, cls='portrait'):
+    if m.get('photo'):
+        return '<img class="%s" src="%s" alt="%s" loading="lazy">' % (cls, up(m['photo'], cur), E(m[lang]['name']))
+    return '<div class="%s initials" aria-hidden="true"><span>%s</span></div>' % (cls, E(initials(m[lang]['name'])))
 
 
 slider_id = [0]
@@ -116,17 +181,14 @@ slider_id = [0]
 
 def gallery(items, cur, lang):
     slider_id[0] += 1
-    sid = 'g%d' % slider_id[0]
     slides = []
     for i, it in enumerate(items):
         cap = '<figcaption>%s</figcaption>' % fix_links(it['caption'], cur) if it.get('caption') else ''
-        slides.append('<figure class="slide"%s><img src="%s" alt="" loading="lazy">%s</figure>'
-                      % ('' if i == 0 else ' hidden', up(it['src'], cur), cap))
-    nums = ''.join('<button type="button" class="dot%s" data-i="%d" aria-label="%d">%d</button>'
-                   % (' on' if i == 0 else '', i, i + 1, i + 1) for i in range(len(items)))
-    return ('<div class="slider" id="%s">%s<div class="slider-nav"><button type="button" class="prev" aria-label="%s">←</button>'
-            '<span class="dots">%s</span><button type="button" class="next" aria-label="%s">→</button></div></div>'
-            % (sid, ''.join(slides), T[lang]['prev'], nums, T[lang]['next']))
+        slides.append('<figure class="slide"%s><img src="%s" alt="" loading="lazy">%s</figure>' % ('' if i == 0 else ' hidden', up(it['src'], cur), cap))
+    nums = ''.join('<button type="button" class="dot%s" data-i="%d" aria-label="%d">%d</button>' % (' on' if i == 0 else '', i, i + 1, i + 1) for i in range(len(items)))
+    nav = ('<div class="slider-nav"><button type="button" class="prev" aria-label="%s">←</button><span class="dots">%s</span>'
+           '<button type="button" class="next" aria-label="%s">→</button></div>' % (T[lang]['prev'], nums, T[lang]['next'])) if len(items) > 1 else ''
+    return '<div class="slider" id="g%d">%s%s</div>' % (slider_id[0], ''.join(slides), nav)
 
 
 def block(b, cur, lang):
@@ -151,30 +213,43 @@ def block(b, cur, lang):
     if t == 'work':
         return ('<article class="work"><figure><img src="%s" alt="%s" loading="lazy"></figure>'
                 '<div class="work-text"><h3>%s</h3><div class="rich">%s</div></div></article>'
-                % (up(b['src'], cur), E(b['title']), E(b['title']), fix_links(b['html'], cur)))
+                % (up(b['src'], cur), E(b['title']), E(b['title']), fix_links(b.get('html', ''), cur)))
     return ''
 
 
 def blocks(bl, cur, lang):
-    return '\n'.join(block(b, cur, lang) for b in bl)
+    return '\n'.join(block(b, cur, lang) for b in bl or [])
 
 
-def member_href(m, lang, cur):
-    if m.get('hasPage'):
-        return rel(m[lang]['path'], cur)
-    if m['slug'] in MEMBER_SITE:
-        return MEMBER_SITE[m['slug']]
-    return rel(PATHS[lang]['members'] + '#' + m['slug'], cur)
+def sec_blocks(s, lang):
+    return s.get(lang) or s.get('en' if lang == 'el' else 'el') or []
+
+
+def chips(e, lang):
+    return ''.join('<span class="chip">%s</span>' % E(GROUPS[g][lang]) for g in e.get('groups') or [] if g in GROUPS)
+
+
+def ev_meta(e, lang):
+    bits = [tr(e.get('dates'), lang), tr(e.get('venue'), lang)]
+    if e.get('curator'):
+        bits.append('%s: %s' % (T[lang]['curator'], tr(e['curator'], lang)))
+    return ' · '.join(E(b) for b in bits if b)
+
+
+def upcoming(e):
+    d = str(e.get('date') or e['year'])
+    return d >= TODAY[:len(d)]
 
 
 # ------------------------------------------------------------- σκελετός
 def page(lang, cur, title, body, active, other, transparent=True, desc=None):
     t = T[lang]
     items = []
-    for i, key in enumerate(['home', 'about', 'founder', 'members']):
+    for i, key in enumerate(['home', 'about', 'founder', 'members', 'events']):
         cls = ' class="current"' if key == active else ''
         if key == 'members':
-            sub = ''.join('<li><a href="%s">%s</a></li>' % (E(member_href(m, lang, cur)), E(m['menu'][lang])) for m in SITE['members'])
+            sub = ''.join('<li><a href="%s">%s</a></li>' % (rel(member_path(m, lang), cur), E(m[lang]['name']))
+                          for m in MEMBERS if m.get('status', 'active') == 'active')
             items.append('<li class="has-sub"><a%s href="%s">%s</a><button type="button" class="sub-toggle" aria-label="%s" aria-expanded="false">▾</button><ul class="sub">%s</ul></li>'
                          % (cls, rel(PATHS[lang]['members'], cur), t['menu'][i], t['menu'][i], sub))
         else:
@@ -230,13 +305,55 @@ def write(path, content):
     open(fp, 'w', encoding='utf8').write(content)
 
 
+def other_lang(lang):
+    return 'en' if lang == 'el' else 'el'
+
+
 # ------------------------------------------------------------- σελίδες
+def ev_cover(e):
+    """Αφίσα της έκθεσης, αλλιώς η πρώτη εικόνα έργου από τα μέλη που συμμετείχαν."""
+    if e.get('image'):
+        return e['image']
+    for slug in PART.get(e['slug'], []):
+        for s in (MBY.get(slug) or {}).get('sections') or []:
+            if s.get('exhibition') == e['slug']:
+                for b in s.get('el') or []:
+                    if b['t'] in ('work', 'img'):
+                        return b['src']
+                    if b['t'] == 'gallery' and b['items']:
+                        return b['items'][0]['src']
+    return None
+
+
+def ev_card(e, lang, cur, big=False):
+    cov = ev_cover(e)
+    img = ('<span class="ev-img" style="background-image:url(\'%s\')"></span>' % up(cov, cur)) if cov else \
+          '<span class="ev-img ev-noimg"><span>%s</span></span>' % E(str(e['year']))
+    soon = '<span class="soon">%s</span>' % T[lang]['upcoming'] if upcoming(e) else ''
+    sub = '<span class="ev-sub">%s</span>' % E(tr(e.get('subtitle'), lang)) if e.get('subtitle') else ''
+    return ('<a class="ev-card%s" href="%s" data-groups="%s">%s<span class="ev-body">%s%s<span class="ev-title">%s</span>'
+            '<span class="ev-meta">%s</span><span class="chips">%s</span></span></a>'
+            % (' big' if big else '', rel(ev_path(e, lang), cur), ' '.join(e.get('groups') or []), img, soon, sub,
+               E(tr(e['title'], lang)), ev_meta(e, lang), chips(e, lang)))
+
+
 def build_home(lang):
     cur = PATHS[lang]['home']
-    b = SITE['pages']['home'][lang]['blocks']
+    b = PAGES['home'][lang]['blocks']
     H = lambda i: E(b[i]['text'])
     R = lambda i: fix_links(b[i]['html'], cur)
-    other = PATHS['en' if lang == 'el' else 'el']['home']
+    other = PATHS[other_lang(lang)]['home']
+    latest = EXS[0] if EXS else None
+    ev = ''
+    if latest:
+        fb = ('<a class="ic ic-facebook ev-fb" href="%s" target="_blank" rel="noopener" aria-label="Facebook">%s</a>' % (E(latest['facebook']), ICONS['facebook'])) if latest.get('facebook') else ''
+        txt = tr(latest.get('text'), lang)
+        ev = f'''<section class="sec pink events">
+  <h2 class="title">{H(14)}</h2><span class="divider"></span>
+  <div class="event-wrap">{ev_card(latest, lang, cur, big=True)}{fb}</div>
+  {('<div class="event-text rich">%s</div>' % fix_links(txt, cur)) if txt else ''}
+  <p class="center"><a class="btn" href="{rel(PATHS[lang]['events'], cur)}">{T[lang]['allEvents']}</a></p>
+</section>'''
     body = f'''
 <section class="home-hero" style="background-image:url('{up(HERO['home'], cur)}')">
   <div class="inner">
@@ -264,11 +381,7 @@ def build_home(lang):
   </div>
   <div class="col"><img src="{up(b[13]['src'], cur)}" alt="" loading="lazy"></div>
 </section>
-<section class="sec pink events">
-  <h2 class="title">{H(14)}</h2><span class="divider"></span>
-  <a class="event-card" href="{E(b[15]['hrefs'][0])}" target="_blank" rel="noopener" style="background-image:url('{up(HERO['events'], cur)}')"><span class="ic ic-facebook">{ICONS['facebook']}</span><span class="sr">Facebook event</span></a>
-  <div class="event-text rich">{R(16)}</div>
-</section>
+{ev}
 <section class="contact" style="background-image:url('{up(HERO['contact'], cur)}')">
   <h2>{H(17)}</h2>
   <div class="rich">{R(18)}</div>
@@ -279,23 +392,20 @@ def build_home(lang):
 
 def build_about(lang):
     cur = PATHS[lang]['about']
-    b = SITE['pages']['about'][lang]['blocks']
-    other = PATHS['en' if lang == 'el' else 'el']['about']
-    rest = blocks(b[4:], cur, lang)
+    b = PAGES['about'][lang]['blocks']
     body = f'''{hero(b[0]['text'], HERO['about'], cur)}
 <section class="sec two">
   <div class="col"><img src="{up(b[1]['src'], cur)}" alt="" loading="lazy"></div>
   <div class="col center"><h2 class="display">{E(b[2]['text'])}</h2></div>
 </section>
 <section class="sec pink"><div class="rich wide">{fix_links(b[3]['html'], cur)}</div></section>
-<section class="sec media">{rest}</section>'''
-    write(cur, page(lang, cur, b[0]['text'], body, 'about', other))
+<section class="sec media">{blocks(b[4:], cur, lang)}</section>'''
+    write(cur, page(lang, cur, b[0]['text'], body, 'about', PATHS[other_lang(lang)]['about']))
 
 
 def build_founder(lang):
     cur = PATHS[lang]['founder']
-    b = SITE['pages']['founder'][lang]['blocks']
-    other = PATHS['en' if lang == 'el' else 'el']['founder']
+    b = PAGES['founder'][lang]['blocks']
     body = f'''{hero(b[0]['text'], HERO['founder'], cur)}
 <section class="sec two">
   <div class="col"><img src="{up(b[1]['src'], cur)}" alt="{E(b[2]['text'])}" loading="lazy"></div>
@@ -307,41 +417,153 @@ def build_founder(lang):
   </div>
 </section>
 <section class="sec narrow">{blocks(b[6:], cur, lang)}</section>'''
-    write(cur, page(lang, cur, b[0]['text'], body, 'founder', other))
+    write(cur, page(lang, cur, b[0]['text'], body, 'founder', PATHS[other_lang(lang)]['founder']))
+
+
+def ex_links(m, lang, cur):
+    exs = member_exs(m)
+    if not exs:
+        return ''
+    return '<ul class="ex-list">%s</ul>' % ''.join(
+        '<li><a href="%s"><span class="y">%s</span> %s</a></li>' % (rel(ev_path(e, lang), cur), e['year'], E(tr(e['title'], lang))) for e in exs)
 
 
 def build_members(lang):
     cur = PATHS[lang]['members']
-    other = PATHS['en' if lang == 'el' else 'el']['members']
     title = T[lang]['menu'][3]
-    rows = []
-    for m in SITE['members']:
+    rows, former = [], []
+    for m in MEMBERS:
         d = m[lang]
-        photo = up(m['photo'], cur) if m['photo'] else up('2021/11/service-3.jpg', cur)
-        more = ''
-        if m.get('hasPage'):
-            more = '<p><a class="btn" href="%s">%s</a></p>' % (E(rel(d['path'], cur)), T[lang]['more'])
-        quote = '<h3 class="mquote">"%s"</h3>' % E(d['quote']) if d['quote'] else ''
-        links = social(m['links']) if m['links'] else ''
+        href = rel(member_path(m, lang), cur)
+        if m.get('status', 'active') != 'active':
+            years = '%s–%s' % (m.get('since') or '', m.get('until') or '')
+            former.append('<li><a href="%s">%s<span class="fname">%s</span><span class="fyears">%s</span></a></li>'
+                          % (href, portrait(m, lang, cur, 'thumb'), E(d['name']), years))
+            continue
+        quote = '<h3 class="mquote">"%s"</h3>' % E(d['quote']) if d.get('quote') else ''
+        bio = '<div class="rich">%s</div>' % fix_links(d.get('bio'), cur) if d.get('bio') else ''
         rows.append(f'''<article class="member" id="{m['slug']}">
-  <figure><img src="{photo}" alt="{E(d['name'])}" loading="lazy"></figure>
-  <div class="mtext"><h2 class="display">{E(d['name'])}</h2>{quote}<div class="rich">{fix_links(d['bio'], cur)}</div>{links}{more}</div>
+  <figure><a href="{href}" tabindex="-1">{portrait(m, lang, cur)}</a></figure>
+  <div class="mtext"><h2 class="display"><a href="{href}">{E(d['name'])}</a></h2>{quote}{bio}{social(m.get('links'))}{ex_links(m, lang, cur)}<p><a class="btn" href="{href}">{T[lang]['more']}</a></p></div>
 </article>''')
-    body = hero(title, HERO['members'], cur) + '<section class="sec members">' + '\n'.join(rows) + '</section>'
-    write(cur, page(lang, cur, title, body, 'members', other))
+    fm = ('<section class="sec former"><h2 class="title">%s</h2><span class="divider"></span><ul class="former-list">%s</ul></section>'
+          % (T[lang]['former'], ''.join(former))) if former else ''
+    body = hero(title, HERO['members'], cur) + '<section class="sec members">' + '\n'.join(rows) + '</section>' + fm
+    write(cur, page(lang, cur, title, body, 'members', PATHS[other_lang(lang)]['members']))
 
 
 def build_member(m, lang):
     d = m[lang]
-    cur = d['path']
-    o = 'en' if lang == 'el' else 'el'
-    other = m[o].get('path', PATHS[o]['members'])
-    title = d.get('pageTitle') or d['name']
+    cur = member_path(m, lang)
+    other = member_path(m, other_lang(lang))
+    title = d.get('pageTitle') or '%s – %s' % (d['name'], T[lang]['worksTitle'])
+    secs = []
+    for s in m.get('sections') or []:
+        head = ''
+        if s.get('exhibition') and s['exhibition'] in EXBY:
+            e = EXBY[s['exhibition']]
+            head = '<h2 class="sec-ex"><a href="%s"><span class="y">%s</span> %s</a></h2><p class="ev-meta">%s</p>' % (
+                rel(ev_path(e, lang), cur), e['year'], E(tr(e['title'], lang)), ev_meta(e, lang))
+        elif s.get('title') and tr(s['title'], lang):
+            head = '<p class="label">%s</p>' % E(tr(s['title'], lang))
+        secs.append('<section class="msec">%s%s</section>' % (head, blocks(sec_blocks(s, lang), cur, lang)))
+    intro = ''
+    if not m.get('sections'):  # χωρίς σελίδα έργων: φωτογραφία και βιογραφικό
+        intro = '<div class="two m-intro"><div class="col">%s</div><div class="col">%s%s%s</div></div>' % (
+            portrait(m, lang, cur), '<h3 class="mquote">"%s"</h3>' % E(d['quote']) if d.get('quote') else '',
+            '<div class="rich">%s</div>' % fix_links(d.get('bio'), cur) if d.get('bio') else '', social(m.get('links')))
+    site = '<p><a class="btn" href="%s" target="_blank" rel="noopener">%s</a></p>' % (E(m['website']), T[lang]['website']) if m.get('website') else ''
+    parts = '<section class="msec"><h2 class="sec-ex">%s</h2>%s</section>' % (T[lang]['participations'], ex_links(m, lang, cur)) if member_exs(m) else ''
     body = f'''<section class="sec member-page">
 <h1 class="ptitle">{E(title)}</h1>
-{blocks(d['blocks'], cur, lang)}
+{intro}
+{''.join(secs)}
+{parts}
+{site}
 </section>'''
     write(cur, page(lang, cur, d['name'], body, 'members', other, transparent=False))
+
+
+def build_events(lang):
+    cur = PATHS[lang]['events']
+    t = T[lang]
+    years, out = [], []
+    for e in EXS:
+        if e['year'] not in years:
+            if years:
+                out.append('</div>')
+            years.append(e['year'])
+            out.append('<h2 class="year">%s</h2><div class="ev-grid">' % e['year'])
+        out.append(ev_card(e, lang, cur))
+    if years:
+        out.append('</div>')
+    filt = '<div class="filters" role="group"><button type="button" class="on" data-f="">%s</button>%s</div>' % (
+        t['all'], ''.join('<button type="button" data-f="%s">%s</button>' % (g, E(v[lang])) for g, v in GROUPS.items()))
+    body = hero(t['events'], HERO['events'], cur) + '<section class="sec events-list">%s%s</section>' % (filt, ''.join(out))
+    write(cur, page(lang, cur, t['events'], body, 'events', PATHS[other_lang(lang)]['events']))
+
+
+def build_event(e, lang):
+    cur = ev_path(e, lang)
+    t = T[lang]
+    people, works = [], []
+    for slug in PART.get(e['slug'], []):
+        m = MBY.get(slug)
+        if not m:
+            continue
+        href = rel(member_path(m, lang), cur)
+        people.append('<li><a href="%s">%s<span>%s</span></a></li>' % (href, portrait(m, lang, cur, 'thumb'), E(m[lang]['name'])))
+        for s in m.get('sections') or []:
+            if s.get('exhibition') == e['slug']:
+                works.append('<section class="msec"><h3 class="by"><a href="%s">%s</a></h3>%s</section>' % (href, E(m[lang]['name']), blocks(sec_blocks(s, lang), cur, lang)))
+    img = '<figure class="ev-poster"><img src="%s" alt="" loading="lazy"></figure>' % up(e['image'], cur) if e.get('image') else ''
+    fb = social([e['facebook']]) if e.get('facebook') else ''
+    sub = '<p class="ev-sub">%s</p>' % E(tr(e.get('subtitle'), lang)) if e.get('subtitle') else ''
+    txt = tr(e.get('text'), lang)
+    text = '<div class="rich">%s</div>' % fix_links(txt, cur) if txt else ''
+    gal = gallery(e['gallery'], cur, lang) if e.get('gallery') else ''
+    ppl = ('<h2 class="sec-ex">%s</h2><ul class="people">%s</ul>' % (t['participants'], ''.join(people))) if people else ''
+    wks = ('<h2 class="sec-ex">%s</h2>' % t['works'] + ''.join(works)) if works else ''
+    body = f'''<section class="sec event-page">
+<p class="crumb"><a href="{rel(PATHS[lang]['events'], cur)}">← {t['events']}</a></p>
+{sub}<h1 class="ptitle">{E(tr(e['title'], lang))}</h1>
+<p class="ev-meta">{ev_meta(e, lang)}</p><div class="chips">{chips(e, lang)}</div>
+{img}{text}{fb}{gal}
+{ppl}
+{wks}
+</section>'''
+    write(cur, page(lang, cur, tr(e['title'], lang), body, 'events', ev_path(e, other_lang(lang)), transparent=False))
+
+
+# ------------------------------------------------------------- ελλείψεις
+def report():
+    L = ['# Ελλείψεις υλικού', '', 'Παράγεται αυτόματα από το `tools/build.py` (%s).' % TODAY, '', '## Μέλη', '']
+    for m in MEMBERS:
+        if m.get('status', 'active') != 'active':
+            continue
+        miss = []
+        if not m.get('photo'): miss.append('φωτογραφία')
+        if not m['el'].get('bio'): miss.append('βιογραφικό (ελ)')
+        if not m['en'].get('bio'): miss.append('βιογραφικό (en)')
+        if not m.get('sections'): miss.append('έργα')
+        if not member_exs(m): miss.append('καμία καταγεγραμμένη συμμετοχή σε δράση')
+        if miss:
+            L.append('- **%s**: %s' % (m['el']['name'], ', '.join(miss)))
+    L += ['', '## Εκθέσεις / δράσεις', '']
+    for e in sorted(ALL_EX, key=lambda e: str(e.get('date') or e['year']), reverse=True):
+        miss = []
+        if e.get('draft'): miss.append('ΠΡΟΧΕΙΡΟ (δεν δημοσιεύεται)')
+        for k, lab in (('venue', 'χώρος'), ('text', 'κείμενο')):
+            for lg in LANGS:
+                if not (e.get(k) or {}).get(lg):
+                    miss.append('%s (%s)' % (lab, lg))
+        if not e.get('date'): miss.append('ακριβής ημερομηνία')
+        if not e.get('image'): miss.append('αφίσα/φωτογραφία')
+        noworks = [MBY[s]['el']['name'] for s in PART.get(e['slug'], []) if s in MBY and not any(x.get('exhibition') == e['slug'] for x in MBY[s].get('sections') or [])]
+        if noworks: miss.append('χωρίς έργα: ' + ', '.join(noworks))
+        if not PART.get(e['slug']): miss.append('λίστα συμμετεχόντων')
+        L.append('- **%s %s**: %s' % (e['year'], tr(e['title'], 'el'), '; '.join(miss) if miss else 'πλήρες ✓'))
+    open(os.path.join(ROOT, 'ΕΛΛΕΙΨΕΙΣ.md'), 'w', encoding='utf8').write('\n'.join(L) + '\n')
 
 
 # ------------------------------------------------------------- εικόνες
@@ -351,38 +573,42 @@ def copy_images():
         s = os.path.join(SRC_UP, src)
         d = os.path.join(OUT, 'wp-content', 'uploads', src)
         if not os.path.exists(s):
-            print('ΛΕΙΠΕΙ', src); continue
+            print('ΛΕΙΠΕΙ ΕΙΚΟΝΑ:', src); continue
         if os.path.exists(d) and os.path.getmtime(d) >= os.path.getmtime(s):
             continue
         os.makedirs(os.path.dirname(d), exist_ok=True)
         ext = src.lower().rsplit('.', 1)[-1]
-        if ext in ('jpg', 'jpeg', 'png', 'webp'):
+        if ext in ('jpg', 'jpeg', 'png', 'webp') and Image.open(s).width > MAXW:
             im = Image.open(s)
-            if im.width > MAXW:
-                im.thumbnail((MAXW, MAXW * 4))
-                if ext in ('jpg', 'jpeg'):
-                    im.convert('RGB').save(d, quality=82, optimize=True, progressive=True)
-                else:
-                    im.save(d, optimize=True)
+            im.thumbnail((MAXW, MAXW * 4))
+            if ext in ('jpg', 'jpeg'):
+                im.convert('RGB').save(d, quality=82, optimize=True, progressive=True)
             else:
-                shutil.copy2(s, d)
+                im.save(d, optimize=True)
         else:
             shutil.copy2(s, d)
         n += 1
-    print('εικόνες/αρχεία:', len(used_images), '(νέα', n, ')')
+    print('εικόνες/αρχεία:', len(used_images), '(ενημερώθηκαν', n, ')')
 
 
-# ------------------------------------------------------------- κύριο
+def clean_pages():
+    """Σβήνει τις παλιές σελίδες (όχι τις εικόνες) ώστε να μη μένουν ορφανές."""
+    for r, _, fs in os.walk(OUT):
+        if os.sep + 'wp-content' in r:
+            continue
+        for f in fs:
+            if f == 'index.html':
+                os.remove(os.path.join(r, f))
+
+
 def main():
-    # ονόματα στο μενού (όπως στο παλιό μενού)
-    for m in SITE['members']:
-        m['menu'] = {'el': m['el']['name'], 'en': m['en']['name']}
-    for lang in ('el', 'en'):
-        build_home(lang); build_about(lang); build_founder(lang); build_members(lang)
-        for m in SITE['members']:
-            if m.get('hasPage'):
-                build_member(m, lang)
-    # /en/ -> /en/home-en/
+    clean_pages()
+    for lang in LANGS:
+        build_home(lang); build_about(lang); build_founder(lang); build_members(lang); build_events(lang)
+        for m in MEMBERS:
+            build_member(m, lang)
+        for e in EXS:
+            build_event(e, lang)
     write('en/', '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=home-en/index.html"><link rel="canonical" href="https://arsinarca.com/en/home-en/"><a href="home-en/index.html">English</a>')
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     for f in ('style.css', 'site.js'):
@@ -390,7 +616,9 @@ def main():
     open(os.path.join(OUT, 'CNAME'), 'w').write(DOMAIN + '\n')
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     copy_images()
-    print('σελίδες:', len([1 for r, _, fs in os.walk(OUT) for f in fs if f == 'index.html']))
+    report()
+    print('σελίδες:', len([1 for r, _, fs in os.walk(OUT) for f in fs if f == 'index.html']),
+          '· μέλη:', len(MEMBERS), '· εκθέσεις:', len(EXS), '(+%d πρόχειρες)' % (len(ALL_EX) - len(EXS)))
 
 
 if __name__ == '__main__':

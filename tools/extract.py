@@ -22,6 +22,10 @@ def local(url):
 def clean_html(node):
     node = BeautifulSoup(str(node), 'lxml')
     body = node.body or node
+    # γραμμές που το WordPress χωρίζει με <div>/<h*>: κράτα την αλλαγή γραμμής
+    for t in body.find_all(['div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6']):
+        if t.get_text(strip=True):
+            t.insert_after(node.new_tag('br'))
     for t in body.find_all(True):
         if t.name not in KEEP:
             t.unwrap()
@@ -32,12 +36,44 @@ def clean_html(node):
                 t['href'] = href
     h = ''.join(str(c) for c in body.contents)
     h = h.replace('\xa0', ' ')
-    h = re.sub(r'<p>\s*</p>', '', h)
-    h = re.sub(r'\s+\n', '\n', h).strip()
-    # κείμενο χωρίς <p>: τύλιξέ το
-    if h and not h.startswith('<p') and not h.startswith('<ul') and not h.startswith('<ol'):
-        h = '<p>' + h + '</p>'
-    return h
+    h = re.sub(r'<br/?>', '<br>', h)
+    h = re.sub(r'(\s*<br>\s*){2,}', '</p><p>', h)          # διπλή αλλαγή = νέα παράγραφος
+    h = re.sub(r'(<p>)\s*<br>|<br>\s*(</p>)', r'\1\2', h)    # όχι <br> στην αρχή/τέλος παραγράφου
+    h = re.sub(r'<br>\s*(<p>|<ul>|<ol>)', r'\1', h)
+    h = re.sub(r'(</p>|</ul>|</ol>)\s*<br>', r'\1', h)
+    h = re.sub(r'<br>\s*$', '', h.strip())
+    return normalize(h)
+
+
+INLINE = {'a', 'strong', 'b', 'em', 'i', 'br'}
+
+
+def normalize(h):
+    """Σωστές παράγραφοι: κείμενο έξω από <p> τυλίγεται, άδειες <p> φεύγουν."""
+    body = BeautifulSoup('<div>' + h + '</div>', 'lxml').div
+    out, run = [], []
+
+    def flush():
+        txt = ''.join(str(x) for x in run).strip()
+        txt = re.sub(r'^(<br/?>\s*)+|(\s*<br/?>)+$', '', txt)
+        if BeautifulSoup(txt, 'lxml').get_text(strip=True):
+            out.append('<p>' + txt + '</p>')
+        run.clear()
+
+    for c in list(body.contents):
+        if isinstance(c, NavigableString) or c.name in INLINE:
+            run.append(c)
+        else:
+            flush()
+            if c.name == 'p':
+                inner = re.sub(r'^(<br/?>\s*)+|(\s*<br/?>)+$', '', c.decode_contents().strip())
+                if BeautifulSoup(inner, 'lxml').get_text(strip=True):
+                    out.append('<p>' + inner + '</p>')
+            elif c.get_text(strip=True):
+                out.append(str(c))
+    flush()
+    h = '\n'.join(out).replace('<br/>', '<br>')
+    return re.sub(r'[ \t]+\n', '\n', h).strip()
 
 
 def text(node):
@@ -218,7 +254,7 @@ for lang, home, about, soul, team in [
             rec[lang]['pageTitle'] = member_page.title
             rec[lang]['path'] = page.replace('__', '/') + '/'
 
-os.makedirs(os.path.join(ROOT, 'data'), exist_ok=True)
-json.dump(site, open(os.path.join(ROOT, 'data', 'site.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+pass
+json.dump(site, open(os.path.join(ROOT, '_export', 'site.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 for m in site['members']:
     print(m['slug'], '|', m['el']['name'], '|', m['en']['name'], '|', len(m['el'].get('blocks', [])), len(m['en'].get('blocks', [])), '| links', len(m['links']), '| photo', bool(m['photo']))

@@ -1,0 +1,39 @@
+# ΠΡΟΤΥΠΟ ΝΕΑΣ ΕΚΘΕΣΗΣ / ΔΡΑΣΗΣ
+# Αντέγραψε αυτό το αρχείο με όνομα  <έτος>-<λατινικό-όνομα>.yaml  (π.χ. 2027-platforms-project.yaml)
+# Αρχεία που ξεκινούν με _ αγνοούνται από το build.
+
+slug: 2027-platforms-project          # ίδιο με το όνομα του αρχείου, γίνεται η διεύθυνση: /δράσεις/2027-platforms-project/
+year: 2027
+date: '2027-09-16'                     # για ταξινόμηση· αρκεί και '2027-09'
+draft: true                            # true = δεν δημοσιεύεται ακόμα (σβήσ' το όταν είναι έτοιμη)
+series: platforms                      # προαιρετικό: platforms για τις συμμετοχές στο Platforms Project
+dates:
+  el: 16 – 19 Σεπτεμβρίου 2027
+  en: 16 – 19 September 2027
+title:
+  el: Τίτλος της έκθεσης
+  en: Exhibition title
+subtitle:                              # προαιρετικό
+  el: Platforms Project 2027
+  en: Platforms Project 2027
+venue:
+  el: Χώρος, Πόλη
+  en: Venue, City
+curator:                               # προαιρετικό
+  el: Ελισσάβετ Διονυσοπούλου
+  en: Elissavet Dionysopoulou
+groups: [artinabox]                    # artinabox και/ή xaraktiki (Ομάδα Χαρακτικής)
+image: 2027/09/afisa.jpg               # αφίσα, μέσα στο _export/uploads/· αν λείπει, μπαίνει αυτόματα ένα έργο
+facebook: https://www.facebook.com/events/...   # προαιρετικό
+text:
+  el: |-
+    <p>Κείμενο για την έκθεση.</p>
+  en: |-
+    <p>Text about the exhibition.</p>
+participants:                          # τα slug των μελών (= ονόματα αρχείων στο data/members/)
+- eleni-mavronikola
+- aundrea-bell
+gallery:                               # προαιρετικό: φωτογραφίες από την έκθεση
+- src: 2027/09/egkainia-1.jpg
+  caption: ''
+# Τα έργα κάθε μέλους μπαίνουν στο αρχείο του μέλους, σε ενότητα με  exhibition: 2027-platforms-project

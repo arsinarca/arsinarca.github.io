@@ -1,0 +1,309 @@
+# Σταθερές σελίδες: αρχική, σχετικά, ιδρύτρια
+home:
+  el:
+    title: ArsInArca
+    blocks:
+    - t: h
+      level: 1
+      text: Art in a box
+    - t: h
+      level: 4
+      text: Ars In Arca
+    - t: rich
+      html: <p>Ψυχογεωγραφία και Εικαστικές Αναπαραστάσεις του δημόσιου χώρου</p>
+    - t: button
+      text: Μάθετε Περισσότερα
+      href: |-
+        https://arsinarca.com/%cf%83%cf%87%ce%b5%cf%84%ce%b9%ce%ba%ce%ac-%ce%bc%ce%b5-%ce%b5%ce%bc%ce%ac%cf%82/
+    - t: h
+      level: 2
+      text: Η φιλοσοφία μας
+    - t: rich
+      html: |-
+        <p>Πιστεύουμε ότι η τέχνη δεν κατοικεί μόνο στα μουσεία, στις γκαλερί ή στους εκθεσιακούς χώρους.</p>
+        <p>Κατοικεί στον δρόμο που διασχίζουμε καθημερινά. Στη γειτονιά μας. Στις μικρές λεπτομέρειες που συνήθως προσπερνάμε. Στις προσωπικές μας διαδρομές, στις μνήμες, στις συναντήσεις και στις σιωπές της πόλης.</p>
+        <p>Το Art in a Box γεννήθηκε από την ανάγκη να ξαναδούμε τον κόσμο όταν όλα γύρω μας είχαν σταματήσει. Από τότε συνεχίζει να αναζητά τρόπους με τους οποίους η καλλιτεχνική δημιουργία μπορεί να μετατρέψει την καθημερινότητα σε εμπειρία, την παρατήρηση σε αφήγηση και τον δημόσιο χώρο σε τόπο διαλόγου.</p>
+        <p>Αντιλαμβανόμαστε την Ψυχογεωγραφία όχι μόνο ως ερευνητική μέθοδο αλλά και ως στάση ζωής. Περπατάμε, παρατηρούμε, συλλέγουμε εικόνες, λέξεις, αντικείμενα και εμπειρίες. Δημιουργούμε νέες αφηγήσεις εκεί όπου οι περισσότεροι βλέπουν απλώς μια καθημερινή διαδρομή.</p>
+        <p>Πιστεύουμε ότι κάθε άνθρωπος μπορεί να γίνει δημιουργός. Ότι κάθε πόλη κρύβει αμέτρητες ιστορίες. Ότι κάθε τόπος διαθέτει μια αόρατη πολιτιστική μνήμη, η οποία αποκαλύπτεται όταν του αφιερώσουμε χρόνο, φαντασία και βλέμμα.</p>
+        <p>Η τέχνη δεν είναι πολυτέλεια. Είναι τρόπος να κατανοούμε τον κόσμο.</p>
+        <p>Η πόλη δεν είναι μόνο το σκηνικό της ζωής μας. Είναι συνομιλητής μας.</p>
+        <p>Η δημιουργία δεν είναι προνόμιο λίγων. Είναι δυνατότητα όλων.</p>
+        <p>Το Art in a Box είναι μια ανοιχτή κοινότητα ανθρώπων που επιλέγουν να βλέπουν διαφορετικά, να δημιουργούν συλλογικά και να μοιράζονται τις προσωπικές τους ψυχογεωγραφικές διαδρομές.</p>
+        <p>Γιατί κάτω από την επιφάνεια κάθε πόλης υπάρχει ένας αθέατος κόσμος.</p>
+        <p>Και η τέχνη είναι ένας από τους πιο όμορφους τρόπους να τον ανακαλύψουμε.</p>
+    - t: h
+      level: 4
+      text: “Η δημιουργία δεν είναι προνόμιο λίγων. Είναι δυνατότητα όλων.”
+    - t: img
+      src: 2026/09/IMG_20211203_150446_285.webp
+    - t: rich
+      html: <p>Ελισσάβετ Διονυσοπούλου – Ιδρύτρια</p>
+    - t: rich
+      html: <p>ΣΧΕΤΙΚΑ ΜΕ ΕΜΑΣ</p>
+    - t: h
+      level: 4
+      text: |-
+        Το σκεπτικό και η φιλοσοφία του εγχειρήματος είναι, η καθημερινή επαφή με την τέχνη σε κάθε μορφή της
+    - t: rich
+      html: |-
+        <p>Η Ομάδα δημιουργήθηκε τον Απρίλιο του 2020, σε καθεστώς καραντίνας, λόγω πανδημίας, από την εικαστικό καλλιτέχνη Ελισσάβετ Διονυσοπούλου.</p>
+        <p>Το σκεπτικό και η φιλοσοφία του εγχειρήματος είναι, η καθημερινή επαφή με την τέχνη σε κάθε μορφή της.</p>
+        <p>Συγκεκριμένα, μέσα από καθημερινές λεκτικές “ασκήσεις” η εικαστικός, παρακινεί τα μέλη της ομάδας, να διευρύνουν το οπτικό τους πεδίο και αλλάζοντας οπτική, να δουν την καθημερινότητά τους μέσα από μια εικαστική αναγωγή.</p>
+        <p>Με βοηθό το κινητό που όλοι μας διαθέτουμε, προσπαθούμε να προσαρμόσουμε μέσα από ένα εννοιολογικό πλαίσιο, το κάθε πράγμα που πιθανά να ταιριάζει ως καταγραφή, στο ερώτημα της κάθε άσκησης.</p>
+        <p>Ως τώρα, μετρά 3 εικαστικές δράσεις σε γκαλερί, 1 συμμετοχή σε έκθεση της Βιβλιοθήκης της Βουλής και μια εικαστική δράση στις παράλληλες εκδηλώσεις για τον Μαραθώνιο δρόμο του 2024, σε εμπορικά καταστήματα της Ν. Μάκρης.</p>
+        <p>Δημιουργώντας έργα Ζωγραφικής, Χαρακτικής, Φωτογραφίας και Γλυπτικής, η ομάδα που ως ζωντανός οργανισμός αριθμεί πολλά μέλη, από διάφορους εικαστικούς και μη, χώρους, είναι πάντα ευαισθητοποιημένη στην σύγχρονη Ελληνική πραγματικότητα, την οποία αντιλαμβάνεται μέσα από το πρίσμα της Τέχνης, σε κάθε ευκαιρία!</p>
+        <p>Πρόκειται για μια ανοιχτή ομάδα με προφίλ σε Μέσα Κοινωνικής Δικτύωσης, με Δημόσια χρήση, ώστε να μπορεί ο κάθε ένας να αλληλεπιδρά τόσο με την καταγραφή των μελών, όσο και με πιθανά δικές του καταγραφές στις ασκήσεις.</p>
+    - t: button
+      text: Μάθετε Περισσότερα
+      href: |-
+        https://arsinarca.com/%cf%83%cf%87%ce%b5%cf%84%ce%b9%ce%ba%ce%ac-%ce%bc%ce%b5-%ce%b5%ce%bc%ce%ac%cf%82/
+    - t: img
+      src: 2026/09/654421468_10234728009364513_3393173034929821949_n.jpg
+    - t: h
+      level: 2
+      text: Events
+    - t: links
+      hrefs:
+      - |-
+        https://www.facebook.com/events/2137883056799916/?acontext=%7B%22event_action_history%22%3A%5B%7B%22mechanism%22%3A%22your_upcoming_events_unit%22%2C%22surface%22%3A%22bookmark%22%7D%5D%2C%22ref_notif_type%22%3Anull%7D
+    - t: rich
+      html: |-
+        <p>Στόχος του εγχειρήματος είναι η χαρτογράφηση της καλλιτεχνικής δράσης, όπως αυτή αναπτύσσεται στο πλαίσιο συλλογικών πρωτοβουλιών καλλιτεχνών, οι οποίοι αποφασίζουν να ενώσουν τις δυνάμεις τους αναζητώντας απαντήσεις σε καλλιτεχνικά ερωτήματα, δημιουργώντας τις λεγόμενες «πλατφόρμες».</p>
+    - t: h
+      level: 1
+      text: Επικοινωνήστε μαζί μας
+    - t: rich
+      html: <p>Ακολουθήστε μας</p>
+    - t: links
+      hrefs:
+      - https://www.facebook.com/groups/4151988291507275/
+      - https://www.instagram.com/artinabox.gr/
+  en:
+    title: ArsInArca
+    blocks:
+    - t: h
+      level: 1
+      text: Art in a box
+    - t: h
+      level: 4
+      text: Ars In Arca
+    - t: rich
+      html: <p>Psychogeography and Visual Representations of Public Space</p>
+    - t: button
+      text: Learn More
+      href: https://arsinarca.com/en/about/
+    - t: h
+      level: 2
+      text: Who we are
+    - t: rich
+      html: |-
+        <p>We believe that art does not exist only in museums, galleries, or exhibition spaces.</p>
+        <p>It exists in the streets we walk through every day. In our neighbourhoods. In the small details we often overlook. In our personal journeys, our memories, our encounters, and the silences of the city.</p>
+        <p><strong>Art in a Box</strong> was born from the need to rediscover the world at a moment when everything around us had come to a standstill. Since then, it has continued to explore the ways in which artistic creation can transform everyday life into experience, observation into narrative, and public space into a place of dialogue.</p>
+        <p>We approach <strong>Psychogeography</strong> not only as a research method, but also as a way of experiencing life. We walk, observe, collect images, words, objects, and memories. We create new narratives in places where others may see only ordinary, familiar routes.</p>
+        <p>We believe that every person can become a creator. That every city holds countless stories. That every place carries an invisible cultural memory, revealed when we dedicate time, imagination, and attention to truly seeing it.</p>
+        <p>Art is not a luxury. It is a way of understanding the world.</p>
+        <p>The city is not merely the setting of our lives. It is our interlocutor.</p>
+        <p>Creation is not the privilege of a few. It is a possibility open to everyone.</p>
+        <p><strong>Art in a Box</strong> is an open community of people who choose to see differently, create collectively, and share their own visual psychogeographical journeys.</p>
+        <p>Because beneath the surface of every city lies an unseen world.</p>
+        <p>And art is one of the most beautiful ways to discover it.</p>
+    - t: h
+      level: 4
+      text: “Art is not a luxury. It is a way of understanding the world.”
+    - t: img
+      src: 2026/09/IMG_20211203_150446_285.webp
+    - t: rich
+      html: <p>Elissavet Dionysopoulou</p>
+    - t: rich
+      html: <p>ABOUT US</p>
+    - t: h
+      level: 4
+      text: The project is based on the idea of maintaining a daily connection with art in all its forms.
+    - t: rich
+      html: |-
+        <p>The group was founded in April 2020, during the COVID-19 lockdown, by visual artist Elisavet Dionysopoulou.</p>
+        <p>The project is based on the idea of maintaining a daily connection with art in all its forms.</p>
+        <p>Through a series of daily verbal “exercises,” the artist encourages members to broaden their visual awareness and, by shifting their perspective, to experience their everyday surroundings through an artistic lens.</p>
+        <p>Using the mobile phone we all carry with us, participants are invited to observe and record aspects of their everyday lives that may respond to the theme of each exercise, reinterpreting them within a conceptual and artistic framework.</p>
+        <p>To date, the group has presented three artistic projects in galleries, participated in an exhibition at the Library of the Hellenic Parliament, and taken part in an artistic event held as part of the 2024 Marathon parallel events, with works displayed in shop windows in Nea Makri.</p>
+        <p>Working across Painting, Printmaking, Photography and Sculpting, the group functions as a living, evolving organism, bringing together members from a wide range of artistic and non-artistic backgrounds. It remains deeply engaged with contemporary Greek reality, approaching it through the lens of art and responding creatively whenever the opportunity arises.</p>
+        <p>Art in a Box is an open group with a public presence on social media, allowing anyone to engage with the visual responses created by its members and, potentially, to participate by contributing their own interpretations to the exercises.</p>
+    - t: button
+      text: Find Out More
+      href: https://arsinarca.com/en/about/
+    - t: img
+      src: 2026/09/654421468_10234728009364513_3393173034929821949_n-1.jpg
+    - t: h
+      level: 2
+      text: Events
+    - t: links
+      hrefs:
+      - |-
+        https://www.facebook.com/events/2137883056799916/?acontext=%7B%22event_action_history%22%3A%5B%7B%22mechanism%22%3A%22your_upcoming_events_unit%22%2C%22surface%22%3A%22bookmark%22%7D%5D%2C%22ref_notif_type%22%3Anull%7D
+    - t: rich
+      html: |-
+        <p>The objective of the project is to map artistic action as it is produced in the context of collective initiatives by artists who decide to join forces in seeking answers to artistic questions by creating the so-called platforms.</p>
+    - t: h
+      level: 1
+      text: Connect with us
+    - t: rich
+      html: <p>Follow us at</p>
+    - t: links
+      hrefs:
+      - https://www.facebook.com/groups/4151988291507275/
+      - https://www.instagram.com/artinabox.gr/
+about:
+  el:
+    title: Σχετικά με Εμάς
+    blocks:
+    - t: h
+      level: 1
+      text: Σχετικά με Εμάς
+    - t: img
+      src: 2026/09/cheap-art.jpg
+    - t: h
+      level: 4
+      text: Η ομάδα του "Art in a box"
+    - t: rich
+      html: |-
+        <p>Το κυρίαρχο θέμα της ομάδας αφορά τη σχέση μας με την πόλη. <br>
+        Το Αστικό τοπίο είναι το σπίτι μας, είναι οι εσωτερικές μας προβολές, οι ιστορίες που ζήσαμε, το παρόν και το όραμά μας για το μέλλον. Είναι και η σχέση μας μαζί του, γι’ αυτό επιθυμούμε να είναι καλαίσθητο, προσιτό, ευμετάβλητο και ζωντανό από κάθε άποψη. Η περίοδος της Πανδημίας μάς έδωσε την ευκαιρία να συστηθούμε μαζί του από την αρχή…! <br>
+        Ο χρόνος άρχισε να μετρά από τον Μάρτιο του 2020,…αλλιώς. <br>
+        Τον Απρίλιο του 2020, η Καραντίνα, με ώθησε να χρησιμοποιήσω την διαδικτυακή επικοινωνία και σημειολογικά να της δώσω το όνομα Art in a box – Ars in Arca. Τέχνη στο κουτί. Με ένα “κουτί” που σημαίνει τόσα πολλά! Σκοπός της ομάδας ήταν και είναι, η δυνατότητα της Τέχνης να υπερβαίνει κάθε όριο και να βρίσκει επιβιωτικές λύσεις για τις ανάγκες των προβλημάτων των ανθρώπων. Η Τέχνη άλλωστε πάντα βρίσκει τον τρόπο!<br>
+        Με επιρροές από την φιλοσοφία του Σουρεαλισμού, της Εννοιολογικής Τέχνης, του Μπάουχαους, του νέο Νταντά και της Ψυχογεωγραφίας των Καταστασιακών και του Ντεμπόρ, δημιούργησα ένα εικαστικό “παιχνίδι” θησαυρού που έμελλε τελικά να γίνει για να μείνει!<br>
+        Η ομάδα ξεκίνησε με περίπου 50 άτομα και η πρώτη μας έκθεση είχε τίτλο “Το προφίλ του Εγκλεισμού”. Η έκθεση έγινε την αίθουσα τέχνης “Ηώς” τον Αύγουστο του 2020 και τα έργα δημιουργήθηκαν μέσα από το πρίσμα της Arte Povera ή Τέχνη της Ανακύκλωσης, όπου ο κάθε συμμετέχων έπρεπε να χρησιμοποιήσει καθημερινά υλικά που μπορούσε να βρει στο σπίτι του, και να τους δώσει μια νέα εικαστική δυνατότητα. <br>
+        Να προσθέσω εδώ, την πολύ σημαντική δυνατότητα που μάς έδωσε το διαδίκτυο, καθώς ο κοινός μας τόπος κατέλυε τις χιλιομετρικές ή και άλλες αποστάσεις!</p>
+    - t: video
+      src: |-
+        2026/09/0-02-05-37ca61b7829c3a4bb1c9e8af2544606212af32b40d1fdf775f40f7e117bc4d5d_f27164ff99529108.mp4
+    - t: img
+      src: 2026/09/Ηώς-2020.jpg
+  en:
+    title: About
+    blocks:
+    - t: h
+      level: 1
+      text: About us
+    - t: img
+      src: 2026/09/cheap-art.jpg
+    - t: h
+      level: 4
+      text: The "Art in a box" team
+    - t: rich
+      html: |-
+        <p>The central theme of the group is our relationship with the city.</p>
+        <p>The urban landscape is our home. It embodies our inner projections, the stories we have lived, our present, and our vision of the future. It also reflects our relationship with the city itself—which is why we want it to be beautiful, accessible, ever-changing, and alive in every sense. The period of the pandemic gave us the opportunity to rediscover it from the beginning.</p>
+        <p>Time began to be measured differently from March 2020 onward.</p>
+        <p>In April 2020, during lockdown, I turned to online communication and gave the project the symbolic name <em>Art in a Box – Ars in Arca</em>. Art in a box. A “box” that can signify so many things. The purpose of the group was, and remains, to explore the ability of art to transcend every boundary and to find creative ways of responding to the challenges and needs of human life. After all, art always finds a way.</p>
+        <p>Influenced by the philosophies of Surrealism, Conceptual Art, the Bauhaus, Neo-Dada, and the psychogeography of the Situationists and Guy Debord, I created a visual “treasure hunt”—an artistic game that was ultimately destined to become something lasting.</p>
+        <p>The group began with approximately 50 participants, and our first exhibition was titled <em>The Profile of Confinement</em>. Held at the Eos Art Gallery in August 2020, the exhibition was created through the lens of Arte Povera, or the “Art of Recycling,” with each participant asked to use everyday materials found at home and give them a new artistic potential.</p>
+        <p>I would also like to emphasize the very important opportunity the internet gave us: our shared virtual space dissolved geographical—and other—distances, allowing us to connect and create together regardless of where we were.</p>
+    - t: video
+      src: |-
+        2026/09/0-02-05-37ca61b7829c3a4bb1c9e8af2544606212af32b40d1fdf775f40f7e117bc4d5d_f27164ff99529108.mp4
+    - t: img
+      src: 2026/09/Ηώς-2020.jpg
+founder:
+  el:
+    title: Διονυσοπούλου Ελισσάβετ
+    blocks:
+    - t: h
+      level: 1
+      text: Η Ψυχή της Ομάδας
+    - t: img
+      src: 2026/09/IMG_20211203_150446_285.webp
+    - t: h
+      level: 4
+      text: Διονυσοπούλου Ελισσάβετ
+    - t: rich
+      html: |-
+        <p>Κάθε φορά που δημιουργώ ένα έργο, είναι σαν να ζω μέσα σε μια κατάσταση άπειρων δυνατοτήτων.</p>
+        <p>Ο χρόνος και ο χώρος εξαφανίζονται όπως αντίστοιχα εξαφανίζομαι κι εγώ.</p>
+        <p>Χάνεται η υλική μου υπόσταση και υπάρχει μόνο η ενέργεια των αισθήσεων και των συναισθήσεων.</p>
+        <p>Μοιάζει σαν ένα ερωτικό παιχνίδι ή ένα ταξίδι σε άλλες διαστάσεις.</p>
+        <p>Η διαδικασία δεν μένει στα στενά όρια της τεχνικής, αλλά γίνεται μια αδιάκοπη συνομιλία με τον εαυτό μου, ένας διάλογος που με οδηγεί στα βάθη της ανθρώπινης εμπειρίας.</p>
+        <p>Μέσα από την δουλειά μου αναζητώ την σύνδεση του παρελθόντος με το παρόν, της φιλοσοφίας με την πράξη, της αλήθειας με την ψευδαίσθηση.</p>
+        <p>Και μέσα από αυτό, νιώθω πως ανακαλύπτω ξανά και ξανά τον εαυτό μου.</p>
+        <p>Γιατί, τέχνη για εμένα δεν είναι αυτό που κάνουμε αλλά αυτό που είμαστε</p>
+    - t: img
+      src: 2026/09/signature.png
+    - t: links
+      hrefs:
+      - https://www.facebook.com/elizabeth.dionyssopoulou
+      - https://www.instagram.com/elizabethdionyssopoulou/
+    - t: h
+      level: 5
+      text: Βιογραφικό
+    - t: rich
+      html: |-
+        <p>Η Ελισσάβετ Διονυσοπούλου γεννήθηκε στην Αθήνα όπου ζει και εργάζεται. Σπούδασε Ζωγραφική και Χαρακτική στην Ανωτάτη Σχολή Καλών Τεχνών Αθηνών. Έκανε Μεταπτυχιακή Ειδίκευση στο ΕΚΠΑ στον τομέα “Στρατηγικές της Αειφόρου Ανάπτυξης στην Τοπική Αυτοδιοίκηση” και συνεχίζει τις σπουδές της ως Υποψήφια Διδάκτωρ στο Πάντειο Πανεπιστήμιο με αντικείμενο έρευνας την Ανάπτυξη της Τοπικής Αυτοδιοίκησης και της Περιφέρειας μέσα από την Τέχνη και την Ψυχογεωγραφία.</p>
+        <p>Έχει παρουσιάσει την δουλειά της σε 5 ατομικές και εκατοντάδες ομαδικές εκθέσεις, στην Ελλάδα και το εξωτερικό. Είναι ενεργό και αιρετό μέλος του Επιμελητηρίου Εικαστικών Τεχνών Ελλάδος. Στο παρελθόν έχει υπάρξει αιρετό μέλος και στην Ένωση Ελλήνων Χαρακτών.</p>
+        <p>Από το 1999 διδάσκει Εικαστικά μαθήματα (Ζωγραφική, Χαρακτική και Αγιογραφία) σε παιδιά και ενήλικες, στην Διεύθυνση Πολιτισμού και Αθλητισμού της Τοπικής Αυτοδιοίκησης Γαλατσίου.</p>
+        <p>Έργα της βρίσκονται σε ιδιωτικές συλλογές και Μουσεία στην Ελλάδα και το εξωτερικό.</p>
+    - t: h
+      level: 5
+      text: Έργα
+    - t: gallery
+      items:
+      - src: 2026/09/Ελί-Σαββέτ-μικτή-τεχνική-2022.jpg
+        caption: ''
+      - src: 2026/09/ταξείδι-βαθυτυπία-2-μήτρες.jpg
+        caption: ''
+      - src: 2026/09/Savet.jpg
+        caption: ''
+      - src: 2026/09/εννέα-όγδοα.jpg
+        caption: ''
+      - src: 2026/09/misunderstood.jpg
+        caption: ''
+  en:
+    title: Elizabeth Dionyssopoulou
+    blocks:
+    - t: h
+      level: 1
+      text: The heart of the team
+    - t: img
+      src: 2026/09/IMG_20211203_150446_285.webp
+    - t: h
+      level: 4
+      text: Dionyssopoulou Elizabeth
+    - t: rich
+      html: |-
+        <p>Every time I create a work, it feels as though I am living within a state of infinite possibilities.</p>
+        <p>Time and space disappear, and so do I.</p>
+        <p>My physical presence dissolves, leaving only the energy of the senses and emotions.</p>
+        <p>It feels like an erotic game, or a journey into other dimensions.</p>
+        <p>The process extends far beyond the confines of technique; it becomes an ongoing conversation with myself, a dialogue that leads me deep into the human experience.</p>
+        <p>Through my work, I seek to connect the past with the present, philosophy with practice, truth with illusion.</p>
+        <p>And through this process, I feel that I rediscover myself, again and again.</p>
+        <p>Because, for me, art is not what we do, but what we are.</p>
+    - t: img
+      src: 2026/09/signature.png
+    - t: links
+      hrefs:
+      - https://www.facebook.com/elizabeth.dionyssopoulou
+      - https://www.instagram.com/elizabethdionyssopoulou/
+    - t: h
+      level: 5
+      text: Biography
+    - t: rich
+      html: |-
+        <p>Elissavet Dionysopoulou was born in Athens, where she lives and works. She studied Painting and Printmaking at the Athens School of Fine Arts. She completed a postgraduate specialization at the National and Kapodistrian University of Athens (NKUA) in the field of “Strategies for Sustainable Development in Local Government” and is continuing her studies as a PhD candidate at Panteion University, with her research focusing on the development of Local Government and the Region through Art and Psychogeography.</p>
+        <p>She has presented her work in 5 solo exhibitions and hundreds of group exhibitions in Greece and abroad. She is an active and elected member of the Chamber of Fine Arts of Greece. In the past, she has also served as an elected member of the Association of Greek Printmakers.</p>
+        <p>Since 1999, she has been teaching Visual Arts (Painting, Printmaking and Byzantine Iconography) to children and adults, at the Directorate of Culture and Sports of the Municipality of Galatsi.</p>
+        <p>Her works are held in private collections and museums in Greece and abroad.</p>
+    - t: h
+      level: 5
+      text: Works
+    - t: gallery
+      items:
+      - src: 2026/09/Ελί-Σαββέτ-μικτή-τεχνική-2022.jpg
+        caption: ''
+      - src: 2026/09/ταξείδι-βαθυτυπία-2-μήτρες.jpg
+        caption: ''
+      - src: 2026/09/Savet.jpg
+        caption: ''
+      - src: 2026/09/εννέα-όγδοα.jpg
+        caption: ''
+      - src: 2026/09/misunderstood.jpg
+        caption: ''

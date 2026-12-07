@@ -52,3 +52,24 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+// φίλτρο δράσεων (Art in a Box / Ομάδα Χαρακτικής)
+document.addEventListener('DOMContentLoaded', () => {
+  const bar = document.querySelector('.filters');
+  if (!bar) return;
+  bar.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    bar.querySelectorAll('button').forEach((x) => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('.ev-grid').forEach((g) => {
+      let any = false;
+      g.querySelectorAll('.ev-card').forEach((c) => {
+        const show = !f || c.dataset.groups.split(' ').includes(f);
+        c.hidden = !show; any = any || show;
+      });
+      g.hidden = !any;
+      g.previousElementSibling.hidden = !any;
+    });
+  });
+});

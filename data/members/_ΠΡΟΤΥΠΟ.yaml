@@ -1,0 +1,41 @@
+# ΠΡΟΤΥΠΟ ΝΕΟΥ ΜΕΛΟΥΣ
+# Αντέγραψε αυτό το αρχείο με όνομα  <λατινικό-όνομα>.yaml  (π.χ. giorgos-papadopoulos.yaml)
+# Όταν ένα μέλος αποχωρεί: status: past και until: <χρονιά>. Μένει στο αρχείο των δράσεων.
+
+slug: giorgos-papadopoulos             # ίδιο με το όνομα του αρχείου
+order: 200                             # σειρά στη σελίδα μελών (μικρότερο = πιο πάνω)
+status: active                         # active | past
+since: 2027
+until: null
+photo: null                            # π.χ. 2027/09/papadopoulos.jpg — αν λείπει, μπαίνουν τα αρχικά
+links:                                 # instagram, facebook, email
+- https://www.instagram.com/...
+website: null                          # προσωπική ιστοσελίδα
+el:
+  name: Γιώργος Παπαδόπουλος
+  quote: ''                            # προαιρετική φράση/μότο
+  bio: |-
+    <p>Βιογραφικό.</p>
+en:
+  name: Giorgos Papadopoulos
+  quote: ''
+  bio: |-
+    <p>Biography.</p>
+sections:                              # έργα· μία ενότητα ανά έκθεση
+- exhibition: 2027-platforms-project   # σύνδεση με την έκθεση (όνομα αρχείου της)
+  el:
+  - t: work
+    src: 2027/09/ergo-1.jpg
+    title: Τίτλος έργου
+    html: |-
+      <p>Έτος δημιουργίας: 2027<br>
+      Τεχνική<br>
+      Διαστάσεις: 30×40 εκ.</p>
+  en:
+  - t: work
+    src: 2027/09/ergo-1.jpg
+    title: Work title
+    html: |-
+      <p>Year: 2027<br>
+      Technique<br>
+      Dimensions: 30×40 cm</p>

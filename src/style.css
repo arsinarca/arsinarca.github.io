@@ -190,3 +190,64 @@ body.solid .sub-toggle{color:var(--text)}
   .fmenu{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- δράσεις / εκθέσεις ---------- */
+.center{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-block;font-size:12px;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(198,18,116,.1);color:var(--btn)}
+.soon{display:inline-block;align-self:flex-start;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--accent);padding:5px 10px;border-radius:3px}
+.ev-meta{font-size:14px;color:#6B7280;margin:0 0 12px}
+.ev-sub{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--accent);margin:0 0 6px}
+.ev-card{display:flex;flex-direction:column;background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(15,23,42,.08);transition:box-shadow .2s,transform .2s}
+.ev-card:hover{color:var(--text);box-shadow:0 8px 24px rgba(15,23,42,.12);transform:translateY(-2px)}
+.ev-img{display:block;aspect-ratio:16/9;background:#eee center/cover no-repeat}
+.ev-noimg{display:flex;align-items:center;justify-content:center;background:var(--pink-bg)}
+.ev-noimg span{font-family:var(--display);font-size:56px;color:var(--accent)}
+.ev-body{display:flex;flex-direction:column;gap:6px;padding:20px 22px 22px}
+.ev-title{font-family:var(--display);font-size:26px;line-height:1.15;color:var(--head)}
+.ev-body .ev-meta{margin:0}
+.ev-card.big{max-width:var(--wrap);flex-direction:row}
+.ev-card.big .ev-img{flex:1.6;aspect-ratio:auto;min-height:340px}
+.ev-card.big .ev-body{flex:1;justify-content:center;padding:32px}
+.ev-card.big .ev-title{font-size:34px}
+.event-wrap{position:relative}
+.ev-fb{position:absolute;left:16px;bottom:16px;background:#111}
+.events .event-text{margin-top:0;border-top:0}
+.events .center{margin-top:30px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters button{font:inherit;font-size:14px;border:1px solid #D1D5DB;background:#fff;color:var(--text);padding:9px 16px;border-radius:999px;cursor:pointer}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.year{font-family:var(--display);font-size:44px;color:var(--accent);margin:40px 0 18px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.ev-card[hidden],.year[hidden],.ev-grid[hidden]{display:none}
+.event-page .crumb{font-size:14px;margin-bottom:24px}
+.ev-poster{margin:24px 0 30px}
+.event-page>.rich{max-width:820px;line-height:1.7;margin-bottom:20px}
+.sec-ex{font-family:var(--display);font-size:30px;margin:60px 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+.sec-ex a{color:var(--head)}.sec-ex a:hover{color:var(--accent)}
+.sec-ex .y,.ex-list .y{color:var(--accent);margin-right:6px}
+.msec .ev-meta{margin-bottom:30px}
+.by{font-family:var(--display);font-size:24px;margin:40px 0 20px}
+.by a{color:var(--head)}
+.people{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px}
+.people a{display:flex;flex-direction:column;gap:10px;color:var(--head);font-size:15px}
+.people a:hover{color:var(--accent)}
+.thumb{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.ex-list{list-style:none;padding:0;margin:12px 0 18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.ex-list a{color:var(--text)}.ex-list a:hover{color:var(--accent)}
+.initials{display:flex;align-items:center;justify-content:center;background:var(--pink-bg);aspect-ratio:4/5;width:100%}
+.thumb.initials{aspect-ratio:1}
+.initials span{font-family:var(--display);font-size:64px;color:var(--accent);letter-spacing:.04em}
+.thumb.initials span{font-size:40px}
+.member figure img.portrait{width:100%;aspect-ratio:4/5;object-fit:cover}
+.member h2 a{color:var(--head)}.member h2 a:hover{color:var(--accent)}
+.m-intro{margin-bottom:30px}
+.m-intro img.portrait{width:100%;aspect-ratio:4/5;object-fit:cover}
+.former-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px}
+.former-list a{display:flex;flex-direction:column;gap:6px;color:var(--head)}
+.fyears{font-size:13px;color:#6B7280}
+@media (max-width:768px){
+  .ev-card.big{flex-direction:column}
+  .ev-card.big .ev-img{min-height:200px;aspect-ratio:16/9}
+  .year{font-size:34px}
+}
