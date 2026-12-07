@@ -616,6 +616,19 @@ def clean_pages():
                 os.remove(os.path.join(r, f))
 
 
+NOT_FOUND = """<!doctype html><html lang="el"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Δεν βρέθηκε – Ars in Arca</title>
+<script>(function(){var p=location.pathname,q=location.search+location.hash,n=null;
+var d=decodeURI(p);
+if(/^\/docs(\/|$)/.test(d))n=d.replace(/^\/docs/,'')||'/';
+else if(/^\/site-v2(\/|$)/.test(d))n=d.replace(/^\/site-v2/,'/v2');
+if(n&&n!==d)location.replace(encodeURI(n)+q);})();</script>
+<style>body{font-family:system-ui,sans-serif;text-align:center;padding:12vh 1.5rem;color:#333}a{color:#C61274}</style>
+<h1>Η σελίδα δεν βρέθηκε</h1><p>Page not found.</p>
+<p><a href="/">Αρχική</a> · <a href="/v2/">Ars in Arca</a></p></html>
+"""
+
+
 def main():
     clean_pages()
     for lang in LANGS:
@@ -631,6 +644,8 @@ def main():
         shutil.copy2(os.path.join(ROOT, 'src', f), os.path.join(OUT, 'assets', f))
     open(os.path.join(OUT, 'CNAME'), 'w').write(DOMAIN + '\n')
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
+    # 404: παλιές διευθύνσεις /docs/... και /site-v2/... (από την πρώτη δημοσίευση) -> σωστή θέση
+    open(os.path.join(OUT, '404.html'), 'w', encoding='utf8').write(NOT_FOUND)
     copy_images()
     report()
     print('σελίδες:', len([1 for r, _, fs in os.walk(OUT) for f in fs if f == 'index.html']),
