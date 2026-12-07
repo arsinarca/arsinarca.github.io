@@ -13,66 +13,111 @@ page:
 el:
   name: Μαρία Αρετάκη
   quote: ''
-  bio: |-
-    <p>Γεννήθηκε και κατοικεί στην Αθήνα. Σπουδάζει χαρακτική από το 2011 με την εικαστικό Ελισσαβετ Διονυσόπουλου εστιάζοντας στην συμβολική δύναμη της εικόνας. Από το 2015 έως σήμερα έχει λάβει μέρος σε εκθέσεις και έργα της βρίσκονται στην Ελλάδα και το εξωτερικό όπου έχουν συμπεριληφθεί σε εκθεσιακούς καταλόγους.</p>
-    <p>Το 2020 είναι μέλος της καλλιτεχνικής ομάδας «Art in a box»</p>
+  bio: '<p>Γεννήθηκε και κατοικεί στην Αθήνα. Σπουδάζει χαρακτική από το 2011 με την εικαστικό Ελισσαβετ Διονυσόπουλου εστιάζοντας στην συμβολική δύναμη της εικόνας. Από το 2015 έως σήμερα έχει λάβει μέρος σε εκθέσεις και έργα της βρίσκονται στην Ελλάδα και το εξωτερικό όπου έχουν συμπεριληφθεί σε εκθεσιακούς καταλόγους.</p>
+
+    <p>Το 2020 είναι μέλος της καλλιτεχνικής ομάδας «Art in a box»</p>'
   pageTitle: Μαρία Αρετάκη - Έργα, Εκθέσεις & Συμμετοχές
 en:
   name: Maria Aretaki
   quote: ''
-  bio: |-
-    <p>Born and based in Athens, Greece. She has been studying printmaking since 2011 with visual artist Elisavet Dionysopoulou, focusing on the symbolic power of the image. Since 2015, she has participated in exhibitions, and her works are held in collections in Greece and abroad, as well as being included in exhibition catalogues.</p>
-    <p>In 2020, she became a member of the artistic group <strong>“Art in a Box.”</strong></p>
+  bio: '<p>Born and based in Athens, Greece. She has been studying printmaking since 2011 with visual artist Elisavet Dionysopoulou, focusing on the symbolic power of the image. Since 2015, she has participated in exhibitions, and her works are held in collections in Greece and abroad, as well as being included in exhibition catalogues.</p>
+
+    <p>In 2020, she became a member of the artistic group <strong>“Art in a Box.”</strong></p>'
   pageTitle: Maria Aretaki - Projects, Exhibitions & Participations
 sections:
 - el:
   - t: rich
-    html: |-
-      <p><strong>Συμμετοχή σε εκθέσεις</strong></p>
+    html: '<p><strong>Συμμετοχή σε εκθέσεις</strong></p>
+
       <p>• 2025 “Κράτησα την ζωή μου”-Ένωση Ελλήνων Χαρακτών</p>
+
       <p>• 2024 Cheap art-Art in a box</p>
+
       <p>• 2024 Μήνας Μαραθωνίου Δρόμου</p>
+
       <p>• 2023 Cheap art -Art in a box</p>
+
       <p>• 2022 – 2023: 1922 Επιβίωση–Ενσωμάτωση, Βιβλιοθήκη της Βουλής, Αθήνα, Ελλάδα</p>
+
       <p>• 2020, 2021 &amp; 2022: Art in a Box, Αθήνα, Ελλάδα</p>
+
       <p>• 2022: Ex-Libris Frog Extinction, Instituto De Biologia, Campinas, Βραζιλία</p>
+
       <p>• 2020: Stump Art Museum, Knoxville, ΗΠΑ</p>
+
       <p>• 2019: Muestra international de ex-Libris Zacatecas, Μεξικό</p>
+
       <p>• 2018: International Art Exhibition, Porto, Πορτογαλία</p>
+
       <p>• 2016: Kulturbunker, Κολωνία, Γερμανία</p>
-      <p>• 2015: 19th Biennale ex-Libris, St. Niklaas, Βέλγιο</p>
+
+      <p>• 2015: 19th Biennale ex-Libris, St. Niklaas, Βέλγιο</p>'
   - t: work
     src: 2026/09/antidraseis.jpg
     title: Αντιδράσεις
-    html: |-
-      <p>Έτος δημιουργίας: 2025<br>
+    html: '<p>Έτος δημιουργίας: 2025<br>
+
       Ξυλογραφία</p>
+
       <p>Διαστάσεις: 50×70 εκ.</p>
-      <p>Ένα έργο πάνω στην εφημερίδα, εκεί όπου η είδηση συναντά το συναίσθημα. Πρόσωπα χωρίς ταυτότητα, σκέψεις που περνούν, αντιδράσεις που μένουν.</p>
+
+      <p>Ένα έργο πάνω στην εφημερίδα, εκεί όπου η είδηση συναντά το συναίσθημα. Πρόσωπα χωρίς ταυτότητα, σκέψεις που περνούν, αντιδράσεις που μένουν.</p>'
   - t: work
     src: 2026/09/IMG_0339.jpg
     title: Άφησέ με να φύγω
-    html: |-
-      <p>Έτος δημιουργίας: 2025<br>
+    html: '<p>Έτος δημιουργίας: 2025<br>
+
       Μεζοτίνα</p>
-      <p>Μία φιγούρα, χωρίς χαρακτηριστικά, γίνεται καθολικό σύμβολο κάθε ανθρώπου που αναζητά διέξοδο, φως και προσωπική αλήθεια. Το έργο δεν ζητά απαντήσεις. Ψιθυρίζει μόνο μια ανάγκη βαθιά ανθρώπινη: “Άφησέ με να φύγω”</p>
+
+      <p>Μία φιγούρα, χωρίς χαρακτηριστικά, γίνεται καθολικό σύμβολο κάθε ανθρώπου που αναζητά διέξοδο, φως και προσωπική αλήθεια. Το έργο δεν ζητά απαντήσεις. Ψιθυρίζει μόνο μια ανάγκη βαθιά ανθρώπινη: “Άφησέ με να φύγω”</p>'
   en:
   - t: rich
-    html: |-
-      <p><strong>Exhibitions &amp; Participation</strong></p>
-      <ul><li><strong>2025</strong> – <em>I Held on to My Life</em> — Union of Greek Printmakers</li><li><strong>2024</strong> – <em>Cheap Art</em> — Art in a Box</li><li><strong>2024</strong> – <em>Marathon Month</em></li><li><strong>2023</strong> – <em>Cheap Art</em> — Art in a Box</li><li><strong>2022–2023</strong> – <em>1922: Survival–Integration</em>, Library of the Hellenic Parliament, Athens, Greece</li><li><strong>2020, 2021 &amp; 2022</strong> – <em>Art in a Box</em>, Athens, Greece</li><li><strong>2022</strong> – <em>Ex-Libris Frog Extinction</em>, Instituto de Biologia, Campinas, Brazil</li><li><strong>2020</strong> – <em>Stump Art Museum</em>, Knoxville, USA</li><li><strong>2019</strong> – <em>Muestra Internacional de Ex-Libris</em>, Zacatecas, Mexico</li><li><strong>2018</strong> – <em>International Art Exhibition</em>, Porto, Portugal</li><li><strong>2016</strong> – <em>Kulturbunker</em>, Cologne, Germany</li><li><strong>2015</strong> – <em>19th Biennale of Ex-Libris</em>, Sint-Niklaas, Belgium</li></ul>
+    html: '<p><strong>Exhibitions &amp; Participation</strong></p>
+
+      <ul><li><strong>2025</strong> – <em>I Held on to My Life</em> — Union of Greek Printmakers</li><li><strong>2024</strong> – <em>Cheap Art</em> — Art in a Box</li><li><strong>2024</strong> – <em>Marathon Month</em></li><li><strong>2023</strong> – <em>Cheap Art</em> — Art in a Box</li><li><strong>2022–2023</strong> – <em>1922: Survival–Integration</em>, Library of the Hellenic Parliament, Athens, Greece</li><li><strong>2020, 2021 &amp; 2022</strong> – <em>Art in a Box</em>, Athens, Greece</li><li><strong>2022</strong> – <em>Ex-Libris Frog Extinction</em>, Instituto de Biologia, Campinas, Brazil</li><li><strong>2020</strong> – <em>Stump Art Museum</em>, Knoxville, USA</li><li><strong>2019</strong> – <em>Muestra Internacional de Ex-Libris</em>, Zacatecas, Mexico</li><li><strong>2018</strong> – <em>International Art Exhibition</em>, Porto, Portugal</li><li><strong>2016</strong> – <em>Kulturbunker</em>, Cologne, Germany</li><li><strong>2015</strong> – <em>19th Biennale of Ex-Libris</em>,
+      Sint-Niklaas, Belgium</li></ul>'
   - t: work
     src: 2026/09/antidraseis.jpg
     title: Reactions
-    html: |-
-      <p>Year of Creation: 2025</p>
+    html: '<p>Year of Creation: 2025</p>
+
       <p>Woodcut</p>
+
       <p>Dimensions: 50 × 70 cm</p>
-      <p>A work created on newspaper, where news meets emotion. Anonymous faces, passing thoughts, lingering reactions.</p>
+
+      <p>A work created on newspaper, where news meets emotion. Anonymous faces, passing thoughts, lingering reactions.</p>'
   - t: work
     src: 2026/09/IMG_0339.jpg
     title: Let me go free
-    html: |-
-      <p>Year of Creation: 2025</p>
+    html: '<p>Year of Creation: 2025</p>
+
       <p>Mezzotint<strong></strong></p>
-      <p>A faceless figure becomes a universal symbol of every person searching for a way out, for light, and for their own personal truth. The work does not ask for answers. It merely whispers a deeply human need: “Let me go.”</p>
+
+      <p>A faceless figure becomes a universal symbol of every person searching for a way out, for light, and for their own personal truth. The work does not ask for answers. It merely whispers a deeply human need: “Let me go.”</p>'
+- exhibition: 2022-vouli-1922-epiviosi-ensomatosi
+  only: v2
+  title:
+    el: 'Πρόσφυγες: 1922+ επιβίωση – ενσωμάτωση · Βιβλιοθήκη της Βουλής'
+    en: 'Refugees: 1922+ survival – integration · Library of the Hellenic Parliament'
+  el:
+  - t: work
+    src: 2022/11/katalogos-1922-aretaki-kokkini-klosti.jpg
+    title: Κόκκινη κλωστή
+    html: '<p>Κόκκινη κλωστή, 2022<br>
+
+      Ξηρή χάραξη<br>
+
+      Διαστάσεις: 40 × 30 εκ.</p>
+
+      <p>Δεμένοι στην άκρη της κλωστής, άνθρωποι που είδαν την ζωή τους να ξηλώνεται σε μια στιγμή!!!</p><p>Μία κλωστή είναι η ζωή μας τελικά, έτοιμη να γυρίσει στην ανέμη, να γίνει κουβάρι και από την αρχή να δημιουργήσει μια νέα ζωή…</p><p>Όπως λέει ο ποιητής: «φτάνει μια ελιά κι ένας ήλιος… και η ζωή βρίσκει πάντα τον δρόμο».</p>'
+  en:
+  - t: work
+    src: 2022/11/katalogos-1922-aretaki-kokkini-klosti.jpg
+    title: Red Thread
+    html: '<p>Red Thread, 2022<br>
+
+      Drypoint<br>
+
+      Dimensions: 40 × 30 cm</p>
+
+      <p>Tied to the end of the thread, people who saw their lives unravel in a single moment.</p><p>Our life is, in the end, a thread, ready to go back to the spindle, to become a ball of yarn and to make a new life from the beginning…</p>'

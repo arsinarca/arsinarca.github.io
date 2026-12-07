@@ -445,6 +445,10 @@ def build_group(lang):
     gal = next((b for b in fb if b['t'] == 'gallery'), None)
     fworks = ''.join('<figure class="work"><button type="button" data-full="%s"><img src="%s" alt="" loading="lazy"></button><figcaption></figcaption></figure>' % (
         img(it['src'], 'l', cur), img(it['src'], 'm', cur)) for it in (gal['items'] if gal else []))
+    if fm:   # έργα της ιδρύτριας από τις δράσεις (data/members/elissavet-dionysopoulou.yaml)
+        fworks = ''.join('<figure class="work"><button type="button" data-full="%s" data-title="%s"><img src="%s" alt="%s" loading="lazy"></button><figcaption><b>%s</b>%s</figcaption></figure>' % (
+            img(it['src'], 'l', cur), E(it['title']), img(it['src'], 'm', cur), E(it['title']), E(it['title']),
+            E(' · %s %s' % (s['ex']['year'], ev_title(s['ex'], lang)) if s['ex'] else '')) for s in works_of(fm, lang) for it in s['items']) + fworks
     rich = [b for b in fb if b['t'] == 'rich']
     names = ''.join('<li><a><span class="y">%s–%s</span>%s</a></li>' % (n['from'], n.get('until') or '', E(n['name'])) for n in B.NAMES)
     lede = ' '.join(re.split(r'(?<=[.!;])\s+', plain(hb[11]['html']))[:2])   # οι δύο πρώτες προτάσεις

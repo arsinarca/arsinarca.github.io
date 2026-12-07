@@ -20,4 +20,71 @@ en:
   quote: ''
   bio: ''
   pageTitle: ''
-sections: []
+sections:
+- exhibition: 2022-vouli-1922-epiviosi-ensomatosi
+  only: v2
+  title:
+    el: 'Πρόσφυγες: 1922+ επιβίωση – ενσωμάτωση · Βιβλιοθήκη της Βουλής'
+    en: 'Refugees: 1922+ survival – integration · Library of the Hellenic Parliament'
+  el:
+  - t: work
+    src: 2022/11/katalogos-1922-dionysopoulou-elis-savet.jpg
+    title: Ελίσ Σαβέτ
+    html: '<p>Ελίσ Σαβέτ, 2022<br>
+
+      Μικτή τεχνική με χαρακτικά αντίτυπα σε κάμποτο, μονοτυπία<br>
+
+      Διαστάσεις: 200 × 100 εκ.</p>
+
+      <p>Στο έργο «Ελίσ Σαβέτ» η Ελισσάβετ Διονυσοπούλου ασχολείται με τη δική της βιωματική καταγραφή, όπως την έζησε μέσα από τα λεγόμενα της μητέρας της, η οποία είχε καταγωγή από το Γκέλβερι της Μικράς Ασίας.</p><p>Οι πρόγονοί της έφεραν μαζί τους τη γλύκα της ζωής, τη θρησκεία τους και τον βαθύ σεβασμό τους στη φύση. Η Ελισσάβετ πήρε, μαζί με το όνομα της γιαγιάς της, και έναν πολιτισμό που έδινε μεγάλη σημασία στην πίστη, τα ιδανικά, την παρατήρηση και την ενσυναίσθηση, στοιχεία απαραίτητα για τη δυνητική ικανότητα της επιβίωσης με κάθε μέσο.</p>'
+  - t: work
+    src: 2022/11/katalogos-1922-dionysopoulou-gelveri.jpg
+    title: Gelveri
+    html: '<p>Gelveri, 2022<br>
+
+      Χάραξη σε λινόλεουμ<br>
+
+      Διαστάσεις: 200 × 100 εκ.</p>
+
+      <p>Στο έργο «Gelveri» η Ελισσάβετ Διονυσοπούλου δίνει τη δική της οπτική για την Καππαδοκία, την οποία η μητέρα της πάντα επιθυμούσε να δει. Το δικό της Γκέλβερι δεν είναι απλά ένα χωριό στον χάρτη, αλλά ο ίδιος ο χάρτης και η ανατομία της καρδιάς της.</p>'
+  - t: work
+    src: 2022/11/katalogos-1922-dionysopoulou-politis-tou-kosmou.jpg
+    title: Πολίτης του κόσμου
+    html: '<p>Πολίτης του κόσμου, 2022<br>
+
+      Ξυλογραφία<br>
+
+      Διαστάσεις: 75 × 67 εκ.</p>
+
+      <p>Στο έργο «Πολίτης του κόσμου» η Ελισσάβετ Διονυσοπούλου φτιάχνει στα γρήγορα έναν μπόγο. Τον μπόγο του πρόσφυγα. Μέσα σε ένα σεντόνι παίρνει ό,τι μπορεί να χωρέσει… μια ζωή που χάνεται, μια ζωή που αρχίζει, πολλή πίστη στις μεγάλες δυνάμεις του σύμπαντος, αλλά και στις δυνάμεις του μυαλού της, που μπορεί να χτίσει, από μια κερήθρα, τον κόσμο ολόκληρο.</p>'
+  en:
+  - t: work
+    src: 2022/11/katalogos-1922-dionysopoulou-elis-savet.jpg
+    title: Elis Savet
+    html: '<p>Elis Savet, 2022<br>
+
+      Mixed media with print impressions on calico, monotype<br>
+
+      Dimensions: 200 × 100 cm</p>
+
+      <p>A personal record of the family memory passed on by her mother, whose roots were in Gelveri, Asia Minor: with her grandmother’s name came a culture of faith, observation and empathy.</p>'
+  - t: work
+    src: 2022/11/katalogos-1922-dionysopoulou-gelveri.jpg
+    title: Gelveri
+    html: '<p>Gelveri, 2022<br>
+
+      Linocut<br>
+
+      Dimensions: 200 × 100 cm</p>
+
+      <p>Her own view of Cappadocia, which her mother always longed to see: Gelveri not as a village on the map but as the map itself, the anatomy of her heart.</p>'
+  - t: work
+    src: 2022/11/katalogos-1922-dionysopoulou-politis-tou-kosmou.jpg
+    title: Citizen of the World
+    html: '<p>Citizen of the World, 2022<br>
+
+      Woodcut<br>
+
+      Dimensions: 75 × 67 cm</p>
+
+      <p>A refugee’s bundle, tied in haste in a bedsheet: a life being lost, a life beginning, and faith in the mind’s power to build a whole world from a honeycomb.</p>'

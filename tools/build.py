@@ -472,7 +472,8 @@ def build_member(m, lang):
     other = member_path(m, other_lang(lang))
     title = d.get('pageTitle') or '%s – %s' % (d['name'], T[lang]['worksTitle'])
     secs = []
-    for s in m.get('sections') or []:
+    vis = [s for s in m.get('sections') or [] if s.get('only') != 'v2']   # only: v2 = μόνο στο νέο site
+    for s in vis:
         head = ''
         if s.get('exhibition') and s['exhibition'] in EXBY:
             e = EXBY[s['exhibition']]
@@ -482,7 +483,7 @@ def build_member(m, lang):
             head = '<p class="label">%s</p>' % E(tr(s['title'], lang))
         secs.append('<section class="msec">%s%s</section>' % (head, blocks(sec_blocks(s, lang), cur, lang)))
     intro = ''
-    if not m.get('sections'):  # χωρίς σελίδα έργων: φωτογραφία και βιογραφικό
+    if not vis:  # χωρίς σελίδα έργων: φωτογραφία και βιογραφικό
         intro = '<div class="two m-intro"><div class="col">%s</div><div class="col">%s%s%s</div></div>' % (
             portrait(m, lang, cur), '<h3 class="mquote">"%s"</h3>' % E(d['quote']) if d.get('quote') else '',
             '<div class="rich">%s</div>' % fix_links(d.get('bio'), cur) if d.get('bio') else '', social(m.get('links')))
