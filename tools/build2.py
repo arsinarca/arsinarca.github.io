@@ -157,6 +157,8 @@ def n_works(m):
 
 
 def first_img(m):
+    if m.get('cover'):   # cover: εικόνα για το κουτί/μικρογραφία (αλλιώς το πρώτο έργο)
+        return m['cover']
     for s in works_of(m, 'el'):
         for it in s['items']:
             return it['src']
