@@ -34,6 +34,21 @@ en:
     <p>She continues her artistic development attending photography and sculpture lessons, seeking to broaden her artistic interests, expand her means of expression and further develop her personal approach to visual art.</p>'
   pageTitle: ''
 sections:
+- key: other-works
+  only: v2
+  title:
+    el: Έργα
+    en: Works
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-elina-kechagiadaki.jpg
+    title: ''
+    html: ''
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-elina-kechagiadaki.jpg
+    title: ''
+    html: ''
 - exhibition: 2026-platforms-project-xartografiseis
   only: v2
   title:
@@ -41,11 +56,11 @@ sections:
     en: Mappings · Platforms Project 2026
   el:
   - t: work
-    src: 2026/09/platforms26/work-elina-kechagiadaki.jpg
+    src: 2026/09/platforms26/work-elina-kechagiadaki-2026.jpg
     title: ''
     html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
   en:
   - t: work
-    src: 2026/09/platforms26/work-elina-kechagiadaki.jpg
+    src: 2026/09/platforms26/work-elina-kechagiadaki-2026.jpg
     title: ''
     html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
