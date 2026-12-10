@@ -16,32 +16,36 @@ page:
 el:
   name: Aundrea Bell
   quote: ''
-  bio: |-
-    <p>Η Aundrea Bell γεννήθηκε και μεγάλωσε στο Halifax του Καναδά. Από το 1983 ζει και εργάζεται στην Αθήνα. Η τεχνική της  έχει διαμορφωθεί μέσα από ανεξάρτητη μελέτη, συνεχή εργασία και πειραματισμό στο εργαστήριο της  και ένα μακροχρόνιο ενδιαφέρον για αρχαία αντικείμενα και μορφές.</p>
+  bio: '<p>Η Aundrea Bell γεννήθηκε και μεγάλωσε στο Halifax του Καναδά. Από το 1983 ζει και εργάζεται στην Αθήνα. Η τεχνική της  έχει διαμορφωθεί μέσα από ανεξάρτητη μελέτη, συνεχή εργασία και πειραματισμό στο εργαστήριο της  και ένα μακροχρόνιο ενδιαφέρον για αρχαία αντικείμενα και μορφές.</p>
+
     <p>Η Bell δημιουργεί σε ένα εικαστικό περιβάλλον με παραμέτρους από την Ελλάδα και τον Καναδά που τέμνονται στο εδώ και το σήμερα. Το αρχαιολογικό τοπίο της Ελλάδας, η γεωλογία, η γεωγραφία, ο καιρός σμίγοντας με το τοπίο, τα φυσικά μεγέθη και δυνάμεις του Ατλαντικού Καναδά, έχουν διαμορφώσει διακριτές αλλά αλληλένδετες συνθέσεις στο έργο της.</p>
-    <p>Τα γλυπτά της Bell έχουν παρουσιαστεί στην Ελλάδα και διεθνώς, μεταξύ άλλων σε εκθέσεις στην Ισπανία, τη Γαλλία και τον Καναδά, και βρίσκονται σε ιδιωτικές συλλογές στην Ελλάδα και στο εξωτερικό.</p>
+
+    <p>Τα γλυπτά της Bell έχουν παρουσιαστεί στην Ελλάδα και διεθνώς, μεταξύ άλλων σε εκθέσεις στην Ισπανία, τη Γαλλία και τον Καναδά, και βρίσκονται σε ιδιωτικές συλλογές στην Ελλάδα και στο εξωτερικό.</p>'
   pageTitle: Aundrea Bell - Έργα, Εκθέσεις & Συμμετοχές
 en:
   name: Aundrea Bell
   quote: ''
-  bio: |-
-    <p>Aundrea Bell is a Canadian sculptor based in Athens, Greece. Her practice has developed through independent study, sustained studio work, and a longstanding interest in ancient objects and forms.</p>
+  bio: '<p>Aundrea Bell is a Canadian sculptor based in Athens, Greece. Her practice has developed through independent study, sustained studio work, and a longstanding interest in ancient objects and forms.</p>
+
     <p>Born in Canada and now living in Greece, Bell works from a position of both proximity and distance. Greece’s archaeological landscape and the geology, weather, and nonhuman forces of Atlantic Canada have shaped distinct but interconnected understandings of place within her work.</p>
-    <p>Bell’s sculptures have been presented in Greece and internationally, including exhibitions in Spain, France, and Canada, and are held in private collections in Greece and abroad.</p>
+
+    <p>Bell’s sculptures have been presented in Greece and internationally, including exhibitions in Spain, France, and Canada, and are held in private collections in Greece and abroad.</p>'
   pageTitle: Aundrea Bell - Projects, Exhibitions & Participations
 sections:
 - el:
   - t: rich
-    html: |-
-      <p>ΚΑΛΛΙΤΕΧΝΙΚΗ ΔΗΛΩΣΗ</p>
+    html: '<p>ΚΑΛΛΙΤΕΧΝΙΚΗ ΔΗΛΩΣΗ</p>
+
       <p>Η πρακτική μου έχει ως βάση την κεραμική γλυπτική και μορφές που φέρουν μνήμη στο σχήμα τους — ζώα, αγγεία, αρχιτεκτονικά θραύσματα και σημεία σήμανσης. Αντλώντας από παλαιότερες οπτικές γλώσσες, διερευνώ πώς αυτές οι μορφές παραμένουν ενεργές στο παρόν. Μέσα από την κλίμακα, την επιφάνεια και την επανάληψη, τα γλυπτά κινούνται ανάμεσα στο τεχνούργημα και τον οργανισμό, το σώμα και το αντικείμενο, φέροντας ίχνη βαθύ χρόνου και βιωμένης εμπειρίας.</p>
-      <p>Ο πηλός δεν είναι απλώς μέσο στην πρακτική μου, αλλά μέρος της ίδιας της σκέψης. Χτίζω τις μορφές με το χέρι, συχνά διαμορφώνοντάς τες σε ματ, λιτές επιφάνειες που διατηρούν ίχνη αφής, χρόνου και μεταμόρφωσης μέσα από τη φωτιά. Το νόημα αναδύεται μέσα από αυτή τη διαπραγμάτευση ανάμεσα στη δημιουργό και το υλικό.</p>
+
+      <p>Ο πηλός δεν είναι απλώς μέσο στην πρακτική μου, αλλά μέρος της ίδιας της σκέψης. Χτίζω τις μορφές με το χέρι, συχνά διαμορφώνοντάς τες σε ματ, λιτές επιφάνειες που διατηρούν ίχνη αφής, χρόνου και μεταμόρφωσης μέσα από τη φωτιά. Το νόημα αναδύεται μέσα από αυτή τη διαπραγμάτευση ανάμεσα στη δημιουργό και το υλικό.</p>'
   en:
   - t: rich
-    html: |-
-      <p>ARTIST STATEMENT</p>
+    html: '<p>ARTIST STATEMENT</p>
+
       <p>My practice is rooted in ceramic sculpture and in forms that carry memory in their shape—animals, vessels, architectural fragments, and markers. Drawing on older visual languages, I explore how these forms remain active in the present. Through scale, surface, and repetition, the sculptures move between artefact and organism, body and object, holding traces of deep time and lived experience.</p>
-      <p>Clay is not simply a medium within my practice, but part of the thinking itself. I build forms by hand, often reducing them to matte, distilled surfaces that retain traces of touch, time, and transformation through fire. Meaning emerges through this negotiation between maker and material.</p>
+
+      <p>Clay is not simply a medium within my practice, but part of the thinking itself. I build forms by hand, often reducing them to matte, distilled surfaces that retain traces of touch, time, and transformation through fire. Meaning emerges through this negotiation between maker and material.</p>'
 - title:
     el: ΕΡΓΑ
     en: PROJECTS
@@ -49,157 +53,209 @@ sections:
   - t: work
     src: 2026/09/07_Menae-Vessel_Aryballos_Salt-Glaze-Study-scaled.jpg
     title: Menae Vessel (Αρύβαλλος)
-    html: |-
-      <p>Έτος δημιουργίας: 2025<br>
+    html: '<p>Έτος δημιουργίας: 2025<br>
+
       Πήλινο γλυπτό από stoneware, υάλωμα με αλάτι</p>
+
       <p>Διαστάσεις: 12×7 εκ.</p>
+
       <p>Μια πινέζα σηματοδοτεί έναν τόπο χωρίς να τον ορίζει. Το Pin (Harpy) αντλεί νόημα από αυτή την απλή χειρονομία. Η κωνική κεραμική μορφή του προσκαλεί, προσανατολίζει χωρίς να προσφέρει εξήγηση. Καθιστά ένα αμφίσημο σημείο ανάμεσα στη γλυπτική, την αρχιτεκτονική και το τεχνούργημα.</p>
+
       <p>Ανάγλυφες απεικονίσεις Αρπυιών εμφανίζονται σε αντικριστές όψεις του έργου. Ως υβριδικά όντα συνδεδεμένα με τον άνεμο, τη μετάβαση και το πέρασμα, ενισχύουν τη σχέση του γλυπτού με την κίνηση, το κατώφλι και την παρουσία.</p>
-      <p>Το Pin (Harpy) προσφέρει ένα σημείο προσανατολισμού, γύρω από το οποίο η σημασία συσσωρεύεται μέσα από επαναλαμβανόμενα περάσματα, την προσοχή και πράξεις σήμανσης.</p>
+
+      <p>Το Pin (Harpy) προσφέρει ένα σημείο προσανατολισμού, γύρω από το οποίο η σημασία συσσωρεύεται μέσα από επαναλαμβανόμενα περάσματα, την προσοχή και πράξεις σήμανσης.</p>'
   - t: work
     src: 2026/09/02_Epithet-For-Dawn_Triad-scaled.jpg
     title: Epithet for Dawn (Triad)
-    html: |-
-      <p>Έτος δημιουργίας: 2024<br>
-      Λιθοκεραμικό, χωρίς υάλωμα, διαφορετικών διαστάσεων</p>
+    html: '<p>Έτος δημιουργίας: 2024<br>
+
+      Λιθοκεραμικό, χωρίς υάλωμα, διαφορετικών διαστάσεων</p>'
   - t: work
     src: 2026/09/03_Epithet-For-Dawn_Arrangement-Study-scaled.jpg
     title: Epithet for Dawn (Arrangement Study)
-    html: |-
-      <p>Έτος δημιουργίας: 2026<br>
-      Λιθοκεραμικό, χωρίς υάλωμα, διαφορετικών διαστάσεων</p>
+    html: '<p>Έτος δημιουργίας: 2026<br>
+
+      Λιθοκεραμικό, χωρίς υάλωμα, διαφορετικών διαστάσεων</p>'
   - t: work
     src: 2026/09/04_Timeless-Creatures_White-Horse-scaled.jpg
     title: White Horse, Timeless Creatures
-    html: |-
-      <p>Έτος δημιουργίας: 2025<br>
+    html: '<p>Έτος δημιουργίας: 2025<br>
+
       Λιθοκεραμικό, χωρίς υάλωμα<br>
-      Διαστάσεις: 34 × 44 × 14 εκ.</p>
+
+      Διαστάσεις: 34 × 44 × 14 εκ.</p>'
   - t: work
     src: 2026/09/05_Timeless-Creatures_Black-Owl.jpg
     title: Black Owl, Timeless Creatures
-    html: |-
-      <p>Έτος δημιουργίας: 2025<br>
+    html: '<p>Έτος δημιουργίας: 2025<br>
+
       Λιθοκεραμικό, χωρίς υάλωμα<br>
-      Διαστάσεις: 36 × 20 × 28 εκ.</p>
+
+      Διαστάσεις: 36 × 20 × 28 εκ.</p>'
   - t: work
     src: 2026/09/06_Timeless-Creatures_Bulls.jpg
     title: Black and White Bulls, Timeless Creatures
-    html: |-
-      <p>Έτος δημιουργίας: 2025<br>
+    html: '<p>Έτος δημιουργίας: 2025<br>
+
       Λιθοκεραμικό, χωρίς υάλωμα<br>
-      Διαστάσεις: 18,5 × 12,5 × 26 εκ. το καθένα</p>
+
+      Διαστάσεις: 18,5 × 12,5 × 26 εκ. το καθένα</p>'
   - t: rich
-    html: |-
-      <p>ΕΠΙΛΕΓΜΕΝΕΣ ΕΚΘΕΣΕΙΣ</p>
+    html: '<p>ΕΠΙΛΕΓΜΕΝΕΣ ΕΚΘΕΣΕΙΣ</p>
+
       <p>2026 <b><i>Concurs Internacional de Ceràmica de l’Alcora (CICA)</i></b> — Museu de Ceràmica de l’Alcora,  L’Alcora, Ισπανία</p>
+
       <p>2026 <b> </b> <b><i>Mappings (Χαρτογραφήσεις)</i></b> — Art in a box, Platforms Project, επιμέλεια Ελισσάβετ  Διονυσοπούλου, Αθήνα, Ελλάδα (προσεχώς)</p>
+
       <p>2026 <b> </b> <b><i>Heat is Life</i></b> — Επιμέλεια παρουσίασης, Φολέγανδρος, Ελλάδα</p>
+
       <p>2025 <b> </b> <b><i>1000 Vases</i></b> — Paris Design Week, Παρίσι, Γαλλία</p>
+
       <p>2025 <b> </b> <b><i>Timeless Creatures</i></b> — Επιμέλεια παρουσίασης, Eltop Material &amp; Design Centre, Αθήνα,  Ελλάδα</p>
-      <p>2024   <b><i>Camere con Vista</i></b> — The Architect Show (TAS), Αθήνα, Ελλάδα</p>
+
+      <p>2024   <b><i>Camere con Vista</i></b> — The Architect Show (TAS), Αθήνα, Ελλάδα</p>'
   - t: rich
-    html: |-
-      <p>ΠΡΟΓΕΝΕΣΤΕΡΗ ΠΡΑΚΤΙΚΗ: ΕΓΚΑΤΑΣΤΑΣΕΙΣ & ΕΡΓΑ ΒΑΣΙΣΜΕΝΑ ΣΤΗΝ ΕΙΚΟΝΑ</p>
-      <p>2017–19   Rosé Palm — Σκηνοθετική εγκατάσταση σε συνεργασία για την περφόρμανς Rosé Porn της  καλλιτέχνιδας Zoja Smutny. Παρουσιάστηκαν στην Art Gallery of Ontario και την Zalucky  Contemporary Gallery στο Τορόντο, στην Night Gallery στο Λος Άντζελες, στο Darling  Foundry στο Μόντρεαλ, και στο Dancemakers στο Τορόντο.</p>
+    html: '<p>ΠΡΟΓΕΝΕΣΤΕΡΗ ΠΡΑΚΤΙΚΗ: ΕΓΚΑΤΑΣΤΑΣΕΙΣ & ΕΡΓΑ ΒΑΣΙΣΜΕΝΑ ΣΤΗΝ ΕΙΚΟΝΑ</p>
+
+      <p>2017–19   Rosé Palm — Σκηνοθετική εγκατάσταση σε συνεργασία για την περφόρμανς Rosé Porn της  καλλιτέχνιδας Zoja Smutny. Παρουσιάστηκαν στην Art Gallery of Ontario και την Zalucky  Contemporary Gallery στο Τορόντο, στην Night Gallery στο Λος Άντζελες, στο Darling  Foundry στο Μόντρεαλ, και στο Dancemakers στο Τορόντο.</p>'
   - t: rich
-    html: |-
-      <p>ΒΡΑΒΕΙΑ ΚΑΙ ΔΙΑΚΡΙΣΕΙΣ</p>
-      <p>2016   <b>Επιλογή στη βραχεία λίστα καλλιτεχνών, </b><b><i>Athens Photo Festival</i></b> — Μουσείο Μπενάκη,  Αθήνα, Ελλάδα</p>
+    html: '<p>ΒΡΑΒΕΙΑ ΚΑΙ ΔΙΑΚΡΙΣΕΙΣ</p>
+
+      <p>2016   <b>Επιλογή στη βραχεία λίστα καλλιτεχνών, </b><b><i>Athens Photo Festival</i></b> — Μουσείο Μπενάκη,  Αθήνα, Ελλάδα</p>'
   - t: rich
-    html: |-
-      <p>ΕΠΑΓΓΕΛΜΑΤΙΚΗ ΑΝΑΠΤΥΞΗ ΚΑΙ ΕΡΕΥΝΑ</p>
+    html: '<p>ΕΠΑΓΓΕΛΜΑΤΙΚΗ ΑΝΑΠΤΥΞΗ ΚΑΙ ΕΡΕΥΝΑ</p>
+
       <p>Καλλιτεχνική σπουδή και καθοδήγηση από τον Ανδρέα Κατσιλιέρη, 2022–σήμερα</p>
+
       <p>Συμμετοχή στο εργαστήριο Matters of Concern με τη Χρύσσα Κοτούλα, Spring Open Days,  Onassis AiR, 2026</p>
+
       <p>Πρόγραμμα επαγγελματικής ανάπτυξης για καλλιτέχνες, The Clay Commons, 2025</p>
-      <p>Ανεξάρτητη έρευνα στη γλυπτική πρακτική και στις μεσογειακές παραδόσεις, 2022–σήμερα</p>
+
+      <p>Ανεξάρτητη έρευνα στη γλυπτική πρακτική και στις μεσογειακές παραδόσεις, 2022–σήμερα</p>'
   - t: rich
-    html: |-
-      <p>ΔΗΜΟΣΙΕΥΣΕΙΣ</p>
+    html: '<p>ΔΗΜΟΣΙΕΥΣΕΙΣ</p>
+
       <p>2026 Concurs Internacional de Ceràmica de l’Alcora (CICA), κατάλογος έκθεσης, Museu de  Ceràmica de l’Alcora</p>
+
       <p>2025  «Aundrea Bell on Ancient Forms and Contemporary Clay», elculture, αγγλική έκδοση</p>
-      <p>2025  1000 Vases, Paris Design Week, κατάλογος έκθεσης</p>
+
+      <p>2025  1000 Vases, Paris Design Week, κατάλογος έκθεσης</p>'
   - t: rich
-    html: |-
-      <p>ΙΔΙΩΤΙΚΕΣ ΣΥΛΛΟΓΕΣ</p>
+    html: '<p>ΙΔΙΩΤΙΚΕΣ ΣΥΛΛΟΓΕΣ</p>
+
       <p>Paolo Cuculi, Αθήνα, Ελλάδα</p>
-      <p>Ιδιωτικές συλλογές σε Καναδά, Γαλλία, Ελλάδα, Κάτω Χώρες και Ισπανία</p>
+
+      <p>Ιδιωτικές συλλογές σε Καναδά, Γαλλία, Ελλάδα, Κάτω Χώρες και Ισπανία</p>'
   en:
   - t: work
     src: 2026/09/07_Menae-Vessel_Aryballos_Salt-Glaze-Study-scaled.jpg
     title: Menae Vessel (Aryballos)
-    html: |-
-      <p>Year of creation: 2025<br>
+    html: '<p>Year of creation: 2025<br>
+
       Stoneware, salt glazed</p>
+
       <p>Dimensions: 12×7 cm (approx.)</p>
+
       <p>A pin marks a place without defining it. <i>Pin (Harpy)</i> draws on this simple gesture. Its tapering ceramic form invites orientation rather than explanation, occupying an ambiguous territory between sculpture, architecture, and artefact.</p>
+
       <p>Relief images of harpies appear on opposing faces of the work. As hybrid beings associated with wind, transition, and passage, they reinforce the sculpture’s relationship to movement, threshold, and presence.</p>
-      <p><i>Pin (Harpy)</i> offers a point of orientation around which significance gathers through repeated passage, attention, and acts of marking.</p>
+
+      <p><i>Pin (Harpy)</i> offers a point of orientation around which significance gathers through repeated passage, attention, and acts of marking.</p>'
   - t: work
     src: 2026/09/02_Epithet-For-Dawn_Triad-scaled.jpg
     title: Epithet for Dawn (Triad)
-    html: |-
-      <p>Year of creation: 2024<br>
-      Stoneware, unglazed, variable dimensions</p>
+    html: '<p>Year of creation: 2024<br>
+
+      Stoneware, unglazed, variable dimensions</p>'
   - t: work
     src: 2026/09/03_Epithet-For-Dawn_Arrangement-Study-scaled.jpg
     title: Epithet for Dawn (Arrangement Study)
-    html: |-
-      <p>Year of creation: 2026<br>
-      Stoneware, unglazed, variable dimensions</p>
+    html: '<p>Year of creation: 2026<br>
+
+      Stoneware, unglazed, variable dimensions</p>'
   - t: work
     src: 2026/09/04_Timeless-Creatures_White-Horse-scaled.jpg
     title: White Horse, Timeless Creatures
-    html: |-
-      <p>Year of creation: 2025<br>
+    html: '<p>Year of creation: 2025<br>
+
       Stoneware, unglazed<br>
-      Dimensions: 34 × 44 × 14 cm</p>
+
+      Dimensions: 34 × 44 × 14 cm</p>'
   - t: work
     src: 2026/09/05_Timeless-Creatures_Black-Owl.jpg
     title: Black Owl, Timeless Creatures
-    html: |-
-      <p>Year of creation: 2025<br>
+    html: '<p>Year of creation: 2025<br>
+
       Stoneware, unglazed<br>
-      Dimensions: 36 × 20 × 28 cm</p>
+
+      Dimensions: 36 × 20 × 28 cm</p>'
   - t: work
     src: 2026/09/06_Timeless-Creatures_Bulls.jpg
     title: Black and White Bulls, Timeless Creatures
-    html: |-
-      <p>Year of creation: 2025<br>
+    html: '<p>Year of creation: 2025<br>
+
       Stoneware, unglazed<br>
-      Dimentions: 18,5 × 12,5 × 26 cm each</p>
+
+      Dimentions: 18,5 × 12,5 × 26 cm each</p>'
   - t: rich
-    html: |-
-      <p><b>SELECTED EXHIBITIONS</b></p>
+    html: '<p><b>SELECTED EXHIBITIONS</b></p>
+
       <p><b>2026</b> <b>Concurs Internacional de Ceràmica de l’Alcora (CICA)</b> — Museu de Ceràmica de l’Alcora, L’Alcora, Spain</p>
+
       <p><b>2026</b> <b><i>Mappings (Χαρτογραφήσεις)</i></b> — Art in a box, Platforms Project, curated by Elissavet Dionysopoulou, Athens, Greece (forthcoming)</p>
+
       <p><b>2026</b> <b>Heat is Life</b> — Curated presentation, Folegandros, Greece</p>
+
       <p><b>2025</b> <b><i>1000 Vases </i></b><i>—</i> Paris Design Week, Paris, France</p>
+
       <p><b>2025</b> <b>Timeless Creatures</b> — Curated presentation, Eltop Material &amp; Design Centre, Athens, Greece</p>
-      <p><b>2024</b> <b><i>Camere con Vista</i></b> — The Architect Show (TAS), Athens, Greece</p>
+
+      <p><b>2024</b> <b><i>Camere con Vista</i></b> — The Architect Show (TAS), Athens, Greece</p>'
   - t: rich
-    html: |-
-      <p><b>EARLIER INSTALLATION &amp; IMAGE-BASED PRACTICE</b></p>
-      <p><b>2017–19</b> <b><i>Rosé Palm</i></b> — Environmental installation, suspended triptych, and image-based works developed in collaboration for the performance <i>Rosé Porn</i> by artist Zoja Smutny. Presented at the Art Gallery of Ontario and Zalucky Contemporary, Toronto; Night Gallery, Los Angeles; Darling Foundry, Montreal; and Dancemakers, Toronto.</p>
+    html: '<p><b>EARLIER INSTALLATION &amp; IMAGE-BASED PRACTICE</b></p>
+
+      <p><b>2017–19</b> <b><i>Rosé Palm</i></b> — Environmental installation, suspended triptych, and image-based works developed in collaboration for the performance <i>Rosé Porn</i> by artist Zoja Smutny. Presented at the Art Gallery of Ontario and Zalucky Contemporary, Toronto; Night Gallery, Los Angeles; Darling Foundry, Montreal; and Dancemakers, Toronto.</p>'
   - t: rich
-    html: |-
-      <p><b>AWARDS &amp;</b> <b>RECOGNITION</b></p>
-      <p><b>2016</b> <b>Shortlisted Artist, </b><b><i>Athens Photo Festival</i></b> — Benaki Museum, Athens, Greece</p>
+    html: '<p><b>AWARDS &amp;</b> <b>RECOGNITION</b></p>
+
+      <p><b>2016</b> <b>Shortlisted Artist, </b><b><i>Athens Photo Festival</i></b> — Benaki Museum, Athens, Greece</p>'
   - t: rich
-    html: |-
-      <p><b>PROFESSIONAL DEVELOPMENT &amp; RESEARCH</b></p>
+    html: '<p><b>PROFESSIONAL DEVELOPMENT &amp; RESEARCH</b></p>
+
       <p>Mentorship with Andreas Katsilieris, 2022–present</p>
+
       <p>Participant, <i>Matters of Concern</i> workshop with Chryssa Kotoula, Spring Open Days, Onassis AiR, Athens, 2026</p>
+
       <p>Professional Development Programme for Artists, The Clay Commons, 2025</p>
-      <p>Independent research in sculptural practice and Mediterranean material traditions, 2022–present</p>
+
+      <p>Independent research in sculptural practice and Mediterranean material traditions, 2022–present</p>'
   - t: rich
-    html: |-
-      <p><b>SELECTED PRESS &amp; PUBLICATIONS</b></p>
+    html: '<p><b>SELECTED PRESS &amp; PUBLICATIONS</b></p>
+
       <p>2026 — Concurs Internacional de Ceràmica de l’Alcora (CICA), exhibition catalogue, Museu de Ceràmica de l’Alcora<br>
+
       2025 — “Aundrea Bell on Ancient Forms and Contemporary Clay,” <i>elculture</i>, English edition<br>
-      2025 — <i>1000 Vases</i>, Paris Design Week, exhibition catalogue</p>
+
+      2025 — <i>1000 Vases</i>, Paris Design Week, exhibition catalogue</p>'
   - t: rich
-    html: |-
-      <p><b>COLLECTIONS</b></p>
+    html: '<p><b>COLLECTIONS</b></p>
+
       <p>Private collection of Paolo Cuculi, Athens, Greece</p>
-      <p>Private collections in Canada, France, Greece, the Netherlands, and Spain</p>
+
+      <p>Private collections in Canada, France, Greece, the Netherlands, and Spain</p>'
+- exhibition: 2026-platforms-project-xartografiseis
+  only: v2
+  title:
+    el: Χαρτογραφήσεις · Platforms Project 2026
+    en: Mappings · Platforms Project 2026
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-aundrea-bell.jpg
+    title: ''
+    html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-aundrea-bell.jpg
+    title: ''
+    html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
+cover: 2026/09/platforms26/work-aundrea-bell.jpg
