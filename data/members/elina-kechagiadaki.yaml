@@ -37,8 +37,8 @@ sections:
 - key: other-works
   only: v2
   title:
-    el: Έργα
-    en: Works
+    el: Άλλα έργα
+    en: Other works
   el:
   - t: work
     src: 2026/09/platforms26/work-elina-kechagiadaki.jpg
