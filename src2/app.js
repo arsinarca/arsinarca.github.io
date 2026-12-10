@@ -255,9 +255,25 @@ function init() {
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.route === route.slug)));
     const cap = document.querySelector('.route-cap');
     if (cap) cap.innerHTML = '<a href="' + route.url + '">' + esc(route.title) + '</a> <span>' + esc(route.meta) + '</span>';
+    const rc = document.querySelector('.rt-cur');
+    if (rc) { rc.querySelector('.y').textContent = route.year; rc.querySelector('.rt-t').textContent = route.title; rc.querySelector('.rt-n').textContent = (D.exhibitions.indexOf(route) + 1) + ' / ' + D.exhibitions.length; }
     buildThread();
   }
-  chips.forEach((c) => c.addEventListener('click', () => setRoute(c.dataset.route)));
+  chips.forEach((c) => c.addEventListener('click', () => { setRoute(c.dataset.route); toggleMenu(false); }));
+  // μπάρα δράσεων: ← τρέχουσα → και λίστα όλων ανά χρονιά (χωράει όσες δράσεις κι αν προστεθούν)
+  const order = D.exhibitions.map((e) => e.slug);
+  const menu = document.querySelector('.route-menu'), cur = document.querySelector('.rt-cur');
+  function toggleMenu(open) {
+    if (!menu) return; open = open === undefined ? menu.hidden : open;
+    menu.hidden = !open; cur.setAttribute('aria-expanded', String(open)); stage.classList.toggle('menu-open', open);
+    if (open) { const on = menu.querySelector('[aria-pressed=true]'); on && on.scrollIntoView({ block: 'nearest' }); }
+  }
+  cur && cur.addEventListener('click', () => toggleMenu());
+  document.querySelectorAll('.rt-step').forEach((b) => b.addEventListener('click', () => {
+    const k = (order.indexOf(route.slug) + Number(b.dataset.step) + order.length) % order.length; setRoute(order[k]);
+  }));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
+  document.addEventListener('click', (e) => { if (menu && !menu.hidden && !e.target.closest('.route-menu,.rt-cur')) toggleMenu(false); });
 
   // όψεις
   let mode = 'city';

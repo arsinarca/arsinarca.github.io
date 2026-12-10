@@ -27,7 +27,7 @@ T = {
            'since': 'από', 'proposal': 'πρόταση', 'formerly': 'πρώην Art in a Box', 'participants': 'Συμμετέχουν',
            'participations': 'Διαδρομές', 'allEvents': 'Όλες οι δράσεις', 'website': 'Ιστοσελίδα', 'former': 'Προηγούμενα μέλη',
            'skip': 'Μετάβαση στο περιεχόμενο', 'curator': 'Επιμέλεια', 'more': 'Η ομάδα →', 'next': 'Επόμενος σταθμός',
-           'see': 'Δες την πρόταση →', 'draftNote': 'Πρόταση · σε εξέλιξη', 'founder': 'Ιδρύτρια', 'fromShow': 'Από την έκθεση', 'names': 'Τα ονόματα της ομάδας',
+           'see': 'Δες την πρόταση →', 'draftNote': 'Πρόταση · σε εξέλιξη', 'founder': 'Ιδρύτρια', 'prevEv': 'Προηγούμενη δράση', 'nextEv': 'Επόμενη δράση', 'allEv': 'Όλες οι δράσεις', 'fromShow': 'Από την έκθεση', 'names': 'Τα ονόματα της ομάδας',
            'noWorks': 'Τα έργα έρχονται σύντομα.', 'members': 'Τα μέλη', 'video': 'Βίντεο'},
     'en': {'group': 'The group', 'artists': 'Artists', 'events': 'Events', 'other': 'ΕΛ',
            'lede': 'A city of boxes. Each member a box; each event a route between them.',
@@ -36,7 +36,7 @@ T = {
            'since': 'since', 'proposal': 'proposal', 'formerly': 'formerly Art in a Box', 'participants': 'Participants',
            'participations': 'Routes', 'allEvents': 'All events', 'website': 'Website', 'former': 'Former members',
            'skip': 'Skip to content', 'curator': 'Curated by', 'more': 'The group →', 'next': 'Next station',
-           'see': 'See the proposal →', 'draftNote': 'Proposal · in progress', 'founder': 'Founder', 'fromShow': 'From the exhibition', 'names': 'The names of the group',
+           'see': 'See the proposal →', 'draftNote': 'Proposal · in progress', 'founder': 'Founder', 'prevEv': 'Previous event', 'nextEv': 'Next event', 'allEv': 'All events', 'fromShow': 'From the exhibition', 'names': 'The names of the group',
            'noWorks': 'Works coming soon.', 'members': 'Members', 'video': 'Video'},
 }
 MARK = ('<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M3 11 15 5l12 6v13l-12 6-12-6z" fill="none" stroke="currentColor" stroke-width="2"/>'
@@ -281,8 +281,10 @@ def build_home(lang):
                'url': rel(epath(e, lang), cur), 'participants': B.PART.get(e['slug'], []), 'draft': bool(e.get('draft'))} for e in EXS]
     latest = max(range(len(EXS)), key=lambda i: (not EXS[i].get('draft'), len(B.PART.get(EXS[i]['slug'], [])) > 1, str(EXS[i].get('date') or EXS[i]['year'])))
     data = {'strings': {}, 'members': data_m, 'exhibitions': data_e, 'defaultRoute': latest}
-    chips = ''.join('<button type="button" data-route="%s" aria-pressed="false"><span class="y">%s</span>%s</button>'
-                    % (e['slug'], e['year'], ('<span class="draft">%s</span>' % E(ev_title(e, lang))) if e.get('draft') else E(ev_title(e, lang))) for e in EXS)
+    chip = lambda e: '<button type="button" data-route="%s" aria-pressed="false">%s</button>' % (
+        e['slug'], ('<span class="draft">%s</span>' % E(ev_title(e, lang))) if e.get('draft') else E(ev_title(e, lang)))
+    yrs = sorted({e['year'] for e in EXS}, reverse=True)   # οι νεότερες πρώτες: η λίστα μεγαλώνει προς τα κάτω χωρίς να κόβεται
+    chips = ''.join('<div class="rt-year"><span class="y">%s</span><div>%s</div></div>' % (y, ''.join(chip(e) for e in EXS if e['year'] == y)) for y in yrs)
     arch_m = ''.join('<li><a href="%s">%s<small>%s</small></a></li>' % (rel(apath(m, lang), cur), E(m[lang]['name']), E(d['meta']))
                      for m, d in zip([m for m in MEMBERS if m.get('status') != 'past'], data_m))
     arch_e = ''.join('<li><a href="%s"><span><span class="y">%s</span> %s</span><small>%s</small></a></li>'
@@ -316,7 +318,9 @@ def build_home(lang):
   <p class="hint">{t['hint']}</p>
   <aside class="panel" hidden aria-live="polite"><button type="button" class="p-close" aria-label="{t['close']}">×</button>
     <div class="p-fig"></div><h2 class="p-name"></h2><p class="p-meta"></p><ul class="p-routes"></ul><a class="btn p-link" href="#">{t['open']}</a></aside>
-  <div class="routes"><p class="route-cap" aria-live="polite"></p><div class="route-list" role="group" aria-label="{t['events']}">{chips}</div></div>
+  <div class="routes"><p class="route-cap" aria-live="polite"></p>
+    <div class="route-bar"><button type="button" class="rt-step" data-step="-1" aria-label="{t['prevEv']}">←</button><button type="button" class="rt-cur" aria-expanded="false" aria-controls="rt-menu" title="{t['allEv']}"><span class="y"></span><span class="rt-t"></span><span class="rt-n"></span><span class="rt-c" aria-hidden="true">▴</span></button><button type="button" class="rt-step" data-step="1" aria-label="{t['nextEv']}">→</button></div>
+    <div class="route-menu" id="rt-menu" role="group" aria-label="{t['allEv']}" hidden><p class="rt-h">{t['allEv']}</p>{chips}</div></div>
   <section id="archive" class="archive" hidden tabindex="-1" aria-label="{t['archive']}"><div class="cols">
     <div><h2>{t['artists']}</h2><ul>{arch_m}</ul></div><div><h2>{t['events']}</h2><ul>{arch_e}</ul></div></div></section>
 </section>

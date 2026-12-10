@@ -63,7 +63,6 @@ html{scrollbar-color:var(--ink-2) var(--kraft-2)}
 .route-cap{font-size:14px;color:var(--chalk-2);margin:0 0 10px;min-height:1.4em}
 .route-cap a{color:var(--chalk);font-weight:600;text-decoration:none}
 .route-cap a:hover{color:var(--hot)}
-.route-list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .routes button{flex:none;display:flex;gap:8px;align-items:baseline;padding:8px 14px;border:1px solid rgba(239,228,214,.28);border-radius:999px;font-size:14px;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}
 .routes button:hover{border-color:var(--chalk)}
 .routes button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
@@ -191,3 +190,21 @@ html{scrollbar-color:var(--ink-2) var(--kraft-2)}
   .bar{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* μπάρα δράσεων: ← τρέχουσα → · λίστα όλων ανά χρονιά */
+.route-bar{display:flex;gap:6px;align-items:stretch;max-width:100%}
+.route-bar .rt-step{flex:none;width:42px;justify-content:center;font-size:16px}
+.route-bar .rt-cur{flex:0 1 auto;min-width:0;background:var(--hot);border-color:var(--hot);color:#fff}
+.rt-cur .rt-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.rt-cur .rt-n{font-family:var(--mono);font-size:12px;opacity:.75;margin-left:4px}
+.rt-cur .rt-c{font-size:11px;margin-left:2px;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.rt-cur[aria-expanded=true] .rt-c{transform:rotate(180deg)}
+.route-menu{position:absolute;left:clamp(16px,3vw,40px);bottom:calc(100% - 8px);width:min(560px,calc(100% - 2*clamp(16px,3vw,40px)));max-height:min(56vh,480px);overflow:auto;background:rgba(18,11,16,.97);border:1px solid rgba(239,228,214,.22);border-radius:14px;padding:14px 16px 10px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.route-menu .rt-h{margin:0 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--chalk-2)}
+.rt-year{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:8px 0;border-top:1px solid rgba(239,228,214,.1)}
+.rt-year>.y{padding-top:9px;color:var(--hot)}
+.rt-year>div{display:flex;flex-wrap:wrap;gap:6px}
+.route-menu button{white-space:normal;text-align:left}
+.stage.menu-open .title{opacity:.25}
+.route-menu button{flex:0 1 auto;max-width:100%}
+.rt-cur .y{color:#fff;opacity:.75}
