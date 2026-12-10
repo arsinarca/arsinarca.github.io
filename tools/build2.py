@@ -135,7 +135,10 @@ def works_of(m, lang):
     secs = []
     for s in m.get('sections') or []:
         items = []
+        hide = set(s.get('hide_v2') or [])   # hide_v2: εικόνες που στο v2 εμφανίζονται σε άλλη ενότητα
         for b in B.sec_blocks(s, lang):
+            if b.get('src') in hide:
+                continue
             if b['t'] == 'work':
                 items.append({'src': b['src'], 'title': b['title'], 'html': b.get('html', '')})
             elif b['t'] == 'gallery':

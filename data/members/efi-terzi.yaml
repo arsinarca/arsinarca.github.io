@@ -109,18 +109,54 @@ sections:
     src: 2026/09/EIKONA-2-scaled.jpg
     title: The Present Is Inextricably Bound to the Past
     html: <p>Papier-mâché, wire, thread, and other materials come together to create a depiction of the Parthenon in the form of a contemporary ballerina holding an ancient Greek lyre in her hands.</p>
+  hide_v2:
+  - 2026/09/ΕΙΚΟΝΑ-10.jpg
+  - 2026/09/ΕΙΚΟΝΑ-5.png
 - exhibition: 2026-platforms-project-xartografiseis
   only: v2
   title:
     el: Χαρτογραφήσεις · Platforms Project 2026
     en: Mappings · Platforms Project 2026
   el:
+  - t: img
+    src: 2026/09/ΕΙΚΟΝΑ-10.jpg
+  - t: work
+    src: 2026/09/ΕΙΚΟΝΑ-5.png
+    title: Χαρτογραφήσεις
+    html: '<p>Οι “χαρτογραφήσεις” είναι ένας γλυπτικός διάλογος ανάμεσα στο ορατό και το αόρατο, στο προσωπικό βίωμα και το συλλογικό αποτύπωμα.</p>
+
+      <p>Μέσα από τη διαφάνεια και την εύθραυστη υλικότητα των ποτηριών, επιχειρώ να αποτυπώσω διαδρομές, συνδέσεις, στιγμές που αφήνουν το ίχνος τους στον χώρο και στον χρόνο.</p>
+
+      <p>Κάθε ποτήρι λειτουργεί ως ένας μικρός σταθμός συλλογής μνήμης και εμπειρίας, που άλλοτε συσσωρεύεται, άλλοτε απομονώνεται, και άλλοτε συνδέεται με άλλους, δημιουργώντας ένα δίκτυο εύθραυστων αλλά υπαρκτών σχέσεων.</p>
+
+      <p>Οι καλωδιώσεις που τα ενώνουν παραπέμπουν σε αόρατες ροές επικοινωνίας, ανταλλαγές λόγγων, συναισθημάτων και πληροφοριών, σε μία συνεχή χαρτογράφηση ανθρώπινων διαδρομών.</p>
+
+      <p>Η χρήση καθημερινών, ευτελών υλικών δεν είναι τυχαία. Μέσα από την μετατόπιση και την επανατοποθέτησή τους στον χώρο της τέχνης, αποκτούν νέα αξία και αποκαλύπτουν την ομορφιά του απλού, το εύθραυστο της σύνδεσης και την ποιοτικότητα του φευγαλέου.</p>
+
+      <p>Το έργο είναι ανοιχτό, όπως ανοιχτός είναι και ο χάρτης της ζωής μας, γεμάτος πιθανά μονοπάτια, επιλογές και προορισμούς.</p>'
   - t: work
     src: 2026/09/platforms26/work-efi-terzi.jpg
     title: ''
     html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
   en:
+  - t: img
+    src: 2026/09/ΕΙΚΟΝΑ-10.jpg
+  - t: work
+    src: 2026/09/ΕΙΚΟΝΑ-5.png
+    title: Mappings
+    html: '<p><em>Mappings </em>is a sculptural dialogue between the visible and the invisible, between personal experience and collective imprint.</p>
+
+      <p>Through the transparency and fragile materiality of the glasses, I seek to capture pathways, connections, and moments that leave their traces across space and time.</p>
+
+      <p>Each glass functions as a small station for collecting memory and experience—sometimes accumulating, sometimes remaining isolated, and sometimes connecting with others to create a network of fragile yet tangible relationships.</p>
+
+      <p>The wires that connect them evoke invisible flows of communication, exchanges of words, emotions, and information, forming an ongoing cartography of human journeys.</p>
+
+      <p>The use of everyday, humble materials is intentional. Through their displacement and recontextualization within the space of art, they acquire new value, revealing the beauty of simplicity, the fragility of connection, and the significance of the fleeting.</p>
+
+      <p>The work remains open, just as the map of our lives remains open—filled with possible paths, choices, and destinations.</p>'
   - t: work
     src: 2026/09/platforms26/work-efi-terzi.jpg
     title: ''
     html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
+cover: 2026/09/platforms26/work-efi-terzi.jpg
