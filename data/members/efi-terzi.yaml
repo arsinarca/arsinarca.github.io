@@ -15,21 +15,26 @@ page:
 el:
   name: Έφη Τερζή
   quote: Αφήστε ελεύθερο το παιδί που κρύβεται μέσα σας
-  bio: |-
-    <p>Η Έφη Τερζή γεννήθηκε στον Πειραιά και έχει κάνει σπουδές στην Νοσηλευτική και στην Παιδαγωγική Προσχολικής Αγωγής στο ΕΚΠΑ. Εργάστηκε στο Ψυχιατρικό Νοσοκομείο Αττικής για 28 έτη και τώρα υπηρετεί στο Δήμο Πειραιώς. Έχει κάνει Μεταπτυχιακές Σπουδές στη Διοίκηση Μονάδων Υγείας και στη Διαχείριση Ανθρώπινου Δυναμικού.</p>
+  bio: '<p>Η Έφη Τερζή γεννήθηκε στον Πειραιά και έχει κάνει σπουδές στην Νοσηλευτική και στην Παιδαγωγική Προσχολικής Αγωγής στο ΕΚΠΑ. Εργάστηκε στο Ψυχιατρικό Νοσοκομείο Αττικής για 28 έτη και τώρα υπηρετεί στο Δήμο Πειραιώς. Έχει κάνει Μεταπτυχιακές Σπουδές στη Διοίκηση Μονάδων Υγείας και στη Διαχείριση Ανθρώπινου Δυναμικού.</p>
+
     <p>Από μικρή είχε ασχοληθεί με την Ζωγραφική λαμβάνοντας το 1ο βραβείο στην ΣΤ Δημοτικού σε ένα διαγωνισμό με θέμα την Ειρήνη και έκτοτε καταπιάνεται με κάθε μορφής τέχνη, όπως κόσμημα, ντεκουπάζ, χορωδία, χορό και γλυπτική.</p>
+
     <p>Πιστεύει ότι μέσα από την Τέχνη μπορεί να προβάλει συναισθήματα που καταπιέζονται στην καθημερινότητα και θέλει να δείξει το Παιδί που κρύβεται μέσα της.</p>
-    <p>Έχει συμμετάσχει σε εκθέσεις κοσμήματος, ντεκουπάζ και γλυπτικής στο Δήμο Κερατσινίου-Δραπετσώνας.</p>
+
+    <p>Έχει συμμετάσχει σε εκθέσεις κοσμήματος, ντεκουπάζ και γλυπτικής στο Δήμο Κερατσινίου-Δραπετσώνας.</p>'
   pageTitle: Έφη Τερζή - Έργα, Εκθέσεις & Συμμετοχές
 en:
   name: Efi Terzi
   quote: Set Free the Child Within You
-  bio: |-
-    <p>Efi Terzi was born in Piraeus, Greece. She studied Nursing and Early Childhood Education at the National and Kapodistrian University of Athens (NKUA). She worked for 28 years at the Psychiatric Hospital of Attica and currently works for the Municipality of Piraeus. She has also completed postgraduate studies in Healthcare Management and Human Resources Management.</p>
+  bio: '<p>Efi Terzi was born in Piraeus, Greece. She studied Nursing and Early Childhood Education at the National and Kapodistrian University of Athens (NKUA). She worked for 28 years at the Psychiatric Hospital of Attica and currently works for the Municipality of Piraeus. She has also completed postgraduate studies in Healthcare Management and Human Resources Management.</p>
+
     <p>Her involvement with painting began during her childhood, when, as a sixth-grade student, she received first prize in a painting competition on the theme of Peace. Since then, creativity and the need for artistic expression have remained an important part of her life.</p>
+
     <p>She has explored various forms of art, including jewelry making, decoupage, choir singing, dance, and sculpture, always seeking new ways to express herself and communicate through creativity.</p>
+
     <p>She strongly believes that Art can bring to the surface emotions that are often suppressed or hidden in everyday life. Through her creative work, she seeks to express her inner world and, above all, to set free the “Child” within her.</p>
-    <p>She has participated in jewelry, decoupage, and sculpture exhibitions organized by the Municipality of Keratsini-Drapetsona.</p>
+
+    <p>She has participated in jewelry, decoupage, and sculpture exhibitions organized by the Municipality of Keratsini-Drapetsona.</p>'
   pageTitle: Efi Terzi - Projects, Exhibitions & Participations
 sections:
 - el:
@@ -38,13 +43,17 @@ sections:
   - t: work
     src: 2026/09/ΕΙΚΟΝΑ-5.png
     title: Χαρτογραφήσεις
-    html: |-
-      <p>Οι “χαρτογραφήσεις” είναι ένας γλυπτικός διάλογος ανάμεσα στο ορατό και το αόρατο, στο προσωπικό βίωμα και το συλλογικό αποτύπωμα.</p>
+    html: '<p>Οι “χαρτογραφήσεις” είναι ένας γλυπτικός διάλογος ανάμεσα στο ορατό και το αόρατο, στο προσωπικό βίωμα και το συλλογικό αποτύπωμα.</p>
+
       <p>Μέσα από τη διαφάνεια και την εύθραυστη υλικότητα των ποτηριών, επιχειρώ να αποτυπώσω διαδρομές, συνδέσεις, στιγμές που αφήνουν το ίχνος τους στον χώρο και στον χρόνο.</p>
+
       <p>Κάθε ποτήρι λειτουργεί ως ένας μικρός σταθμός συλλογής μνήμης και εμπειρίας, που άλλοτε συσσωρεύεται, άλλοτε απομονώνεται, και άλλοτε συνδέεται με άλλους, δημιουργώντας ένα δίκτυο εύθραυστων αλλά υπαρκτών σχέσεων.</p>
+
       <p>Οι καλωδιώσεις που τα ενώνουν παραπέμπουν σε αόρατες ροές επικοινωνίας, ανταλλαγές λόγγων, συναισθημάτων και πληροφοριών, σε μία συνεχή χαρτογράφηση ανθρώπινων διαδρομών.</p>
+
       <p>Η χρήση καθημερινών, ευτελών υλικών δεν είναι τυχαία. Μέσα από την μετατόπιση και την επανατοποθέτησή τους στον χώρο της τέχνης, αποκτούν νέα αξία και αποκαλύπτουν την ομορφιά του απλού, το εύθραυστο της σύνδεσης και την ποιοτικότητα του φευγαλέου.</p>
-      <p>Το έργο είναι ανοιχτό, όπως ανοιχτός είναι και ο χάρτης της ζωής μας, γεμάτος πιθανά μονοπάτια, επιλογές και προορισμούς.</p>
+
+      <p>Το έργο είναι ανοιχτό, όπως ανοιχτός είναι και ο χάρτης της ζωής μας, γεμάτος πιθανά μονοπάτια, επιλογές και προορισμούς.</p>'
   - t: work
     src: 2026/09/ΕΙΚΟΝΑ-8.jpg
     title: Ο Μικρός Πρίγκιπας
@@ -60,26 +69,28 @@ sections:
   - t: work
     src: 2026/09/EIKONA-1-scaled.jpg
     title: Η Φλόγα της Ελευθερίας πετά στο Διάστημα
-    html: |-
-      <p>Το άγαλμα της Ελευθερίας προβάλλει μέσα από τη Γη για να δώσει σπίθα στη φλόγα της Ελευθερίας στον Αστροναύτη στο Διάστημα που ύπταται.</p>
+    html: <p>Το άγαλμα της Ελευθερίας προβάλλει μέσα από τη Γη για να δώσει σπίθα στη φλόγα της Ελευθερίας στον Αστροναύτη στο Διάστημα που ύπταται.</p>
   - t: work
     src: 2026/09/EIKONA-2-scaled.jpg
     title: Το παρόν είναι άρρηκτα δεμένο με το παρελθόν
-    html: |-
-      <p>Χαρτοπολτός, σύρμα, κλωστή και άλλα υλικά συνθέτουν την απεικόνιση του Παρθενώνα με τη μορφή μιας σύγχρονης Μπαλαρίνας που κρατά στα χέρια της μία αρχαία Ελληνική Λύρα</p>
+    html: <p>Χαρτοπολτός, σύρμα, κλωστή και άλλα υλικά συνθέτουν την απεικόνιση του Παρθενώνα με τη μορφή μιας σύγχρονης Μπαλαρίνας που κρατά στα χέρια της μία αρχαία Ελληνική Λύρα</p>
   en:
   - t: img
     src: 2026/09/ΕΙΚΟΝΑ-10.jpg
   - t: work
     src: 2026/09/ΕΙΚΟΝΑ-5.png
     title: Mappings
-    html: |-
-      <p><em>Mappings </em>is a sculptural dialogue between the visible and the invisible, between personal experience and collective imprint.</p>
+    html: '<p><em>Mappings </em>is a sculptural dialogue between the visible and the invisible, between personal experience and collective imprint.</p>
+
       <p>Through the transparency and fragile materiality of the glasses, I seek to capture pathways, connections, and moments that leave their traces across space and time.</p>
+
       <p>Each glass functions as a small station for collecting memory and experience—sometimes accumulating, sometimes remaining isolated, and sometimes connecting with others to create a network of fragile yet tangible relationships.</p>
+
       <p>The wires that connect them evoke invisible flows of communication, exchanges of words, emotions, and information, forming an ongoing cartography of human journeys.</p>
+
       <p>The use of everyday, humble materials is intentional. Through their displacement and recontextualization within the space of art, they acquire new value, revealing the beauty of simplicity, the fragility of connection, and the significance of the fleeting.</p>
-      <p>The work remains open, just as the map of our lives remains open—filled with possible paths, choices, and destinations.</p>
+
+      <p>The work remains open, just as the map of our lives remains open—filled with possible paths, choices, and destinations.</p>'
   - t: work
     src: 2026/09/ΕΙΚΟΝΑ-8.jpg
     title: The Little Prince
@@ -93,10 +104,23 @@ sections:
   - t: work
     src: 2026/09/EIKONA-1-scaled.jpg
     title: The Flame of Freedom Flies into Space
-    html: |-
-      <p>The Statue of Liberty emerges from the Earth to ignite the flame of freedom held by the astronaut floating in space.</p>
+    html: <p>The Statue of Liberty emerges from the Earth to ignite the flame of freedom held by the astronaut floating in space.</p>
   - t: work
     src: 2026/09/EIKONA-2-scaled.jpg
     title: The Present Is Inextricably Bound to the Past
-    html: |-
-      <p>Papier-mâché, wire, thread, and other materials come together to create a depiction of the Parthenon in the form of a contemporary ballerina holding an ancient Greek lyre in her hands.</p>
+    html: <p>Papier-mâché, wire, thread, and other materials come together to create a depiction of the Parthenon in the form of a contemporary ballerina holding an ancient Greek lyre in her hands.</p>
+- exhibition: 2026-platforms-project-xartografiseis
+  only: v2
+  title:
+    el: Χαρτογραφήσεις · Platforms Project 2026
+    en: Mappings · Platforms Project 2026
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-efi-terzi.jpg
+    title: ''
+    html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-efi-terzi.jpg
+    title: ''
+    html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
