@@ -13,65 +13,80 @@ page:
 el:
   name: Αναστάσης Αργυρόπουλος
   quote: ''
-  bio: |-
-    <p>Ο Αναστάσης Αργυρόπουλος γεννήθηκε το 2007 στην Αθήνα. Σπουδάζει στην σχολή Καλών Τεχνών των Ιωαννίνων, στον τομέα της Ζωγραφικής.<br>
-    Έχει παρουσιάσει τα έργα του σε μια ομαδική έκθεση και σήμερα επεκτείνει τις καλλιτεχνικές του γνώσεις μέσω της σχολής και προσωπικού πειραματισμού.</p>
+  bio: '<p>Ο Αναστάσης Αργυρόπουλος γεννήθηκε το 2007 στην Αθήνα. Σπουδάζει στην σχολή Καλών Τεχνών των Ιωαννίνων, στον τομέα της Ζωγραφικής.<br>
+
+    Έχει παρουσιάσει τα έργα του σε μια ομαδική έκθεση και σήμερα επεκτείνει τις καλλιτεχνικές του γνώσεις μέσω της σχολής και προσωπικού πειραματισμού.</p>'
   pageTitle: Αναστάσης Αργυρόπουλος - Έργα, Εκθέσεις & Συμμετοχές
 en:
   name: Anastasis Argyropoulos
   quote: ''
-  bio: |-
-    <p>Anastasis Argyropoulos was born in 2007 in Athens. He is currently studying at the School of Fine Arts at the University of Ioannina as a second year student, specializing in Painting. <br>
-    He has presented his work in one group exhibition, and today he continues to expand his artistic skill through his studies and personal experimentation.</p>
+  bio: '<p>Anastasis Argyropoulos was born in 2007 in Athens. He is currently studying at the School of Fine Arts at the University of Ioannina as a second year student, specializing in Painting. <br>
+
+    He has presented his work in one group exhibition, and today he continues to expand his artistic skill through his studies and personal experimentation.</p>'
   pageTitle: Anastasis Argyropoulos - Projects, Exhibitions & Participations
 sections:
 - el:
   - t: work
     src: 2026/09/ca5602aa-7412-443e-b37b-c74db43e16d9.jpg
     title: Ροζ Αστικό Τοπίο
-    html: |-
-      <p>Xαρτί ελέρε, ακρυλικά χρώματα , μαρκαδόροι, στυλό<br>
-      Διαστάσεις: 50 x 70 εκ</p>
+    html: '<p>Xαρτί ελέρε, ακρυλικά χρώματα , μαρκαδόροι, στυλό<br>
+
+      Διαστάσεις: 50 x 70 εκ</p>'
   - t: work
     src: 2026/09/36602510-dfbf-4cdc-8a84-07747dc0a59a.jpg
     title: Δεμένος σε Οργή
-    html: |-
-      <p>Καμβάς, ακρυλικά χρώματα<br>
-      Διαστάσεις: 90 x 60 εκ.</p>
+    html: '<p>Καμβάς, ακρυλικά χρώματα<br>
+
+      Διαστάσεις: 90 x 60 εκ.</p>'
   - t: work
     src: 2026/09/8d9c2eec-532b-413f-a791-a2aa6867a095.jpg
     title: Γυναικεία Μορφή
-    html: |-
-      <p>Α4 ακουαρέλα, ξυλομπογιές, μαρκαδόροι, μολύβι, στυλό<br>
-      Διαστάσεις: Α4 ακουαρέλα</p>
+    html: '<p>Α4 ακουαρέλα, ξυλομπογιές, μαρκαδόροι, μολύβι, στυλό<br>
+
+      Διαστάσεις: Α4 ακουαρέλα</p>'
   - t: work
     src: 2026/09/281d85d5-0d77-46af-adac-ec5d0358de9d.jpg
     title: Αιώνια Διαμάχη
-    html: |-
-      <p>Χαρτί ελέρε, κάρβουνο<br>
-      Διαστάσεις: 50 x 70 εκ.</p>
+    html: '<p>Χαρτί ελέρε, κάρβουνο<br>
+
+      Διαστάσεις: 50 x 70 εκ.</p>'
   en:
   - t: work
     src: 2026/09/ca5602aa-7412-443e-b37b-c74db43e16d9-1.jpg
     title: Pink Urban Landscape
-    html: |-
-      <p>Hahnemühle paper, acrylic paints, markers, pen</p>
-      <p>Dimensions: 50 × 70 cm</p>
+    html: '<p>Hahnemühle paper, acrylic paints, markers, pen</p>
+
+      <p>Dimensions: 50 × 70 cm</p>'
   - t: work
     src: 2026/09/36602510-dfbf-4cdc-8a84-07747dc0a59a-1.jpg
     title: Bound in Rage
-    html: |-
-      <p>Canvas, acrylic paints</p>
-      <p>Dimensions: 90 × 60 cm</p>
+    html: '<p>Canvas, acrylic paints</p>
+
+      <p>Dimensions: 90 × 60 cm</p>'
   - t: work
     src: 2026/09/8d9c2eec-532b-413f-a791-a2aa6867a095-1.jpg
     title: Female Figure
-    html: |-
-      <p>A4 watercolor paper, colored pencils, markers, pencil, pen</p>
-      <p>Dimensions: A4 watercolor paper</p>
+    html: '<p>A4 watercolor paper, colored pencils, markers, pencil, pen</p>
+
+      <p>Dimensions: A4 watercolor paper</p>'
   - t: work
     src: 2026/09/281d85d5-0d77-46af-adac-ec5d0358de9d-1.jpg
     title: Eternal Conflict
-    html: |-
-      <p>Hahnemühle paper, charcoal</p>
-      <p>Dimensions: 50 × 70 cm</p>
+    html: '<p>Hahnemühle paper, charcoal</p>
+
+      <p>Dimensions: 50 × 70 cm</p>'
+- exhibition: 2026-platforms-project-xartografiseis
+  only: v2
+  title:
+    el: Χαρτογραφήσεις · Platforms Project 2026
+    en: Mappings · Platforms Project 2026
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-anastasis-argyropoulos.jpg
+    title: ''
+    html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-anastasis-argyropoulos.jpg
+    title: ''
+    html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
