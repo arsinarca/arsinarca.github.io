@@ -11,13 +11,26 @@ page: null
 el:
   name: Ιωάννα Καρατζή
   quote: ''
-  bio: |-
-    <p>Η Καρατζή Ιωάννα γεννήθηκε στο Ηράκλειο Κρήτης. Είναι απόφοιτος της Σχολής Καλών Τεχνών της Φλώρινας με ειδίκευση στην Γλυπτική, καθώς και της Σχολής Κινηματογράφου Τηλεόρασης “Λυκούργου Σταυράκου”, όπου σπούδασε Σκηνογραφία-Ενδυματολογία. Παράλληλα με τις Ακαδημαϊκές της Σπουδές, παρακολούθησε μαθήματα Αγιογραφίας-Τοιχογραφίας. Το 1996, βραβεύτηκε ως Αγιογράφος στο Springfield των Η.Π.Α. Σήμερα εργάζεται ως Εικαστικός στον χώρο της Εκπαίδευσης και επίσης παρακολουθεί μαθήματα Γλυπτικής, με δάσκαλο τον Γλύπτη Θανάση Μπερούτσο. Από το 1992,παίρνει μέρος σε ομαδικές εκθέσεις. Έργα της βρίσκονται στην Ελλάδα και στο Εξωτερικό.</p>
+  bio: <p>Η Καρατζή Ιωάννα γεννήθηκε στο Ηράκλειο Κρήτης. Είναι απόφοιτος της Σχολής Καλών Τεχνών της Φλώρινας με ειδίκευση στην Γλυπτική, καθώς και της Σχολής Κινηματογράφου Τηλεόρασης “Λυκούργου Σταυράκου”, όπου σπούδασε Σκηνογραφία-Ενδυματολογία. Παράλληλα με τις Ακαδημαϊκές της Σπουδές, παρακολούθησε μαθήματα Αγιογραφίας-Τοιχογραφίας. Το 1996, βραβεύτηκε ως Αγιογράφος στο Springfield των Η.Π.Α. Σήμερα εργάζεται ως Εικαστικός στον χώρο της Εκπαίδευσης και επίσης παρακολουθεί μαθήματα Γλυπτικής, με δάσκαλο τον Γλύπτη Θανάση Μπερούτσο. Από το 1992,παίρνει μέρος σε ομαδικές εκθέσεις. Έργα της βρίσκονται στην Ελλάδα και στο Εξωτερικό.</p>
   pageTitle: ''
 en:
   name: Ioanna Karatzi
   quote: ''
-  bio: |-
-    <p>Ioanna Karatzi was born in Iraklio, Crete.She is graduate of the School of Fine Arts in Florina specializing in Sculpture, as well as the Lykourgos Stavrakos Film and Television School,where she studied Set and Costume Design.Alongside her Academic Studies ,she attended courses in iconography and mural painting.In 1996, she was awarded a prize as an iconographer in Springfield, U.S.A.Today, she works as a visual artist in the field of Education and Simultaneously attends Sculpture classes,under the instruction of SculptorThanasis Beroutsos.Since1992, she has participated in group exhibitions. Her works can be found in Greece and abroad.</p>
+  bio: <p>Ioanna Karatzi was born in Iraklio, Crete.She is graduate of the School of Fine Arts in Florina specializing in Sculpture, as well as the Lykourgos Stavrakos Film and Television School,where she studied Set and Costume Design.Alongside her Academic Studies ,she attended courses in iconography and mural painting.In 1996, she was awarded a prize as an iconographer in Springfield, U.S.A.Today, she works as a visual artist in the field of Education and Simultaneously attends Sculpture classes,under the instruction of SculptorThanasis Beroutsos.Since1992, she has participated in group exhibitions. Her works can be found in Greece and abroad.</p>
   pageTitle: ''
-sections: []
+sections:
+- exhibition: 2026-platforms-project-xartografiseis
+  only: v2
+  title:
+    el: Χαρτογραφήσεις · Platforms Project 2026
+    en: Mappings · Platforms Project 2026
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-ioanna-karatzi.jpg
+    title: ''
+    html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-ioanna-karatzi.jpg
+    title: ''
+    html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
