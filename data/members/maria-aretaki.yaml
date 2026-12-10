@@ -121,3 +121,18 @@ sections:
       Dimensions: 40 × 30 cm</p>
 
       <p>Tied to the end of the thread, people who saw their lives unravel in a single moment.</p><p>Our life is, in the end, a thread, ready to go back to the spindle, to become a ball of yarn and to make a new life from the beginning…</p>'
+- exhibition: 2026-platforms-project-xartografiseis
+  only: v2
+  title:
+    el: Χαρτογραφήσεις · Platforms Project 2026
+    en: Mappings · Platforms Project 2026
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-maria-aretaki.jpg
+    title: ''
+    html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-maria-aretaki.jpg
+    title: ''
+    html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
