@@ -11,19 +11,38 @@ page: null
 el:
   name: Κωνσταντίνα Γεωργαλά Γρηγορίου
   quote: ''
-  bio: |-
-    <p>Η Κωνσταντίνα Γεωργαλά Γρηγορίου γεννήθηκε στον Πειραιά. Σπούδασε αρχιτεκτονικό, μηχανολογικό και σχέδιο μόδας.<br>
+  bio: '<p>Η Κωνσταντίνα Γεωργαλά Γρηγορίου γεννήθηκε στον Πειραιά. Σπούδασε αρχιτεκτονικό, μηχανολογικό και σχέδιο μόδας.<br>
+
     Παρακολούθησε μαθήματα ζωγραφικής και αγιογραφίας με δασκάλους τον Σπύρο Κουκουλομάτη, Ηρακλή Παρχαρίδη και Κώστα Ζάγγα. Αργότερα με καθηγητές τον Π.Μπελντέκο και Δ.Σαρασίτη μπαίνει Πέμπτη στην σχολή καλών τεχνών της Φλώρινας. <br>
+
     Τα τελευταία χρόνια παρακολουθεί μαθήματά γλυπτικής με δασκάλους τον Gagik Altunyan και Θανάση Μπερούτσο.<br>
-    Έχει πραγματοποιήσει 8 ατομικές και περισσότερες από 40 ομαδικές στην Ελλάδα και το εξωτερικό.</p>
+
+    Έχει πραγματοποιήσει 8 ατομικές και περισσότερες από 40 ομαδικές στην Ελλάδα και το εξωτερικό.</p>'
   pageTitle: ''
 en:
   name: Konstantina Georgala Grigoriou
   quote: ''
-  bio: |-
-    <p>Konstantina Georgala Grigoriou was born in Piraeus, Greece. She studied architectural design, mechanical engineering, and fashion design.<br>
+  bio: '<p>Konstantina Georgala Grigoriou was born in Piraeus, Greece. She studied architectural design, mechanical engineering, and fashion design.<br>
+
     She attended painting and iconography classes under the guidance of Spiros Koukoulomatis, Heraklis Parchαridis, and Kostas Zaggas. Later, with professors P. Beldeko and D. Sarasitis, she was admitted fifth to the School of Fine Arts in Florina.<br>
+
     In recent years, she has been studying sculpture under the guidance of Gagik Altunyan and Thanasis Beroutsos.<br>
-    She has held 8 solo exhibitions and participated in more than 40 group exhibitions in Greece and abroad.</p>
+
+    She has held 8 solo exhibitions and participated in more than 40 group exhibitions in Greece and abroad.</p>'
   pageTitle: ''
-sections: []
+sections:
+- exhibition: 2026-platforms-project-xartografiseis
+  only: v2
+  title:
+    el: Χαρτογραφήσεις · Platforms Project 2026
+    en: Mappings · Platforms Project 2026
+  el:
+  - t: work
+    src: 2026/09/platforms26/work-konstantina-georgala-grigoriou.jpg
+    title: ''
+    html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
+  en:
+  - t: work
+    src: 2026/09/platforms26/work-konstantina-georgala-grigoriou.jpg
+    title: ''
+    html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
