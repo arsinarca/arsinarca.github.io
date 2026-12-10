@@ -25,7 +25,11 @@ function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return false; }
 }
 if (!webglOK()) { stage.classList.add('no-gl'); setView('archive'); }
-else init();
+else {
+  // οι ετικέτες στα χαρτόκουτα γράφονται με τις γραμματοσειρές του site: περίμενέ τες λίγο
+  const f = document.fonts && document.fonts.load ? Promise.all(['700 40px Commissioner', '600 19px "JetBrains Mono"'].map((q) => document.fonts.load(q))).catch(() => 0) : Promise.resolve();
+  Promise.race([f, new Promise((r) => setTimeout(r, 1200))]).then(init);
+}
 
 function init() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
@@ -75,41 +79,61 @@ function init() {
     const w = m.founder ? 2.3 : 1.35 + Math.min(m.works, 30) / 60;
     const h = m.founder ? 1.6 : 0.55 + Math.log(1 + m.works) * 0.32;
     const g = new THREE.Group();
+    // χαρτόκουτο: ξύλο-καφέ χαρτόνι, ετικέτα με το όνομα μπροστά, βέλη «αυτή η πλευρά πάνω» στα πλάγια
     const bodyGeo = new THREE.BoxGeometry(w, h, w);
-    const body = new THREE.Mesh(bodyGeo, new THREE.MeshBasicMaterial({ color: COL.face, transparent: true, opacity: 0.94 }));
+    const shade = [0xd6ccc1, 0xb3a99e, 0x3a2e26, 0x3a2e26, 0xf3ede6, 0xa39a90]; // +x −x +y −y +z −z: ψεύτικος φωτισμός
+    const faceTex = [kraftSide(), kraftSide(), kraftTex(), kraftTex(), kraftFront(m.name, i + 1), kraftTex()];
+    const bodyMats = shade.map((c, k) => new THREE.MeshBasicMaterial({ color: c, map: faceTex[k] }));
+    bodyMats.forEach((mm, k) => (mm.userData.base = shade[k]));
+    const body = new THREE.Mesh(bodyGeo, bodyMats);
     body.position.y = h / 2;
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(bodyGeo), new THREE.LineBasicMaterial({ color: COL.line, transparent: true, opacity: 0.9 }));
     edges.position.y = h / 2;
-    // καπάκι με άρθρωση στην πίσω ακμή
-    const hinge = new THREE.Group(); hinge.position.set(0, h, -w / 2);
-    const lidGeo = new THREE.BoxGeometry(w * 1.04, 0.06, w * 1.04);
-    const side = new THREE.MeshBasicMaterial({ color: 0x24171e });
-    const top = new THREE.MeshBasicMaterial({ color: 0x8a7f86 });
-    const lid = new THREE.Mesh(lidGeo, [side, side, top, side, side, side]);
-    lid.position.set(0, 0.03, w / 2);
-    const lidEdges = new THREE.LineSegments(new THREE.EdgesGeometry(lidGeo), new THREE.LineBasicMaterial({ color: COL.line }));
-    lidEdges.position.copy(lid.position);
-    hinge.add(lid, lidEdges);
+    // τέσσερα πτερύγια: τα δύο μακριά (μπρος/πίσω) πάνω, τα δύο κοντά (πλάγια) από κάτω
+    const T = 0.035;
+    const flapLine = new THREE.LineBasicMaterial({ color: COL.line });
+    const under = new THREE.MeshBasicMaterial({ color: 0x8c6a48, map: kraftTex() });
+    const mkTop = (offV) => { const mm = new THREE.MeshBasicMaterial({ color: 0xe8e0d8, map: kraftTex() }); mm.userData.offV = offV; return mm; };
+    const tops = [mkTop(0.5), mkTop(0)];
+    const flap = (geoW, geoD, topMat, pos) => {
+      const geo = new THREE.BoxGeometry(geoW, T, geoD);
+      const mesh = new THREE.Mesh(geo, topMat ? [under, under, topMat, under, under, under] : under);
+      mesh.position.copy(pos);
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(geo), flapLine); e.position.copy(pos);
+      return [mesh, e];
+    };
+    const hinges = [];
+    const mkHinge = (x, z, parts) => { const hg = new THREE.Group(); hg.position.set(x, h, z); hg.add(...parts); g.add(hg); hinges.push(hg); return hg; };
+    const back = mkHinge(0, -w / 2, flap(w, w / 2, tops[0], new THREE.Vector3(0, T * 1.5, w / 4)));
+    const front = mkHinge(0, w / 2, flap(w, w / 2, tops[1], new THREE.Vector3(0, T * 1.5, -w / 4)));
+    const left = mkHinge(-w / 2, 0, flap(w / 2, w * 0.96, null, new THREE.Vector3(w / 4, T * 0.5, 0)));
+    const right = mkHinge(w / 2, 0, flap(w / 2, w * 0.96, null, new THREE.Vector3(-w / 4, T * 0.5, 0)));
+    const hinge = { back, front, left, right };
     // το έργο μέσα στο κουτί
     const card = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.9, w * 0.9), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, side: THREE.DoubleSide }));
     card.position.set(0, h * 0.5, 0); card.visible = false;
+    const setTop = (img) => {
+      const t = topTexture(img, m.initials);
+      tops.forEach((mm) => { const c = t.clone(); c.needsUpdate = true; c.repeat.set(1, 0.5); c.offset.set(0, mm.userData.offV); mm.map = c; mm.needsUpdate = true; });
+    };
     if (m.thumb) {
       loader.load(m.thumb, (t) => {
         t.colorSpace = THREE.SRGBColorSpace; card.material.map = t; card.material.needsUpdate = true;
         const a = t.image.width / t.image.height; card.scale.set(a >= 1 ? 1 : a, a >= 1 ? 1 / a : 1, 1);
-        const c = t.clone(); c.needsUpdate = true; c.repeat.set(a >= 1 ? 1 / a : 1, a >= 1 ? 1 : a); c.offset.set(a >= 1 ? (1 - 1 / a) / 2 : 0, a >= 1 ? 0 : (1 - a) / 2);
-        top.map = c; top.needsUpdate = true; done();
+        setTop(t.image); done();
       }, undefined, done);
     } else {
-      const it = initialsTexture(m.initials); card.material.map = it; card.material.needsUpdate = true; top.map = it; top.needsUpdate = true;
+      const it = initialsTexture(m.initials); card.material.map = it; card.material.needsUpdate = true; setTop(null);
     }
-    g.add(body, edges, hinge, card);
+    const top = tops;
+    const lidEdges = flapLine;
+    g.add(body, edges, card);
     const cx = (i % cols) - (cols - 1) / 2, cz = Math.floor(i / cols) - (Math.ceil(n / cols) - 1) / 2;
     const city = new THREE.Vector3(cx * 3.4 + (rng() - 0.5) * 0.9, 0, cz * 3.4 + (rng() - 0.5) * 0.9);
     g.position.copy(city);
     g.rotation.y = (rng() - 0.5) * 0.35;
     scene.add(g);
-    const b = { m, g, body, edges, lidEdges, hinge, card, top, h, w, city, time: new THREE.Vector3(), target: city.clone(), lidT: 0, lidA: 0, cardT: 0, cardA: 0, on: true };
+    const b = { m, g, body, bodyMats, edges, lidEdges, hinge, card, top, h, w, city, time: new THREE.Vector3(), target: city.clone(), lidT: 0, lidA: 0, cardT: 0, cardA: 0, on: true };
     body.userData.b = b;
     boxes.push(b);
   });
@@ -282,24 +306,27 @@ function init() {
     boxes.forEach((b) => {
       b.g.position.lerp(b.target, reduce ? 1 : 1 - Math.pow(0.002, dt));
       const open = b === selected ? 1 : 0, peek = b === hover && b !== selected ? 1 : 0;
-      b.lidT = open ? -1.95 : peek ? -0.35 : 0;
+      b.lidT = open ? 1 : peek ? 0.18 : 0;
       b.lidA += (b.lidT - b.lidA) * (reduce ? 1 : 1 - Math.pow(0.0005, dt));
-      b.hinge.rotation.x = b.lidA;
+      // πρώτα ανοίγουν τα μακριά πτερύγια, λίγο μετά τα κοντά
+      const la = b.lidA, sa = Math.max(0, (b.lidA - 0.25) / 0.75);
+      b.hinge.back.rotation.x = -2.25 * la; b.hinge.front.rotation.x = 2.25 * la;
+      b.hinge.left.rotation.z = 2.0 * sa; b.hinge.right.rotation.z = -2.0 * sa;
       b.cardT = open; b.cardA += (b.cardT - b.cardA) * (reduce ? 1 : 1 - Math.pow(0.001, dt));
       b.card.visible = b.cardA > 0.01; b.card.material.opacity = b.cardA;
       b.card.position.y = b.h * 0.5 + b.cardA * (b.w * 0.55 + 0.9);
       b.card.quaternion.copy(camera.quaternion);
       const lit = b.on || !route;
-      const col = b === hover || b === selected ? COL.hot : lit ? COL.line : COL.dim;
-      b.edges.material.color.setHex(col); b.lidEdges.material.color.setHex(col);
+      const col = b === hover || b === selected ? COL.hot : lit ? 0x5a4030 : COL.dim;
+      b.edges.material.color.setHex(col); b.lidEdges.color.setHex(col);
       b.edges.material.opacity = lit ? 0.95 : 0.45;
       // ετικέτα
       v.copy(b.g.position); v.y += b.h + 0.35 + b.cardA * (b.w * 1.05 + 0.9); v.project(camera);
       const x = (v.x * 0.5 + 0.5) * host.clientWidth, y = (-v.y * 0.5 + 0.5) * host.clientHeight;
             b.label.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) translate(-50%,-100%)';
       b.label.style.opacity = v.z > 1 ? 0 : b === hover || b === selected ? 1 : 0;
-      const tl = b.top.color.getHex(), want = b === hover || b === selected ? 0xffffff : lit ? 0x9a8f96 : 0x3a3035;
-      if (tl !== want) b.top.color.setHex(want);
+      const want = b === hover || b === selected ? 0xffffff : lit ? 0xe8e0d8 : 0x4a4038;
+      if (b.top[0].color.getHex() !== want) { b.top.forEach((mm) => mm.color.setHex(want)); b.bodyMats.forEach((mm) => mm.color.setHex(lit ? mm.userData.base : new THREE.Color(mm.userData.base).multiplyScalar(0.35).getHex())); }
       b.label.classList.toggle('hot', b === hover || b === selected);
     });
     yearLabels.forEach((yl) => {
@@ -332,6 +359,60 @@ function setView(v) {
 // ---------------------------------------------------------------- βοηθητικά
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+// ---------------------------------------------------------------- χαρτόνι
+function kraftCanvas(W, H, seed) {
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  x.fillStyle = '#c29464'; x.fillRect(0, 0, W, H);
+  const r = mulberry(seed || 3);
+  for (let i = 0; i < W * H / 60; i++) { // ίνες
+    const a = r() * 0.08; x.fillStyle = r() < 0.5 ? 'rgba(90,55,25,' + a + ')' : 'rgba(255,230,190,' + a + ')';
+    x.fillRect(r() * W, r() * H, 1 + r() * 3, 1);
+  }
+  for (let y = 0; y < H; y += 7) { x.fillStyle = 'rgba(80,50,20,0.035)'; x.fillRect(0, y, W, 3); } // κυματοειδές χαρτόνι από μέσα
+  return c;
+}
+function texOf(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+let _kraft = null;
+function kraftTex() { return _kraft || (_kraft = texOf(kraftCanvas(256, 256, 1))); }
+function kraftSide() {
+  const c = kraftCanvas(256, 256, 2); const x = c.getContext('2d');
+  x.strokeStyle = 'rgba(25,15,10,.72)'; x.fillStyle = 'rgba(25,15,10,.72)'; x.lineWidth = 7;
+  [88, 168].forEach((ax) => { x.beginPath(); x.moveTo(ax, 150); x.lineTo(ax, 78); x.stroke(); x.beginPath(); x.moveTo(ax - 20, 98); x.lineTo(ax, 70); x.lineTo(ax + 20, 98); x.fill(); });
+  x.font = '600 19px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.fillText('ΑΥΤΗ Η ΠΛΕΥΡΑ ΠΑΝΩ', 128, 186);
+  return texOf(c);
+}
+function kraftFront(name, no) {
+  const c = kraftCanvas(512, 512, 10 + no); const x = c.getContext('2d');
+  x.save(); x.translate(256, 250); x.rotate(((no * 37) % 9 - 4) * 0.012);
+  x.fillStyle = '#f4efe6'; x.fillRect(-190, -92, 380, 184);
+  x.strokeStyle = 'rgba(40,25,20,.55)'; x.lineWidth = 2; x.strokeRect(-178, -80, 356, 160);
+  x.fillStyle = '#2a1a22'; x.textAlign = 'left';
+  x.font = '500 18px "JetBrains Mono", monospace'; x.fillText('ARS IN ARCA · Νο ' + String(no).padStart(2, '0'), -160, -48);
+  x.font = '700 40px Commissioner, sans-serif';
+  const words = String(name).split(' '); let line = '', y = 6;
+  words.forEach((wd) => { const t = line ? line + ' ' + wd : wd; if (x.measureText(t).width > 320 && line) { x.fillText(line, -160, y); line = wd; y += 44; } else line = t; });
+  x.fillText(line, -160, y);
+  x.restore();
+  x.save(); x.translate(400, 420); x.rotate(-0.25); x.strokeStyle = 'rgba(200,30,70,.55)'; x.fillStyle = 'rgba(200,30,70,.55)'; x.lineWidth = 4;
+  x.strokeRect(-92, -24, 184, 48); x.font = '700 24px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ΕΥΘΡΑΥΣΤΟ', 0, 2); x.restore();
+  return texOf(c);
+}
+function topTexture(img, ini) {
+  const c = kraftCanvas(512, 512, 5); const x = c.getContext('2d');
+  const m = 46, S = 512 - m * 2;
+  if (img) {
+    const a = img.width / img.height, sw = a >= 1 ? img.height : img.width, sx = (img.width - sw) / 2, sy = (img.height - sw) / 2;
+    x.fillStyle = '#f4efe6'; x.fillRect(m - 8, m - 8, S + 16, S + 16);
+    x.drawImage(img, sx, sy, sw, sw, m, m, S, S);
+  } else {
+    x.fillStyle = '#2a1a22'; x.font = '700 150px Commissioner, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(ini, 256, 270);
+  }
+  // ταινία συσκευασίας κατά μήκος της ραφής
+  x.fillStyle = 'rgba(214,184,141,.55)'; x.fillRect(0, 226, 512, 60);
+  x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(0, 232, 512, 6);
+  x.strokeStyle = 'rgba(60,35,20,.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, 256); x.lineTo(512, 256); x.stroke();
+  return texOf(c);
+}
 function initialsTexture(txt) {
   const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
   x.fillStyle = '#2a1a22'; x.fillRect(0, 0, 256, 256);
