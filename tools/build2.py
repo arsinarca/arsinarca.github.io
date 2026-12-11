@@ -230,7 +230,7 @@ def page(lang, cur, title, body, active, other, night=False, extra_head='', scri
 </main>
 <footer class="foot"><div class="wrap">
   <p class="big">{name}<br><span class="it">{'ψυχογεωγραφία της πόλης' if lang == 'el' else 'psychogeography of the city'}</span></p>
-  <div><nav>{''.join('<a href="%s">%s</a>' % (E(u), k) for k, u in (('Facebook', B.SOCIAL['facebook']), ('Instagram', B.SOCIAL['instagram'])))}</nav>
+  <div><nav>{''.join('<a href="%s">%s</a>' % (E(u), k) for k, u in (('Facebook', B.SOCIAL['facebook']), ('Instagram', B.SOCIAL['instagram'])))}<a href="{rel('palio/', cur)}">{'Το παλιό site (αρχείο)' if lang == 'el' else 'The old site (archive)'}</a></nav>
   <p>{E(t['formerly'])} (2020–2026) · {E(t['founder'])}: {'Ελισσάβετ Διονυσοπούλου' if lang == 'el' else 'Elissavet Dionysopoulou'}</p></div>
 </div></footer>
 {scripts}
@@ -507,6 +507,18 @@ def redirects():
         write(old, stub(rel(new, old)))
 
 
+NOT_FOUND = """<!doctype html><html lang="el"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Δεν βρέθηκε – Ars in Arca</title>
+<script>(function(){var d=decodeURI(location.pathname),q=location.search+location.hash,n=null;
+if(/^\/v2(\/|$)/.test(d))n=d.replace(/^\/v2/,'')||'/';
+else if(/^\/site-v2(\/|$)/.test(d))n=d.replace(/^\/site-v2/,'')||'/';
+else if(/^\/docs(\/|$)/.test(d))n=d.replace(/^\/docs/,'/palio');
+if(n&&n!==d)location.replace(encodeURI(n)+q);})();</script>
+<style>body{font-family:system-ui,sans-serif;background:#120b10;color:#efe4d6;text-align:center;padding:14vh 1.5rem}a{color:#ff2e93}</style>
+<h1>Η σελίδα δεν βρέθηκε</h1><p>Page not found.</p><p><a href="/">Ars in Arca</a> · <a href="/palio/">Το παλιό site</a></p></html>
+"""
+
+
 def main():
     if os.path.exists(OUT):
         for r, ds, fs in os.walk(OUT):
@@ -534,6 +546,8 @@ def main():
             os.makedirs(os.path.dirname(d), exist_ok=True)
             shutil.copy2(os.path.join(B.SRC_UP, src), d)
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
+    # 404: παλιές διευθύνσεις → σωστή θέση (το v2 ήταν στο /v2/, το αντίγραφο του παλιού site είναι πλέον στο /palio/)
+    open(os.path.join(OUT, '404.html'), 'w', encoding='utf8').write(NOT_FOUND)
     write_media()
     print('v2 σελίδες:', len([1 for r, _, fs in os.walk(OUT) for f in fs if f == 'index.html']))
 
