@@ -80,7 +80,7 @@ function init() {
   // εργαστήριο μένουν στο ίδιο τετράγωνο, ο δάσκαλος ανάμεσά τους· οι φίλοι καλλιτέχνες σε ένα τρίτο.
   // Καμία ταμπέλα: η γειτονιά απλώς υπάρχει, όπως σε μια πραγματική πόλη.
   const S = 3.25, G = 2.4;
-  const BLOCKS = { dionysopoulou: { cols: 3, x0: 0, z0: 0 }, beroutsos: { cols: 3, x0: 3 * S + G, z0: 0 }, friends: { cols: 3, x0: 1.5 * S + G / 2, z0: 4 * S + G } };
+  const BLOCKS = { dionysopoulou: { cols: 3, x0: 0, z0: 0 }, beroutsos: { cols: 3, x0: 3 * S + G, z0: 0 }, friends: { cols: 3, x0: 1.5 * S + G / 2, z0: 4 * S + 0.35 } };   // οι φίλοι σχεδόν κολλητά: γείτονες, όχι χωριστή συνοικία
   const cityPos = {};
   Object.entries(BLOCKS).forEach(([k, Bk]) => {
     const ms = D.members.filter((m) => (BLOCKS[m.circle] ? m.circle : 'friends') === k);
