@@ -172,6 +172,15 @@ def initials(m, lang):
     return B.initials(m[lang]['name'])
 
 
+def cap(h):
+    """Λεζάντα έργου: όλο το κείμενο, χωρίς κόψιμο, με τις αλλαγές παραγράφου/γραμμής ως <br>."""
+    if not h:
+        return ''
+    parts = re.split(r'(?i)</p\s*>|<br\s*/?>', h)
+    lines = [re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', x))).strip() for x in parts]
+    return '<br>'.join(E(x) for x in lines if x)
+
+
 def plain(h):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h or ''))).strip()
 
@@ -380,7 +389,7 @@ def build_artist(m, lang):
         txt = ''.join('<div class="prose">%s</div>' % strip_links(x, cur) for x in s['texts'])
         figs = ''.join('<figure class="work"><button type="button" data-full="%s" data-title="%s"><img src="%s" alt="%s" loading="lazy"></button><figcaption>%s%s</figcaption></figure>' % (
             img(it['src'], 'l', cur), E(it['title']), img(it['src'], 'm', cur), E(it['title'] or d['name']),
-            ('<b>%s</b>' % E(it['title'])) if it['title'] else '', plain(it['html'])[:220] and E(plain(it['html'])[:220])) for it in s['items'])
+            ('<b>%s</b>' % E(it['title'])) if it['title'] else '', cap(it['html'])) for it in s['items'])
         secs.append(head + txt + ('<div class="works">%s</div>' % figs if figs else ''))
     site = ('<p style="margin-top:18px"><a class="btn" href="%s" target="_blank" rel="noopener">%s →</a></p>' % (E(m['website']), t['website'])) if m.get('website') else ''
     body = f'''<div class="wrap">
@@ -427,7 +436,7 @@ def build_event(e, lang):
             if s['ex'] is e and s['items']:
                 figs = ''.join('<figure class="work"><button type="button" data-full="%s" data-title="%s"><img src="%s" alt="%s" loading="lazy"></button><figcaption>%s%s</figcaption></figure>' % (
                     img(it['src'], 'l', cur), E(it['title']), img(it['src'], 'm', cur), E(it['title'] or m[lang]['name']),
-                    ('<b>%s</b>' % E(it['title'])) if it['title'] else '', E(plain(it['html'])[:200])) for it in s['items'])
+                    ('<b>%s</b>' % E(it['title'])) if it['title'] else '', cap(it['html'])) for it in s['items'])
                 works.append('<div class="sec-title"><h3><a href="%s">%s</a></h3></div><div class="works">%s</div>' % (rel(apath(m, lang), cur), E(m[lang]['name']), figs))
     gal = ''.join('<figure class="work"><button type="button" data-full="%s" data-title="%s"><img src="%s" alt="%s" loading="lazy"></button><figcaption>%s</figcaption></figure>' % (
         img(g['src'], 'l', cur), E(plain(g.get('caption') or '')), img(g['src'], 'm', cur), E(plain(g.get('caption') or ev_title(e, lang))), E(plain(g.get('caption') or '')))
