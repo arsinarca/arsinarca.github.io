@@ -309,8 +309,6 @@ def build_home(lang):
     pub = [e for e in EXS if not e.get('draft')]
     data_m = []
     for m in MEMBERS:
-        if m.get('status') == 'past':
-            continue
         ex = exs_of(m)
         nw = n_works(m)
         meta = []
@@ -322,7 +320,8 @@ def build_home(lang):
                        'thumb': data_uri(fi) if fi else None, 'works': nw, 'exs': [e['slug'] for e in ex],
                        'first': min([e['year'] for e in ex if not e.get('draft')] or [m.get('since') or 2020]),
                        'founder': m.get('status') == 'founder', 'meta': ' · '.join(meta),
-                       'circle': m.get('circle') or 'friends', 'teacher': m.get('status') == 'founder' or bool(m.get('teacher'))})
+                       'circle': m.get('circle') or 'friends', 'teacher': m.get('status') == 'founder' or bool(m.get('teacher')),
+                       'past': m.get('status') == 'past'})
     data_e = [{'slug': e['slug'], 'year': e['year'], 'title': ev_title(e, lang), 'meta': plain(ev_meta(e, lang)) or (t['draftNote'] if e.get('draft') else ''),
                'url': rel(epath(e, lang), cur), 'participants': B.PART.get(e['slug'], []), 'draft': bool(e.get('draft'))} for e in EXS]
     latest = max(range(len(EXS)), key=lambda i: (not EXS[i].get('draft'), len(B.PART.get(EXS[i]['slug'], [])) > 1, str(EXS[i].get('date') or EXS[i]['year'])))
@@ -332,7 +331,7 @@ def build_home(lang):
     yrs = sorted({e['year'] for e in EXS}, reverse=True)   # οι νεότερες πρώτες: η λίστα μεγαλώνει προς τα κάτω χωρίς να κόβεται
     chips = ''.join('<div class="rt-year"><span class="y">%s</span><div>%s</div></div>' % (y, ''.join(chip(e) for e in EXS if e['year'] == y)) for y in yrs)
     arch_m = ''.join('<li><a href="%s">%s<small>%s</small></a></li>' % (rel(apath(m, lang), cur), E(m[lang]['name']), E(d['meta']))
-                     for m, d in zip([m for m in MEMBERS if m.get('status') != 'past'], data_m))
+                     for m, d in zip(MEMBERS, data_m))
     arch_e = ''.join('<li><a href="%s"><span><span class="y">%s</span> %s</span><small>%s</small></a></li>'
                      % (rel(epath(e, lang), cur), e['year'], E(ev_title(e, lang)), t['proposal'] if e.get('draft') else E(plain(tr(e.get('venue'), lang))))
                      for e in reversed(EXS))

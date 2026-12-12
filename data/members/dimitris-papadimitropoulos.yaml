@@ -1,0 +1,21 @@
+# Μέλος της ομάδας. status: active | past · since/until: χρονιές · photo: διαδρομή στο uploads ή κενό
+slug: dimitris-papadimitropoulos
+order: 900
+status: past
+circle: friends
+since: 2020
+until: null
+photo: null
+links: []
+website: null
+el:
+  name: Δημήτρης Παπαδημητρόπουλος
+  quote: ''
+  bio: ''
+  pageTitle: ''
+en:
+  name: Dimitris Papadimitropoulos
+  quote: ''
+  bio: ''
+  pageTitle: ''
+sections: []

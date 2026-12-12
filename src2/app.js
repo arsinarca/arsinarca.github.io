@@ -66,7 +66,7 @@ function init() {
 
   // ---------------------------------------------------------- τα κουτιά
   const loader = new THREE.TextureLoader();
-  let loaded = 0; const toLoad = D.members.filter((m) => m.thumb).length;
+  let loaded = 0; const toLoad = D.members.filter((m) => m.thumb && !m.past).length;
   const prog = document.querySelector('.loading b');
   const loadingEl = document.querySelector('.loading');
   const done = () => { loaded++; if (prog) prog.textContent = Math.round((loaded / Math.max(toLoad, 1)) * 100) + '%'; if (loaded >= toLoad) loadingEl && loadingEl.classList.add('gone'); };
@@ -137,7 +137,7 @@ function init() {
       const t = topTexture(img, m.initials);
       tops.forEach((mm) => { const c = t.clone(); c.needsUpdate = true; c.repeat.set(1, 0.5); c.offset.set(0, mm.userData.offV); mm.map = c; mm.needsUpdate = true; });
     };
-    if (m.thumb) {
+    if (m.thumb && !m.past) {
       loader.load(m.thumb, (t) => {
         t.colorSpace = THREE.SRGBColorSpace; card.material.map = t; card.material.needsUpdate = true;
         const a = t.image.width / t.image.height; card.scale.set(a >= 1 ? 1 : a, a >= 1 ? 1 / a : 1, 1);
@@ -352,13 +352,14 @@ function init() {
     boxes.forEach((b) => {
       b.g.position.lerp(b.target, reduce ? 1 : 1 - Math.pow(0.002, dt));
       const open = b === selected ? 1 : 0, peek = b === hover && b !== selected ? 1 : 0;
-      b.lidT = open ? 1 : peek ? 0.18 : 0;
+      // ένα μέλος που δεν είναι πια μαζί μας: το κουτί του μένει στη θέση του, ανοιχτό και άδειο
+      b.lidT = b.m.past ? (open ? 1 : 0.92) : open ? 1 : peek ? 0.18 : 0;
       b.lidA += (b.lidT - b.lidA) * (reduce ? 1 : 1 - Math.pow(0.0005, dt));
       // πρώτα ανοίγουν τα μακριά πτερύγια, λίγο μετά τα κοντά
       const la = b.lidA, sa = Math.max(0, (b.lidA - 0.25) / 0.75);
       b.hinge.back.rotation.x = -2.25 * la; b.hinge.front.rotation.x = 2.25 * la;
       b.hinge.left.rotation.z = 2.0 * sa; b.hinge.right.rotation.z = -2.0 * sa;
-      b.cardT = open; b.cardA += (b.cardT - b.cardA) * (reduce ? 1 : 1 - Math.pow(0.001, dt));
+      b.cardT = b.m.past ? 0 : open; b.cardA += (b.cardT - b.cardA) * (reduce ? 1 : 1 - Math.pow(0.001, dt));
       b.card.visible = b.cardA > 0.01; b.card.material.opacity = b.cardA;
       b.card.position.y = b.h * 0.5 + b.cardA * (b.w * 0.55 + 0.9);
       b.card.quaternion.copy(camera.quaternion);
