@@ -153,6 +153,50 @@ function init() {
     body.userData.b = b;
     boxes.push(b);
   });
+
+  // ---------------------------------------------------------- η πόλη: τετράγωνα, οικόπεδα, δρόμοι, φανοστάτες
+  const cityDeco = new THREE.Group(); scene.add(cityDeco);
+  const flat = (pts, mat) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat); l.computeLineDistances && l.computeLineDistances(); return l; };
+  const rect = (x0, z0, x1, z1, y) => [new THREE.Vector3(x0, y, z0), new THREE.Vector3(x1, y, z0), new THREE.Vector3(x1, y, z1), new THREE.Vector3(x0, y, z1), new THREE.Vector3(x0, y, z0)];
+  const plateMat = new THREE.MeshBasicMaterial({ color: 0x21171c });
+  const curbMat = new THREE.LineBasicMaterial({ color: 0x8a6f7c, transparent: true, opacity: 0.55 });
+  const lotMat = new THREE.LineBasicMaterial({ color: 0x8a6f7c, transparent: true, opacity: 0.16 });
+  const laneMat = new THREE.LineDashedMaterial({ color: 0xd6b88d, dashSize: 0.55, gapSize: 0.45, transparent: true, opacity: 0.4 });
+  const M = S / 2 - 0.12, rects = [];
+  Object.keys(BLOCKS).forEach((k) => {
+    const ps = D.members.filter((m) => (BLOCKS[m.circle] ? m.circle : 'friends') === k).map((m) => cityPos[m.slug]);
+    if (!ps.length) return;
+    const x0 = Math.min(...ps.map((p) => p.x)) - M, x1 = Math.max(...ps.map((p) => p.x)) + M;
+    const z0 = Math.min(...ps.map((p) => p.z)) - M, z1 = Math.max(...ps.map((p) => p.z)) + M;
+    rects.push([x0, z0, x1, z1]);
+    ps.forEach((p) => cityDeco.add(flat(rect(p.x - M + 0.18, p.z - M + 0.18, p.x + M - 0.18, p.z + M - 0.18, 0.09), lotMat)));   // οικόπεδα
+  });
+  // μία ενιαία πλάκα για όλη την πόλη· οι φίλοι μοιράζονται το ίδιο έδαφος με όλους
+  {
+    const x0 = Math.min(...rects.map((r) => r[0])), x1 = Math.max(...rects.map((r) => r[2])), z0 = Math.min(...rects.map((r) => r[1])), z1 = Math.max(...rects.map((r) => r[3]));
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 0.08, z1 - z0), plateMat); plate.position.set((x0 + x1) / 2, 0.04, (z0 + z1) / 2); cityDeco.add(plate);
+    cityDeco.add(flat(rect(x0, z0, x1, z1, 0.085), curbMat));
+  }
+  // δρόμοι: διακεκομμένη γραμμή στη μέση κάθε δρόμου γύρω από τα τετράγωνα
+  const X0 = Math.min(...rects.map((r) => r[0])) - 1.35, X1 = Math.max(...rects.map((r) => r[2])) + 1.35;
+  const Z0 = Math.min(...rects.map((r) => r[1])) - 1.35, Z1 = Math.max(...rects.map((r) => r[3])) + 1.35;
+  cityDeco.add(flat(rect(X0, Z0, X1, Z1, 0.02), laneMat));
+  // ένας δρόμος ανάμεσα στα δύο εργαστήρια, ζωγραφισμένος πάνω στην πλάκα
+  const rA = rects[0], rB = rects[1];
+  if (rA && rB) { const x = (rA[2] + rB[0]) / 2; cityDeco.add(flat([new THREE.Vector3(x, 0.1, Z0), new THREE.Vector3(x, 0.1, Math.min(rA[3], rB[3]) - 0.2)], laneMat)); }
+  // φανοστάτες στις γωνίες των τετραγώνων
+  const lampTex = glowTexture();
+  const poleMat = new THREE.LineBasicMaterial({ color: 0x8a6f7c, transparent: true, opacity: 0.7 });
+  const cx0 = Math.min(...rects.map((r) => r[0])), cx1 = Math.max(...rects.map((r) => r[2])), cz0 = Math.min(...rects.map((r) => r[1])), cz1 = Math.max(...rects.map((r) => r[3]));
+  const lampAt = [[cx0, cz0], [cx1, cz0], [cx0, cz1], [cx1, cz1], [(cx0 + cx1) / 2, cz0], [(cx0 + cx1) / 2, cz1], [cx0, (cz0 + cz1) / 2], [cx1, (cz0 + cz1) / 2]];
+  [[cx0, cz0, cx1, cz1]].forEach(([x0, z0, x1, z1]) => lampAt.forEach(([x, z]) => {
+    const px = x + Math.sign(x - (x0 + x1) / 2) * 0.35, pz = z + Math.sign(z - (z0 + z1) / 2) * 0.35;
+    cityDeco.add(flat([new THREE.Vector3(px, 0.08, pz), new THREE.Vector3(px, 1.15, pz)], poleMat));
+    const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: lampTex, color: 0xffd9a0, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending }));
+    g.position.set(px, 1.2, pz); g.scale.set(0.9, 0.9, 1); cityDeco.add(g);
+    const pool = new THREE.Mesh(new THREE.CircleGeometry(0.9, 24), new THREE.MeshBasicMaterial({ map: lampTex, color: 0xffd9a0, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending }));
+    pool.rotation.x = -Math.PI / 2; pool.position.set(px, 0.095, pz); cityDeco.add(pool);
+  }));
   const bySlug = Object.fromEntries(boxes.map((b) => [b.m.slug, b]));
 
   // διάταξη «χρόνος»: κάθε κουτί στη χρονιά της πρώτης του δράσης
@@ -361,6 +405,7 @@ function init() {
       if (b.top[0].color.getHex() !== want) { b.top.forEach((mm) => mm.color.setHex(want)); b.bodyMats.forEach((mm) => mm.color.setHex(lit ? mm.userData.base : new THREE.Color(mm.userData.base).multiplyScalar(0.35).getHex())); }
       b.label.classList.toggle('hot', b === hover || b === selected);
     });
+    cityDeco.visible = mode === 'city';
     yearLabels.forEach((yl) => {
       if (!stations.visible) { yl.el.style.opacity = 0; return; }
       v.copy(yl.p).project(camera);
