@@ -55,17 +55,21 @@ sections:
     src: 2026/09/platforms26/work-athanasios-beroutsos-ar.jpg
     title: Χαρτογραφήσεις (AR)
     html: '<p>Έργο Επαυξημένης Πραγματικότητας (AR), 2026. Μια ανθρώπινη μορφή ως φωτεινό δίκτυο: οι κόμβοι του είναι τόποι και σταθμοί της βιογραφίας του καλλιτέχνη (Κερατσίνι, Baden, Αθήνα…). Ο επισκέπτης σκάναρε την κάρτα με τον QR κώδικα για να δει το δίκτυο.</p><p><a href="https://beroutsos.gr/ar-viewer/">beroutsos.gr/ar-viewer</a></p>'
+    link: https://beroutsos.gr/ar-viewer/
   - t: work
     src: 2026/09/platforms26/work-athanasios-beroutsos.jpg
     title: ''
     html: '<p>Η κάρτα με τον QR κώδικα: «σκανάρισε για να δεις το δίκτυο».</p>'
+    link: https://beroutsos.gr/ar-viewer/
   en:
   - t: work
     src: 2026/09/platforms26/work-athanasios-beroutsos-ar.jpg
     title: Mappings (AR)
     html: <p>Augmented Reality (AR) work, 2026. A human figure as a glowing network whose nodes are places and moments of the artist’s life (Keratsini, Baden, Athens…). Visitors scanned the QR card to see the network.</p><p><a href="https://beroutsos.gr/ar-viewer/">beroutsos.gr/ar-viewer</a></p>
+    link: https://beroutsos.gr/ar-viewer/
   - t: work
     src: 2026/09/platforms26/work-athanasios-beroutsos.jpg
     title: ''
     html: '<p>The QR card: “scan to see the network”.</p>'
+    link: https://beroutsos.gr/ar-viewer/
 cover: 2026/09/platforms26/work-athanasios-beroutsos-ar.jpg

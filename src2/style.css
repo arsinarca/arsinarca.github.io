@@ -211,3 +211,5 @@ html{scrollbar-color:var(--ink-2) var(--kraft-2)}
 .osm-attr{position:absolute;right:clamp(16px,3vw,40px);bottom:24px;z-index:7;font-family:var(--mono);font-size:10px;color:var(--chalk-2);opacity:.6;text-decoration:none}.osm-attr:hover{opacity:1}
 .stage.timeview .osm-attr,.stage.show-archive .osm-attr{display:none}
 @media (max-width:760px){.osm-attr{bottom:auto;top:180px;right:16px;font-size:9px}}
+.work .w-link,.lb .w-link{display:inline-block;margin-top:8px;font-weight:600;color:var(--mag);text-decoration:none;border-bottom:1px solid currentColor}
+.lb .w-link{color:var(--hot)}

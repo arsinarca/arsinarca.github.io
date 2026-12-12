@@ -140,7 +140,7 @@ def works_of(m, lang):
             if b.get('src') in hide:
                 continue
             if b['t'] == 'work':
-                items.append({'src': b['src'], 'title': b['title'], 'html': b.get('html', '')})
+                items.append({'src': b['src'], 'title': b['title'], 'html': b.get('html', ''), 'link': b.get('link')})
             elif b['t'] == 'gallery':
                 for it in b['items']:
                     cap = it.get('caption') or ''
@@ -170,6 +170,15 @@ def first_img(m):
 
 def initials(m, lang):
     return B.initials(m[lang]['name'])
+
+
+def lnk(it, lang):
+    """Σύνδεσμος έργου (π.χ. προβολή AR): πεδίο link στο έργο, μέσα στο data/members/*.yaml."""
+    u = it.get('link')
+    if not u:
+        return ''
+    lab = it.get('linkLabel') or ('Δες το έργο σε AR →' if lang == 'el' else 'View the work in AR →')
+    return '<a class="w-link" href="%s" target="_blank" rel="noopener">%s</a>' % (E(u), E(lab))
 
 
 def cap(h):
@@ -389,7 +398,7 @@ def build_artist(m, lang):
         txt = ''.join('<div class="prose">%s</div>' % strip_links(x, cur) for x in s['texts'])
         figs = ''.join('<figure class="work"><button type="button" data-full="%s" data-title="%s"><img src="%s" alt="%s" loading="lazy"></button><figcaption>%s%s</figcaption></figure>' % (
             img(it['src'], 'l', cur), E(it['title']), img(it['src'], 'm', cur), E(it['title'] or d['name']),
-            ('<b>%s</b>' % E(it['title'])) if it['title'] else '', cap(it['html'])) for it in s['items'])
+            ('<b>%s</b>' % E(it['title'])) if it['title'] else '', cap(it['html']) + lnk(it, lang)) for it in s['items'])
         secs.append(head + txt + ('<div class="works">%s</div>' % figs if figs else ''))
     site = ('<p style="margin-top:18px"><a class="btn" href="%s" target="_blank" rel="noopener">%s →</a></p>' % (E(m['website']), t['website'])) if m.get('website') else ''
     body = f'''<div class="wrap">
@@ -436,7 +445,7 @@ def build_event(e, lang):
             if s['ex'] is e and s['items']:
                 figs = ''.join('<figure class="work"><button type="button" data-full="%s" data-title="%s"><img src="%s" alt="%s" loading="lazy"></button><figcaption>%s%s</figcaption></figure>' % (
                     img(it['src'], 'l', cur), E(it['title']), img(it['src'], 'm', cur), E(it['title'] or m[lang]['name']),
-                    ('<b>%s</b>' % E(it['title'])) if it['title'] else '', cap(it['html'])) for it in s['items'])
+                    ('<b>%s</b>' % E(it['title'])) if it['title'] else '', cap(it['html']) + lnk(it, lang)) for it in s['items'])
                 works.append('<div class="sec-title"><h3><a href="%s">%s</a></h3></div><div class="works">%s</div>' % (rel(apath(m, lang), cur), E(m[lang]['name']), figs))
     gal = ''.join('<figure class="work"><button type="button" data-full="%s" data-title="%s"><img src="%s" alt="%s" loading="lazy"></button><figcaption>%s</figcaption></figure>' % (
         img(g['src'], 'l', cur), E(plain(g.get('caption') or '')), img(g['src'], 'm', cur), E(plain(g.get('caption') or ev_title(e, lang))), E(plain(g.get('caption') or '')))
