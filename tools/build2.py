@@ -333,7 +333,7 @@ def build_home(lang):
   <div id="scene"></div>
   <div class="loading" role="status">{t['loading']}&nbsp;<b>0%</b></div>
   <div class="title"><h1>Ars <span class="it">in</span> Arca</h1><p>{t['lede']}</p></div>
-  <div class="views" role="group" aria-label="view"><button type="button" data-view="city" aria-pressed="true">{t['city']}</button><button type="button" data-view="time" aria-pressed="false">{t['time']}</button><button type="button" data-view="archive" aria-pressed="false">{t['archive']}</button></div>
+  <div class="views" role="group" aria-label="view"><button type="button" data-view="city" aria-pressed="true">{t['city']}</button><button type="button" data-view="archive" aria-pressed="false">{t['archive']}</button></div>
   <p class="hint">{t['hint']}</p>
   <aside class="panel" hidden aria-live="polite"><button type="button" class="p-close" aria-label="{t['close']}">×</button>
     <div class="p-fig"></div><h2 class="p-name"></h2><p class="p-meta"></p><ul class="p-routes"></ul><a class="btn p-link" href="#">{t['open']}</a></aside>
