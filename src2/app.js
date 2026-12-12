@@ -42,8 +42,8 @@ function init() {
   scene.fog = new THREE.Fog(COL.ground, 45, 130);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
   // η πόλη κάθεται λίγο πάνω δεξιά, για να μην την κρύβει ο τίτλος κάτω αριστερά
-  const CT = new THREE.Vector3(-3.2, 0, 3.2);
-  const CITY = CT.clone().add(new THREE.Vector3(19.5, 17.5, 21.5));
+  const CT = new THREE.Vector3(-1.2, 0, 2.6);
+  const CITY = CT.clone().add(new THREE.Vector3(21.5, 19.5, 23.5));
   camera.position.copy(CITY);
   const controls = new OrbitControls(camera, renderer.domElement); controls.target.copy(CT);
   controls.enableDamping = true; controls.dampingFactor = 0.07;
@@ -76,22 +76,21 @@ function init() {
   const boxes = [];
   const n = D.members.length;
   const rng = mulberry(7);
-  // διάταξη «πόλη»: οικοδομικά τετράγωνα χωρισμένα από φαρδύτερους δρόμους. Όσοι έμαθαν στο ίδιο
-  // εργαστήριο μένουν στο ίδιο τετράγωνο, ο δάσκαλος ανάμεσά τους· οι φίλοι καλλιτέχνες σε ένα τρίτο.
-  // Καμία ταμπέλα: η γειτονιά απλώς υπάρχει, όπως σε μια πραγματική πόλη.
-  const S = 3.25, G = 2.4;
-  const BLOCKS = { dionysopoulou: { cols: 3, x0: 0, z0: 0 }, beroutsos: { cols: 3, x0: 3 * S + G, z0: 0 }, friends: { cols: 3, x0: 1.5 * S + G / 2, z0: 4 * S + 0.35 } };   // οι φίλοι σχεδόν κολλητά: γείτονες, όχι χωριστή συνοικία
-  const cityPos = {};
-  Object.entries(BLOCKS).forEach(([k, Bk]) => {
-    const ms = D.members.filter((m) => (BLOCKS[m.circle] ? m.circle : 'friends') === k);
-    const t = ms.find((m) => m.teacher), rest = ms.filter((m) => m !== t);
-    const slots = []; for (let r = 0; r < Math.ceil(ms.length / Bk.cols) + (t ? 1 : 0); r++) for (let c = 0; c < Bk.cols; c++) slots.push([c, r]);
-    const mid = Bk.cols === 3 ? 4 : 0;   // ο δάσκαλος στη μέση του τετραγώνου (2η σειρά, μεσαία θέση)
-    const order = t ? [slots[mid], ...slots.filter((_, j) => j !== mid)] : slots;
-    [t, ...rest].filter(Boolean).forEach((m, j) => { const [c, r] = order[j]; cityPos[m.slug] = new THREE.Vector3(Bk.x0 + c * S, 0, Bk.z0 + r * S); });
+  // διάταξη «πόλη»: ένα ιπποδάμειο ρυμοτομικό σχέδιο στο έδαφος, και τα κουτιά πάνω του σαν κτήρια,
+  // ένα σε κάθε οικόπεδο. Όσοι έμαθαν στο ίδιο εργαστήριο μένουν στα ίδια οικοδομικά τετράγωνα·
+  // οι φίλοι καλλιτέχνες στα τετράγωνα ανάμεσά τους. Καμία ταμπέλα.
+  const P = 6.4, AV = 1.1, LOT = 1.27;
+  const bx = (c) => (c - 1.5) * P + (c >= 2 ? AV / 2 : -AV / 2) + Math.floor((c - 2) / 4) * 0;   // λεωφόρος ανάμεσα στη 2η και 3η στήλη
+  const bz = (r) => (r - 0.5) * P;
+  const GROUPS = { dionysopoulou: [[1, 0], [0, 0], [0, 1]], beroutsos: [[2, 0], [3, 0], [3, 1]], friends: [[1, 1], [2, 1]] };
+  const cityPos = {}, usedBlocks = new Set();
+  Object.entries(GROUPS).forEach(([k, blocks]) => {
+    const ms = D.members.filter((m) => (GROUPS[m.circle] ? m.circle : 'friends') === k);
+    const t = ms.find((m) => m.teacher); const order = t ? [t, ...ms.filter((m) => m !== t)] : ms;
+    // ο δάσκαλος στο οικόπεδο του πρώτου τετραγώνου που κοιτάζει προς τους άλλους
+    const lots = []; blocks.forEach(([c, r]) => { usedBlocks.add(c + ',' + r); const dx = k === 'beroutsos' ? -1 : 1; [[dx, 1], [-dx, 1], [dx, -1], [-dx, -1]].forEach(([u, v]) => lots.push(new THREE.Vector3(bx(c) + u * LOT, 0, bz(r) + v * LOT))); });
+    order.forEach((m, j) => { cityPos[m.slug] = lots[j % lots.length]; });
   });
-  const ctr = new THREE.Vector3(); Object.values(cityPos).forEach((p) => ctr.add(p)); ctr.divideScalar(Math.max(1, Object.keys(cityPos).length));
-  Object.values(cityPos).forEach((p) => p.sub(ctr));
   D.members.forEach((m, i) => {
     const w = m.founder ? 2.3 : 1.35 + Math.min(m.works, 30) / 60;
     const h = m.founder ? 1.6 : 0.55 + Math.log(1 + m.works) * 0.32;
@@ -145,58 +144,19 @@ function init() {
     const top = tops;
     const lidEdges = flapLine;
     g.add(body, edges, card);
-    const city = cityPos[m.slug].clone().add(new THREE.Vector3((rng() - 0.5) * 0.8, 0, (rng() - 0.5) * 0.8));
+    const city = cityPos[m.slug].clone();
     g.position.copy(city);
-    g.rotation.y = (rng() - 0.5) * 0.35;
+    g.rotation.y = 0;   // κτήρια στη γραμμή του δρόμου
     scene.add(g);
     const b = { m, g, body, bodyMats, edges, lidEdges, hinge, card, top, h, w, city, time: new THREE.Vector3(), target: city.clone(), lidT: 0, lidA: 0, cardT: 0, cardA: 0, on: true };
     body.userData.b = b;
     boxes.push(b);
   });
 
-  // ---------------------------------------------------------- η πόλη: τετράγωνα, οικόπεδα, δρόμοι, φανοστάτες
-  const cityDeco = new THREE.Group(); scene.add(cityDeco);
-  const flat = (pts, mat) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat); l.computeLineDistances && l.computeLineDistances(); return l; };
-  const rect = (x0, z0, x1, z1, y) => [new THREE.Vector3(x0, y, z0), new THREE.Vector3(x1, y, z0), new THREE.Vector3(x1, y, z1), new THREE.Vector3(x0, y, z1), new THREE.Vector3(x0, y, z0)];
-  const plateMat = new THREE.MeshBasicMaterial({ color: 0x21171c });
-  const curbMat = new THREE.LineBasicMaterial({ color: 0x8a6f7c, transparent: true, opacity: 0.55 });
-  const lotMat = new THREE.LineBasicMaterial({ color: 0x8a6f7c, transparent: true, opacity: 0.16 });
-  const laneMat = new THREE.LineDashedMaterial({ color: 0xd6b88d, dashSize: 0.55, gapSize: 0.45, transparent: true, opacity: 0.4 });
-  const M = S / 2 - 0.12, rects = [];
-  Object.keys(BLOCKS).forEach((k) => {
-    const ps = D.members.filter((m) => (BLOCKS[m.circle] ? m.circle : 'friends') === k).map((m) => cityPos[m.slug]);
-    if (!ps.length) return;
-    const x0 = Math.min(...ps.map((p) => p.x)) - M, x1 = Math.max(...ps.map((p) => p.x)) + M;
-    const z0 = Math.min(...ps.map((p) => p.z)) - M, z1 = Math.max(...ps.map((p) => p.z)) + M;
-    rects.push([x0, z0, x1, z1]);
-    ps.forEach((p) => cityDeco.add(flat(rect(p.x - M + 0.18, p.z - M + 0.18, p.x + M - 0.18, p.z + M - 0.18, 0.09), lotMat)));   // οικόπεδα
-  });
-  // μία ενιαία πλάκα για όλη την πόλη· οι φίλοι μοιράζονται το ίδιο έδαφος με όλους
-  {
-    const x0 = Math.min(...rects.map((r) => r[0])), x1 = Math.max(...rects.map((r) => r[2])), z0 = Math.min(...rects.map((r) => r[1])), z1 = Math.max(...rects.map((r) => r[3]));
-    const plate = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, 0.08, z1 - z0), plateMat); plate.position.set((x0 + x1) / 2, 0.04, (z0 + z1) / 2); cityDeco.add(plate);
-    cityDeco.add(flat(rect(x0, z0, x1, z1, 0.085), curbMat));
-  }
-  // δρόμοι: διακεκομμένη γραμμή στη μέση κάθε δρόμου γύρω από τα τετράγωνα
-  const X0 = Math.min(...rects.map((r) => r[0])) - 1.35, X1 = Math.max(...rects.map((r) => r[2])) + 1.35;
-  const Z0 = Math.min(...rects.map((r) => r[1])) - 1.35, Z1 = Math.max(...rects.map((r) => r[3])) + 1.35;
-  cityDeco.add(flat(rect(X0, Z0, X1, Z1, 0.02), laneMat));
-  // ένας δρόμος ανάμεσα στα δύο εργαστήρια, ζωγραφισμένος πάνω στην πλάκα
-  const rA = rects[0], rB = rects[1];
-  if (rA && rB) { const x = (rA[2] + rB[0]) / 2; cityDeco.add(flat([new THREE.Vector3(x, 0.1, Z0), new THREE.Vector3(x, 0.1, Math.min(rA[3], rB[3]) - 0.2)], laneMat)); }
-  // φανοστάτες στις γωνίες των τετραγώνων
-  const lampTex = glowTexture();
-  const poleMat = new THREE.LineBasicMaterial({ color: 0x8a6f7c, transparent: true, opacity: 0.7 });
-  const cx0 = Math.min(...rects.map((r) => r[0])), cx1 = Math.max(...rects.map((r) => r[2])), cz0 = Math.min(...rects.map((r) => r[1])), cz1 = Math.max(...rects.map((r) => r[3]));
-  const lampAt = [[cx0, cz0], [cx1, cz0], [cx0, cz1], [cx1, cz1], [(cx0 + cx1) / 2, cz0], [(cx0 + cx1) / 2, cz1], [cx0, (cz0 + cz1) / 2], [cx1, (cz0 + cz1) / 2]];
-  [[cx0, cz0, cx1, cz1]].forEach(([x0, z0, x1, z1]) => lampAt.forEach(([x, z]) => {
-    const px = x + Math.sign(x - (x0 + x1) / 2) * 0.35, pz = z + Math.sign(z - (z0 + z1) / 2) * 0.35;
-    cityDeco.add(flat([new THREE.Vector3(px, 0.08, pz), new THREE.Vector3(px, 1.15, pz)], poleMat));
-    const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: lampTex, color: 0xffd9a0, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending }));
-    g.position.set(px, 1.2, pz); g.scale.set(0.9, 0.9, 1); cityDeco.add(g);
-    const pool = new THREE.Mesh(new THREE.CircleGeometry(0.9, 24), new THREE.MeshBasicMaterial({ map: lampTex, color: 0xffd9a0, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending }));
-    pool.rotation.x = -Math.PI / 2; pool.position.set(px, 0.095, pz); cityDeco.add(pool);
-  }));
+  // ---------------------------------------------------------- ο χάρτης της πόλης στο έδαφος
+  const MAPW = 84;
+  const cityMap = new THREE.Mesh(new THREE.PlaneGeometry(MAPW, MAPW), new THREE.MeshBasicMaterial({ map: cityMapTexture(MAPW, bx, bz, P, AV, LOT, usedBlocks), transparent: true, depthWrite: false }));
+  cityMap.rotation.x = -Math.PI / 2; cityMap.position.y = 0.012; scene.add(cityMap);
   const bySlug = Object.fromEntries(boxes.map((b) => [b.m.slug, b]));
 
   // διάταξη «χρόνος»: κάθε κουτί στη χρονιά της πρώτης του δράσης
@@ -405,7 +365,7 @@ function init() {
       if (b.top[0].color.getHex() !== want) { b.top.forEach((mm) => mm.color.setHex(want)); b.bodyMats.forEach((mm) => mm.color.setHex(lit ? mm.userData.base : new THREE.Color(mm.userData.base).multiplyScalar(0.35).getHex())); }
       b.label.classList.toggle('hot', b === hover || b === selected);
     });
-    cityDeco.visible = mode === 'city';
+    cityMap.visible = mode === 'city'; ground.visible = mode !== 'city';
     yearLabels.forEach((yl) => {
       if (!stations.visible) { yl.el.style.opacity = 0; return; }
       v.copy(yl.p).project(camera);
@@ -489,6 +449,50 @@ function topTexture(img, ini) {
   x.fillStyle = 'rgba(255,255,255,.18)'; x.fillRect(0, 232, 512, 6);
   x.strokeStyle = 'rgba(60,35,20,.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, 256); x.lineTo(512, 256); x.stroke();
   return texOf(c);
+}
+// ---------------------------------------------------------- ρυμοτομικό σχέδιο (σαν τοπογραφικό του ΦΕΚ)
+function cityMapTexture(W, bx, bz, P, AV, LOT, used) {
+  const N = 3072, k = N / W, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d');
+  const X = (v) => (v + W / 2) * k, Z = (v) => (v + W / 2) * k;
+  const r = mulberry(11), B = 5.0;   // πλευρά οικοδομικού τετραγώνου (ο δρόμος = P − B)
+  const ink = (a) => 'rgba(239,228,214,' + a + ')';
+  let ot = 101;
+  for (let cc = -6; cc <= 9; cc++) for (let rr = -5; rr <= 6; rr++) {
+    const cx = bx(cc), cz = bz(rr); if (Math.abs(cx) > W / 2 + 4 || Math.abs(cz) > W / 2 + 4) continue;
+    const x0 = X(cx - B / 2), z0 = Z(cz - B / 2), s = B * k, key = cc + ',' + rr;
+    const park = key === '-2,1' || key === '6,-1', square = key === '1,-2';
+    x.fillStyle = ink(used.has(key) ? 0.075 : 0.035); x.fillRect(x0, z0, s, s);
+    x.strokeStyle = ink(used.has(key) ? 0.6 : 0.34); x.lineWidth = used.has(key) ? 2.2 : 1.4; x.strokeRect(x0, z0, s, s);
+    if (park) {   // πάρκο: διάδρομοι και δέντρα
+      x.strokeStyle = ink(0.22); x.lineWidth = 1.2; x.beginPath(); x.arc(x0 + s / 2, z0 + s / 2, s * 0.32, 0, Math.PI * 2); x.stroke();
+      x.beginPath(); x.moveTo(x0, z0); x.lineTo(x0 + s, z0 + s); x.moveTo(x0 + s, z0); x.lineTo(x0, z0 + s); x.stroke();
+      x.fillStyle = ink(0.28); for (let t = 0; t < 70; t++) { x.beginPath(); x.arc(x0 + r() * s, z0 + r() * s, 2 + r() * 3, 0, Math.PI * 2); x.fill(); }
+    } else if (square) {   // πλατεία
+      x.strokeStyle = ink(0.25); x.lineWidth = 1.2; x.strokeRect(x0 + s * 0.18, z0 + s * 0.18, s * 0.64, s * 0.64);
+      x.beginPath(); x.arc(x0 + s / 2, z0 + s / 2, s * 0.09, 0, Math.PI * 2); x.stroke();
+    } else if (used.has(key)) {   // τα οικόπεδα των μελών: 2×2
+      x.strokeStyle = ink(0.32); x.lineWidth = 1.2; x.setLineDash([6, 5]);
+      x.beginPath(); x.moveTo(x0 + s / 2, z0); x.lineTo(x0 + s / 2, z0 + s); x.moveTo(x0, z0 + s / 2); x.lineTo(x0 + s, z0 + s / 2); x.stroke(); x.setLineDash([]);
+    } else {   // πολυκατοικίες περιμετρικά, ακάλυπτος στη μέση
+      const d = (1.05 + r() * 0.35) * k; x.fillStyle = ink(0.06); x.strokeStyle = ink(0.2); x.lineWidth = 1;
+      const strip = (ax, az, bw, bh, alongX) => { let p = 0; const L = alongX ? bw : bh; while (p < L - 4) { const w = Math.min(L - p, (0.8 + r() * 1.3) * k); const rx = alongX ? ax + p : ax, rz = alongX ? az : az + p; const rw = alongX ? w : bw, rh = alongX ? bh : w; x.fillRect(rx, rz, rw, rh); x.strokeRect(rx, rz, rw, rh); p += w; } };
+      strip(x0, z0, s, d, true); strip(x0, z0 + s - d, s, d, true); strip(x0, z0 + d, d, s - 2 * d, false); strip(x0 + s - d, z0 + d, d, s - 2 * d, false);
+    }
+    x.fillStyle = ink(0.32); x.font = '500 15px "JetBrains Mono", monospace'; x.fillText('Ο.Τ. ' + (ot++), x0 + 6, z0 + s - 8);
+  }
+  // λεωφόρος: διπλή διακεκομμένη γραμμή στη μέση
+  x.strokeStyle = 'rgba(214,184,141,.45)'; x.lineWidth = 2; x.setLineDash([18, 14]);
+  const ax = X((bx(1) + bx(2)) / 2); x.beginPath(); x.moveTo(ax - 4, 0); x.lineTo(ax - 4, N); x.moveTo(ax + 4, 0); x.lineTo(ax + 4, N); x.stroke(); x.setLineDash([]);
+  // βορράς και κλίμακα, σε μια γωνία
+  x.save(); x.translate(N * 0.83, N * 0.2); x.strokeStyle = ink(0.45); x.fillStyle = ink(0.45); x.lineWidth = 2;
+  x.beginPath(); x.moveTo(0, -46); x.lineTo(14, 18); x.lineTo(0, 8); x.lineTo(-14, 18); x.closePath(); x.stroke();
+  x.font = '600 22px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.fillText('Β', 0, -56);
+  x.translate(-60, 70); x.fillRect(0, 0, 120, 3); for (let t = 0; t <= 4; t++) x.fillRect(t * 30, -6, 2, 9); x.font = '500 14px "JetBrains Mono", monospace'; x.fillText('0      50     100 μ.', 60, 24); x.restore();
+  // σβήνει προς τις άκρες, μέσα στη νύχτα
+  x.globalCompositeOperation = 'destination-in';
+  const g = x.createRadialGradient(N / 2, N / 2, N * 0.18, N / 2, N / 2, N * 0.5); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, N, N);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function initialsTexture(txt) {
   const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
