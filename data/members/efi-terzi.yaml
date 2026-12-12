@@ -113,6 +113,7 @@ sections:
   hide_v2:
   - 2026/09/ΕΙΚΟΝΑ-10.jpg
   - 2026/09/ΕΙΚΟΝΑ-5.png
+  only: v1
 - exhibition: 2026-platforms-project-xartografiseis
   only: v2
   title:
@@ -160,4 +161,43 @@ sections:
     src: 2026/09/platforms26/work-efi-terzi.jpg
     title: ''
     html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
+- key: other-works
+  only: v2
+  title:
+    el: Άλλα έργα
+    en: Other works
+  el:
+  - t: work
+    src: 2026/09/ΕΙΚΟΝΑ-8.jpg
+    title: Ο Μικρός Πρίγκιπας
+    html: <p>Έργο φτιαγμένο με χαρτοπολτό εμπνευσμένο από το ομώνυμο παραμύθι του Σαιντ Εξυπερύ</p>
+  - t: work
+    src: 2026/09/ΕΙΚΟΝΑ-9.jpg
+    title: Ο Σνούπυ και οι Φίλοι του
+    html: <p>Έργο φτιαγμένο με διάφορα υλικά (χαρτοπολτός, πολυμερικός πηλός, γυψόγαζα)</p>
+  - t: work
+    src: 2026/09/EIKONA-1-scaled.jpg
+    title: Η Φλόγα της Ελευθερίας πετά στο Διάστημα
+    html: <p>Το άγαλμα της Ελευθερίας προβάλλει μέσα από τη Γη για να δώσει σπίθα στη φλόγα της Ελευθερίας στον Αστροναύτη στο Διάστημα που ύπταται.</p>
+  - t: work
+    src: 2026/09/EIKONA-2-scaled.jpg
+    title: Το παρόν είναι άρρηκτα δεμένο με το παρελθόν
+    html: <p>Χαρτοπολτός, σύρμα, κλωστή και άλλα υλικά συνθέτουν την απεικόνιση του Παρθενώνα με τη μορφή μιας σύγχρονης Μπαλαρίνας που κρατά στα χέρια της μία αρχαία Ελληνική Λύρα</p>
+  en:
+  - t: work
+    src: 2026/09/ΕΙΚΟΝΑ-8.jpg
+    title: The Little Prince
+    html: <p>A work created with papier-mâché, inspired by Saint-Exupéry’s fairy tale of the same title.</p>
+  - t: work
+    src: 2026/09/ΕΙΚΟΝΑ-9.jpg
+    title: Snoopy and his friends
+    html: <p>A work created using various materials (papier-mâché, polymer clay, plaster gauze).</p>
+  - t: work
+    src: 2026/09/EIKONA-1-scaled.jpg
+    title: The Flame of Freedom Flies into Space
+    html: <p>The Statue of Liberty emerges from the Earth to ignite the flame of freedom held by the astronaut floating in space.</p>
+  - t: work
+    src: 2026/09/EIKONA-2-scaled.jpg
+    title: The Present Is Inextricably Bound to the Past
+    html: <p>Papier-mâché, wire, thread, and other materials come together to create a depiction of the Parthenon in the form of a contemporary ballerina holding an ancient Greek lyre in her hands.</p>
 cover: 2026/09/platforms26/work-efi-terzi.jpg
