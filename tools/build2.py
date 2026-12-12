@@ -175,7 +175,15 @@ def works_of(m, lang):
 
 
 def n_works(m):
-    return sum(len(s['items']) for s in works_of(m, 'el'))
+    """Έργα στις δράσεις της ομάδας μόνο (όχι τα «άλλα έργα»). Ένα έργο με πολλές φωτογραφίες μετράει μία φορά:
+    σε κάθε δράση μετράμε τους διαφορετικούς τίτλους· αν δεν υπάρχει κανένας τίτλος, κάθε εικόνα είναι ένα έργο."""
+    n = 0
+    for s in works_of(m, 'el'):
+        if not s['ex']:
+            continue
+        titles = {it['title'].strip() for it in s['items'] if it['title'].strip()}
+        n += len(titles) if titles else len(s['items'])
+    return n
 
 
 def first_img(m):
