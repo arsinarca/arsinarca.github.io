@@ -158,6 +158,8 @@ def works_of(m, lang):
                 items.append({'src': b['src'], 'title': b['title'], 'html': b.get('html', ''), 'link': b.get('link')})
             elif b['t'] == 'gallery':
                 for it in b['items']:
+                    if it.get('src') in hide:
+                        continue
                     cap = it.get('caption') or ''
                     t = re.search(r'<strong>(.*?)</strong>', cap)
                     items.append({'src': it['src'], 'title': html.unescape(re.sub('<[^>]+>', '', t.group(1))) if t else '',

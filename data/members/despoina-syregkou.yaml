@@ -116,6 +116,10 @@ sections:
     html: ''
   - t: rich
     html: <p>A3 drawing with charcoal and pencil</p>
+  hide_v2:
+  - 2026/09/syregkou/spiti-1.jpg
+  - 2026/09/syregkou/spiti-2.jpg
+  - 2026/09/syregkou/spiti-3.jpg
 - exhibition: 2026-platforms-project-xartografiseis
   only: v2
   title:
@@ -128,8 +132,20 @@ sections:
     html: <p>Έργο στη συλλογική εγκατάσταση «Χαρτογραφήσεις», Platforms Project 2026.</p>
   - t: work
     src: 2026/09/platforms26/booth-12.jpg
-    title: ''
-    html: <p>Το φωτισμένο σπίτι, στο δάπεδο της εγκατάστασης «Χαρτογραφήσεις», Platforms Project 2026.</p>
+    title: Το σπίτι με τις αναμνήσεις
+    html: <p>Εικαστική εγκατάσταση από ύφασμα, σύρμα και φωτισμό LED, 2025–2026.</p>
+  - t: work
+    src: 2026/09/syregkou/spiti-1.jpg
+    title: Το σπίτι με τις αναμνήσεις
+    html: <p>Λεπτομέρεια.</p>
+  - t: work
+    src: 2026/09/syregkou/spiti-2.jpg
+    title: Το σπίτι με τις αναμνήσεις
+    html: <p>Λεπτομέρεια.</p>
+  - t: work
+    src: 2026/09/syregkou/spiti-3.jpg
+    title: Το σπίτι με τις αναμνήσεις
+    html: <p>Λεπτομέρεια.</p>
   en:
   - t: work
     src: 2026/09/platforms26/work-despoina-syregkou.jpg
@@ -137,8 +153,20 @@ sections:
     html: <p>Work in the collective installation <em>Mappings</em>, Platforms Project 2026.</p>
   - t: work
     src: 2026/09/platforms26/booth-12.jpg
-    title: ''
-    html: <p>The lit house, on the floor of the <em>Mappings</em> installation, Platforms Project 2026.</p>
+    title: The House of Memories
+    html: <p>Installation of fabric, wire and LED lighting, 2025–2026.</p>
+  - t: work
+    src: 2026/09/syregkou/spiti-1.jpg
+    title: The House of Memories
+    html: <p>Detail.</p>
+  - t: work
+    src: 2026/09/syregkou/spiti-2.jpg
+    title: The House of Memories
+    html: <p>Detail.</p>
+  - t: work
+    src: 2026/09/syregkou/spiti-3.jpg
+    title: The House of Memories
+    html: <p>Detail.</p>
 v2_images:
   2026/09/Screenshot-2026-09-19-175602.png: 2026/09/syregkou/portrait.jpg
   2026/09/Screenshot-2026-09-19-175757.png: 2026/09/syregkou/spiti-1.jpg
