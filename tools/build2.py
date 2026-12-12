@@ -51,6 +51,21 @@ ICON = {
 # ------------------------------------------------------------- δεδομένα
 EXS = sorted((e for e in B.ALL_EX if not e.get('draft') or B.tr(e.get('text'), 'el')), key=lambda e: (str(e.get('date') or e['year']), e['slug']))   # χρονολογικά, μαζί με τις προτάσεις
 MEMBERS = B.MEMBERS
+
+
+def _swap_v2(o, mp):
+    """v2_images: {παλιά εικόνα: νέα} — στο v2 μπαίνουν καθαρότερες εικόνες, το v1 μένει όπως ήταν."""
+    if isinstance(o, dict):
+        return {k: (mp.get(v, v) if isinstance(v, str) else _swap_v2(v, mp)) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_swap_v2(v, mp) for v in o]
+    return o
+
+
+for _i, _m in enumerate(MEMBERS):
+    if _m.get('v2_images'):
+        MEMBERS[_i] = _swap_v2(_m, _m['v2_images'])
+B.MBY.update({m['slug']: m for m in MEMBERS})
 tr = B.tr
 
 
