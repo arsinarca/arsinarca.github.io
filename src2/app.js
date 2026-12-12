@@ -39,15 +39,15 @@ function init() {
   renderer.domElement.setAttribute('aria-hidden', 'true');
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(COL.ground, 45, 130);
+  scene.fog = new THREE.Fog(COL.ground, 70, 190);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
   // η πόλη κάθεται λίγο πάνω δεξιά, για να μην την κρύβει ο τίτλος κάτω αριστερά
-  const CT = new THREE.Vector3(-1.2, 0, 2.6);
-  const CITY = CT.clone().add(new THREE.Vector3(21.5, 19.5, 23.5));
+  const CT = new THREE.Vector3(-2, 0, 1);
+  const CITY = CT.clone().add(new THREE.Vector3(33, 30, 36));
   camera.position.copy(CITY);
   const controls = new OrbitControls(camera, renderer.domElement); controls.target.copy(CT);
   controls.enableDamping = true; controls.dampingFactor = 0.07;
-  controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 8; controls.maxDistance = 70;
+  controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 6; controls.maxDistance = 170;
   controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.35;
   controls.enablePan = true;
 
@@ -76,20 +76,21 @@ function init() {
   const boxes = [];
   const n = D.members.length;
   const rng = mulberry(7);
-  // διάταξη «πόλη»: ένα ιπποδάμειο ρυμοτομικό σχέδιο στο έδαφος, και τα κουτιά πάνω του σαν κτήρια,
-  // ένα σε κάθε οικόπεδο. Όσοι έμαθαν στο ίδιο εργαστήριο μένουν στα ίδια οικοδομικά τετράγωνα·
-  // οι φίλοι καλλιτέχνες στα τετράγωνα ανάμεσά τους. Καμία ταμπέλα.
-  const P = 6.4, AV = 1.1, LOT = 1.27;
-  const bx = (c) => (c - 1.5) * P + (c >= 2 ? AV / 2 : -AV / 2) + Math.floor((c - 2) / 4) * 0;   // λεωφόρος ανάμεσα στη 2η και 3η στήλη
-  const bz = (r) => (r - 0.5) * P;
-  const GROUPS = { dionysopoulou: [[1, 0], [0, 0], [0, 1]], beroutsos: [[2, 0], [3, 0], [3, 1]], friends: [[1, 1], [2, 1]] };
-  const cityPos = {}, usedBlocks = new Set();
-  Object.entries(GROUPS).forEach(([k, blocks]) => {
-    const ms = D.members.filter((m) => (GROUPS[m.circle] ? m.circle : 'friends') === k);
+  // διάταξη «πόλη»: ο πραγματικός χάρτης της Αθήνας στο έδαφος (δρόμοι από το OpenStreetMap) και τα
+  // κουτιά πάνω του σαν κτήρια: στο Γαλάτσι η Ελισσάβετ Διονυσοπούλου και οι μαθητές της, στο Κερατσίνι
+  // ο Αθανάσιος Μπερούτσος και οι δικοί του, στο κέντρο της Αθήνας οι φίλοι καλλιτέχνες. Καμία ταμπέλα.
+  const GEO = { lat0: 37.985, lon0: 23.685, km: 0.35 };   // 1 μονάδα της σκηνής = 350 μ.
+  const geo = (lat, lon) => new THREE.Vector3(((lon - GEO.lon0) * Math.cos((GEO.lat0 * Math.PI) / 180) * 111.32) / GEO.km, 0, (-(lat - GEO.lat0) * 110.57) / GEO.km);
+  const PLACES = { dionysopoulou: geo(38.0185, 23.7545), beroutsos: geo(37.963, 23.6185), friends: geo(37.98, 23.731) };
+  const SP = 2.7;   // απόσταση ανάμεσα στα κτήρια (~950 μ.)
+  const cityPos = {};
+  Object.entries(PLACES).forEach(([k, c]) => {
+    const ms = D.members.filter((m) => (PLACES[m.circle] ? m.circle : 'friends') === k);
     const t = ms.find((m) => m.teacher); const order = t ? [t, ...ms.filter((m) => m !== t)] : ms;
-    // ο δάσκαλος στο οικόπεδο του πρώτου τετραγώνου που κοιτάζει προς τους άλλους
-    const lots = []; blocks.forEach(([c, r]) => { usedBlocks.add(c + ',' + r); const dx = k === 'beroutsos' ? -1 : 1; [[dx, 1], [-dx, 1], [dx, -1], [-dx, -1]].forEach(([u, v]) => lots.push(new THREE.Vector3(bx(c) + u * LOT, 0, bz(r) + v * LOT))); });
-    order.forEach((m, j) => { cityPos[m.slug] = lots[j % lots.length]; });
+    const cols = Math.ceil(Math.sqrt(ms.length)), rows = Math.ceil(ms.length / cols);
+    const slots = []; for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) slots.push([q - (cols - 1) / 2, r - (rows - 1) / 2]);
+    slots.sort((a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]));   // ο δάσκαλος στη μέση, οι άλλοι γύρω του
+    order.forEach((m, j) => { const [q, r] = slots[j]; cityPos[m.slug] = new THREE.Vector3(c.x + q * SP, 0, c.z + r * SP); });
   });
   D.members.forEach((m, i) => {
     const w = m.founder ? 2.3 : 1.35 + Math.min(m.works, 30) / 60;
@@ -154,9 +155,14 @@ function init() {
   });
 
   // ---------------------------------------------------------- ο χάρτης της πόλης στο έδαφος
-  const MAPW = 84;
-  const cityMap = new THREE.Mesh(new THREE.PlaneGeometry(MAPW, MAPW), new THREE.MeshBasicMaterial({ map: cityMapTexture(MAPW, bx, bz, P, AV, LOT, usedBlocks), transparent: true, depthWrite: false }));
-  cityMap.rotation.x = -Math.PI / 2; cityMap.position.y = 0.012; scene.add(cityMap);
+  const osmEl = document.getElementById('osm-data');
+  const BB = { w: 23.585, e: 23.785, s: 37.925, n: 38.048 };
+  const pNW = geo(BB.n, BB.w), pSE = geo(BB.s, BB.e);
+  const cityMap = new THREE.Mesh(new THREE.PlaneGeometry(pSE.x - pNW.x, pSE.z - pNW.z), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false }));
+  cityMap.rotation.x = -Math.PI / 2; cityMap.position.set((pNW.x + pSE.x) / 2, 0.012, (pNW.z + pSE.z) / 2); scene.add(cityMap);
+  if (osmEl) { try { cityMap.material.map = osmTexture(JSON.parse(osmEl.textContent), BB); cityMap.material.needsUpdate = true; } catch (e) { cityMap.visible = false; } }
+  const attr = document.createElement('a'); attr.className = 'osm-attr'; attr.href = 'https://www.openstreetmap.org/copyright'; attr.target = '_blank'; attr.rel = 'noopener';
+  attr.textContent = '© OpenStreetMap contributors'; stage.appendChild(attr);
   const bySlug = Object.fromEntries(boxes.map((b) => [b.m.slug, b]));
 
   // διάταξη «χρόνος»: κάθε κουτί στη χρονιά της πρώτης του δράσης
@@ -327,7 +333,7 @@ function init() {
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(host); resize();
-  if (camera.aspect < 1) { CT.set(0, 0, 0); controls.target.copy(CT); CITY.set(18.5, 16.5, 20.5).multiplyScalar(1.15 / Math.max(camera.aspect, 0.45)); camera.position.copy(CITY); }
+  if (camera.aspect < 1) { CT.set(0, 0, 0); controls.target.copy(CT); CITY.set(30, 28, 33).multiplyScalar(1.3 / Math.max(camera.aspect, 0.45)); camera.position.copy(CITY); }
   setRoute(route ? route.slug : null);
 
   const clock = new THREE.Clock(); const v = new THREE.Vector3();
@@ -450,48 +456,24 @@ function topTexture(img, ini) {
   x.strokeStyle = 'rgba(60,35,20,.35)'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, 256); x.lineTo(512, 256); x.stroke();
   return texOf(c);
 }
-// ---------------------------------------------------------- ρυμοτομικό σχέδιο (σαν τοπογραφικό του ΦΕΚ)
-function cityMapTexture(W, bx, bz, P, AV, LOT, used) {
-  const N = 3072, k = N / W, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d');
-  const X = (v) => (v + W / 2) * k, Z = (v) => (v + W / 2) * k;
-  const r = mulberry(11), B = 5.0;   // πλευρά οικοδομικού τετραγώνου (ο δρόμος = P − B)
-  const ink = (a) => 'rgba(239,228,214,' + a + ')';
-  let ot = 101;
-  for (let cc = -6; cc <= 9; cc++) for (let rr = -5; rr <= 6; rr++) {
-    const cx = bx(cc), cz = bz(rr); if (Math.abs(cx) > W / 2 + 4 || Math.abs(cz) > W / 2 + 4) continue;
-    const x0 = X(cx - B / 2), z0 = Z(cz - B / 2), s = B * k, key = cc + ',' + rr;
-    const park = key === '-2,1' || key === '6,-1', square = key === '1,-2';
-    x.fillStyle = ink(used.has(key) ? 0.075 : 0.035); x.fillRect(x0, z0, s, s);
-    x.strokeStyle = ink(used.has(key) ? 0.6 : 0.34); x.lineWidth = used.has(key) ? 2.2 : 1.4; x.strokeRect(x0, z0, s, s);
-    if (park) {   // πάρκο: διάδρομοι και δέντρα
-      x.strokeStyle = ink(0.22); x.lineWidth = 1.2; x.beginPath(); x.arc(x0 + s / 2, z0 + s / 2, s * 0.32, 0, Math.PI * 2); x.stroke();
-      x.beginPath(); x.moveTo(x0, z0); x.lineTo(x0 + s, z0 + s); x.moveTo(x0 + s, z0); x.lineTo(x0, z0 + s); x.stroke();
-      x.fillStyle = ink(0.28); for (let t = 0; t < 70; t++) { x.beginPath(); x.arc(x0 + r() * s, z0 + r() * s, 2 + r() * 3, 0, Math.PI * 2); x.fill(); }
-    } else if (square) {   // πλατεία
-      x.strokeStyle = ink(0.25); x.lineWidth = 1.2; x.strokeRect(x0 + s * 0.18, z0 + s * 0.18, s * 0.64, s * 0.64);
-      x.beginPath(); x.arc(x0 + s / 2, z0 + s / 2, s * 0.09, 0, Math.PI * 2); x.stroke();
-    } else if (used.has(key)) {   // τα οικόπεδα των μελών: 2×2
-      x.strokeStyle = ink(0.32); x.lineWidth = 1.2; x.setLineDash([6, 5]);
-      x.beginPath(); x.moveTo(x0 + s / 2, z0); x.lineTo(x0 + s / 2, z0 + s); x.moveTo(x0, z0 + s / 2); x.lineTo(x0 + s, z0 + s / 2); x.stroke(); x.setLineDash([]);
-    } else {   // πολυκατοικίες περιμετρικά, ακάλυπτος στη μέση
-      const d = (1.05 + r() * 0.35) * k; x.fillStyle = ink(0.06); x.strokeStyle = ink(0.2); x.lineWidth = 1;
-      const strip = (ax, az, bw, bh, alongX) => { let p = 0; const L = alongX ? bw : bh; while (p < L - 4) { const w = Math.min(L - p, (0.8 + r() * 1.3) * k); const rx = alongX ? ax + p : ax, rz = alongX ? az : az + p; const rw = alongX ? w : bw, rh = alongX ? bh : w; x.fillRect(rx, rz, rw, rh); x.strokeRect(rx, rz, rw, rh); p += w; } };
-      strip(x0, z0, s, d, true); strip(x0, z0 + s - d, s, d, true); strip(x0, z0 + d, d, s - 2 * d, false); strip(x0 + s - d, z0 + d, d, s - 2 * d, false);
-    }
-    x.fillStyle = ink(0.32); x.font = '500 15px "JetBrains Mono", monospace'; x.fillText('Ο.Τ. ' + (ot++), x0 + 6, z0 + s - 8);
-  }
-  // λεωφόρος: διπλή διακεκομμένη γραμμή στη μέση
-  x.strokeStyle = 'rgba(214,184,141,.45)'; x.lineWidth = 2; x.setLineDash([18, 14]);
-  const ax = X((bx(1) + bx(2)) / 2); x.beginPath(); x.moveTo(ax - 4, 0); x.lineTo(ax - 4, N); x.moveTo(ax + 4, 0); x.lineTo(ax + 4, N); x.stroke(); x.setLineDash([]);
-  // βορράς και κλίμακα, σε μια γωνία
-  x.save(); x.translate(N * 0.83, N * 0.2); x.strokeStyle = ink(0.45); x.fillStyle = ink(0.45); x.lineWidth = 2;
-  x.beginPath(); x.moveTo(0, -46); x.lineTo(14, 18); x.lineTo(0, 8); x.lineTo(-14, 18); x.closePath(); x.stroke();
-  x.font = '600 22px "JetBrains Mono", monospace'; x.textAlign = 'center'; x.fillText('Β', 0, -56);
-  x.translate(-60, 70); x.fillRect(0, 0, 120, 3); for (let t = 0; t <= 4; t++) x.fillRect(t * 30, -6, 2, 9); x.font = '500 14px "JetBrains Mono", monospace'; x.fillText('0      50     100 μ.', 60, 24); x.restore();
+// ---------------------------------------------------------- ο χάρτης από τα δεδομένα του OpenStreetMap
+function osmTexture(ways, BB) {
+  const kx = Math.cos((37.985 * Math.PI) / 180);
+  const W = 4096, H = Math.round((W * (BB.n - BB.s)) / ((BB.e - BB.w) * kx));
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const X = (lon) => ((lon / 1e5 - BB.w) / (BB.e - BB.w)) * W, Y = (lat) => ((BB.n - lat / 1e5) / (BB.n - BB.s)) * H;
+  const STY = { p: [0, 'rgba(214,184,141,.10)'], c: [3.2, 'rgba(214,184,141,.75)'], 0: [5, 'rgba(239,228,214,.62)'], 1: [3.4, 'rgba(239,228,214,.5)'], 2: [2.4, 'rgba(239,228,214,.42)'], 3: [1.8, 'rgba(239,228,214,.4)'], 4: [1.1, 'rgba(239,228,214,.32)'] };
+  const path = (d) => { x.beginPath(); let lx = d[0], ly = d[1]; x.moveTo(X(lx), Y(ly)); for (let i = 2; i < d.length; i += 2) { lx += d[i]; ly += d[i + 1]; x.lineTo(X(lx), Y(ly)); } };
+  x.lineCap = 'round'; x.lineJoin = 'round';
+  ['p', 4, 3, 2, 1, 0, 'c'].forEach((k) => ways.filter((w) => w[0] === k).forEach((w) => {
+    path(w[1]); const [lw, col] = STY[k];
+    if (k === 'p') { x.fillStyle = col; x.fill(); x.strokeStyle = 'rgba(214,184,141,.28)'; x.lineWidth = 1; x.stroke(); }
+    else { x.strokeStyle = col; x.lineWidth = lw; x.stroke(); }
+  }));
   // σβήνει προς τις άκρες, μέσα στη νύχτα
   x.globalCompositeOperation = 'destination-in';
-  const g = x.createRadialGradient(N / 2, N / 2, N * 0.18, N / 2, N / 2, N * 0.5); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-  x.fillStyle = g; x.fillRect(0, 0, N, N);
+  const g = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.22, W / 2, H / 2, Math.max(W, H) * 0.56); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 function initialsTexture(txt) {

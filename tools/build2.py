@@ -329,8 +329,9 @@ def build_home(lang):
 {nxt}'''
     # Ένα απλό (όχι module) script με ενσωματωμένο το Three.js: ανοίγει και με διπλό κλικ από τον δίσκο.
     head = ''
-    scripts = ('<script type="application/json" id="arca-data">%s</script>\n<script src="%s" defer></script>'
-               % (json.dumps(data, ensure_ascii=False).replace('</', '<\\/'), rel('assets/app.bundle.js', cur)))
+    osm = open(os.path.join(B.ROOT, 'data', 'map', 'osm-athina.json'), encoding='utf8').read()   # δρόμοι © OpenStreetMap contributors (ODbL)
+    scripts = ('<script type="application/json" id="arca-data">%s</script>\n<script type="application/json" id="osm-data">%s</script>\n<script src="%s" defer></script>'
+               % (json.dumps(data, ensure_ascii=False).replace('</', '<\\/'), osm, rel('assets/app.bundle.js', cur)))
     write(cur, page(lang, cur, 'Ars in Arca — ' + t['lede'], body, 'home', P[other(lang)]['home'], night=True, extra_head=head, scripts=scripts))
 
 
