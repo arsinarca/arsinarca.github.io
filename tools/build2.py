@@ -149,6 +149,8 @@ def write_media():
 def works_of(m, lang):
     secs = []
     for s in m.get('sections') or []:
+        if s.get('only') == 'v1':   # μόνο στο αντίγραφο του παλιού site
+            continue
         items = []
         hide = set(s.get('hide_v2') or [])   # hide_v2: εικόνες που στο v2 εμφανίζονται σε άλλη ενότητα
         for b in B.sec_blocks(s, lang):
@@ -404,7 +406,7 @@ def build_artist(m, lang):
     routes = ''.join('<li><a href="%s"><span class="y">%s</span>%s<small>%s</small></a></li>' % (
         rel(epath(e, lang), cur), e['year'], E(ev_title(e, lang)), E(B.group_name(e['year']) + (' · ' + t['proposal'] if e.get('draft') else ''))) for e in reversed(ex))
     secs = []
-    for s in works_of(m, lang):
+    for s in sorted(works_of(m, lang), key=lambda s: s['ex'] is None):   # πρώτα οι δράσεις της ομάδας, μετά τα άλλα έργα
         if not s['items'] and not s['texts']:
             continue
         head = ''

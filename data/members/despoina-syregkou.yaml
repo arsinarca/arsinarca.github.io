@@ -31,7 +31,8 @@ en:
   pageTitle: Despoina Syregkou - Projects, Exhibitions & Participations
 sections:
 - el:
-  - t: rich
+  - &id001
+    t: rich
     html: '<p>Για εμένα, η τέχνη είναι ένας χώρος ελευθερίας. Η δημιουργική διαδικασία μοιάζει με ένα ταξίδι:</p>
 
       <p>ξεκινάς χωρίς να γνωρίζεις ακριβώς πού θα καταλήξεις, όμως όταν φτάνεις στον προορισμό, το συναίσθημα είναι απερίγραπτο.</p>
@@ -75,7 +76,8 @@ sections:
   - t: rich
     html: <p>Σχέδιο Α3 με κάρβουνο και μολύβι</p>
   en:
-  - t: rich
+  - &id002
+    t: rich
     html: '<p>For me, art is a space of freedom. The creative process resembles a journey: you begin without knowing exactly where you will end up, yet when you reach your destination, the feeling is indescribable.</p>
 
       <p>Everything can begin with a piece of clay or any other material—wood, fabric, wire—and gradually transform into a bust, a sculpture, or an entire story.</p>
@@ -116,10 +118,7 @@ sections:
     html: ''
   - t: rich
     html: <p>A3 drawing with charcoal and pencil</p>
-  hide_v2:
-  - 2026/09/syregkou/spiti-1.jpg
-  - 2026/09/syregkou/spiti-2.jpg
-  - 2026/09/syregkou/spiti-3.jpg
+  only: v1
 - exhibition: 2026-platforms-project-xartografiseis
   only: v2
   title:
@@ -167,6 +166,39 @@ sections:
     src: 2026/09/syregkou/spiti-3.jpg
     title: The House of Memories
     html: <p>Detail.</p>
+- key: other-works
+  only: v2
+  title:
+    el: Άλλα έργα
+    en: Other works
+  el:
+  - *id001
+  - t: work
+    src: 2026/09/Screenshot-2026-09-19-175832.png
+    title: Γυναικεία μορφή σε κούνια
+    html: <p>Γλυπτική, χαρτοπολτός, 2024–2025.</p>
+  - t: work
+    src: 2026/09/Screenshot-2026-09-19-175842.png
+    title: Αφιέρωμα στον Γκρέκο…
+    html: <p>Κεραμικό, 2025–2026.</p>
+  - t: work
+    src: 2026/09/Screenshot-2026-09-19-175849.png
+    title: Το γαϊδουράκι
+    html: <p>Σχέδιο Α3 με κάρβουνο και μολύβι.</p>
+  en:
+  - *id002
+  - t: work
+    src: 2026/09/Screenshot-2026-09-19-175832.png
+    title: Woman on a Swing
+    html: <p>Sculpture, papier-mâché, 2024–2025.</p>
+  - t: work
+    src: 2026/09/Screenshot-2026-09-19-175842.png
+    title: Tribute to El Greco…
+    html: <p>Ceramic, 2025–2026.</p>
+  - t: work
+    src: 2026/09/Screenshot-2026-09-19-175849.png
+    title: The Little Donkey
+    html: <p>A3 drawing, charcoal and pencil.</p>
 v2_images:
   2026/09/Screenshot-2026-09-19-175602.png: 2026/09/syregkou/portrait.jpg
   2026/09/Screenshot-2026-09-19-175757.png: 2026/09/syregkou/spiti-1.jpg
