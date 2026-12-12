@@ -1,6 +1,6 @@
 # Χτίζει και δημοσιεύει το site σε κάθε αλλαγή στο main.
-#   /      -> v1 (πιστό αντίγραφο του παλιού site, docs/)
-#   /v2/   -> v2 (Ars in Arca, η πόλη από κουτιά)
+#   /         -> Ars in Arca, η πόλη από κουτιά (site-v2/)
+#   /palio/   -> αντίγραφο του παλιού site (docs/)
 name: Χτίσιμο & δημοσίευση
 
 on:
@@ -39,9 +39,10 @@ jobs:
         run: python tools/build2.py
       - name: Συναρμολόγηση
         run: |
-          mkdir -p _site/v2
-          cp -r docs/. _site/
-          cp -r site-v2/. _site/v2/
+          mkdir -p _site/palio
+          cp -r site-v2/. _site/
+          cp -r docs/. _site/palio/
+          rm -f _site/palio/CNAME _site/palio/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
