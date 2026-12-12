@@ -5,6 +5,7 @@
 slug: giorgos-papadopoulos             # ίδιο με το όνομα του αρχείου
 order: 200                             # σειρά στη σελίδα μελών (μικρότερο = πιο πάνω)
 status: active                         # active | past
+circle: friends                        # γειτονιά στην πόλη της αρχικής: dionysopoulou | beroutsos | friends (δεν φαίνεται πουθενά ως ταμπέλα)
 since: 2027
 until: null
 photo: null                            # π.χ. 2027/09/papadopoulos.jpg — αν λείπει, μπαίνουν τα αρχικά

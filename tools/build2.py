@@ -276,7 +276,8 @@ def build_home(lang):
         data_m.append({'slug': m['slug'], 'name': m[lang]['name'], 'initials': initials(m, lang), 'url': rel(apath(m, lang), cur),
                        'thumb': data_uri(fi) if fi else None, 'works': nw, 'exs': [e['slug'] for e in ex],
                        'first': min([e['year'] for e in ex if not e.get('draft')] or [m.get('since') or 2020]),
-                       'founder': m.get('status') == 'founder', 'meta': ' · '.join(meta)})
+                       'founder': m.get('status') == 'founder', 'meta': ' · '.join(meta),
+                       'circle': m.get('circle') or 'friends', 'teacher': m.get('status') == 'founder' or bool(m.get('teacher'))})
     data_e = [{'slug': e['slug'], 'year': e['year'], 'title': ev_title(e, lang), 'meta': plain(ev_meta(e, lang)) or (t['draftNote'] if e.get('draft') else ''),
                'url': rel(epath(e, lang), cur), 'participants': B.PART.get(e['slug'], []), 'draft': bool(e.get('draft'))} for e in EXS]
     latest = max(range(len(EXS)), key=lambda i: (not EXS[i].get('draft'), len(B.PART.get(EXS[i]['slug'], [])) > 1, str(EXS[i].get('date') or EXS[i]['year'])))

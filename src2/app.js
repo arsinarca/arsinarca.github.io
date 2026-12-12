@@ -39,11 +39,13 @@ function init() {
   renderer.domElement.setAttribute('aria-hidden', 'true');
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(COL.ground, 30, 70);
+  scene.fog = new THREE.Fog(COL.ground, 45, 130);
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200);
-  const CITY = new THREE.Vector3(17, 15, 19);
+  // η πόλη κάθεται λίγο πάνω δεξιά, για να μην την κρύβει ο τίτλος κάτω αριστερά
+  const CT = new THREE.Vector3(-3.2, 0, 3.2);
+  const CITY = CT.clone().add(new THREE.Vector3(19.5, 17.5, 21.5));
   camera.position.copy(CITY);
-  const controls = new OrbitControls(camera, renderer.domElement);
+  const controls = new OrbitControls(camera, renderer.domElement); controls.target.copy(CT);
   controls.enableDamping = true; controls.dampingFactor = 0.07;
   controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 8; controls.maxDistance = 70;
   controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.35;
@@ -73,8 +75,23 @@ function init() {
 
   const boxes = [];
   const n = D.members.length;
-  const cols = Math.ceil(Math.sqrt(n * 1.25));
   const rng = mulberry(7);
+  // διάταξη «πόλη»: οικοδομικά τετράγωνα χωρισμένα από φαρδύτερους δρόμους. Όσοι έμαθαν στο ίδιο
+  // εργαστήριο μένουν στο ίδιο τετράγωνο, ο δάσκαλος ανάμεσά τους· οι φίλοι καλλιτέχνες σε ένα τρίτο.
+  // Καμία ταμπέλα: η γειτονιά απλώς υπάρχει, όπως σε μια πραγματική πόλη.
+  const S = 3.25, G = 2.4;
+  const BLOCKS = { dionysopoulou: { cols: 3, x0: 0, z0: 0 }, beroutsos: { cols: 3, x0: 3 * S + G, z0: 0 }, friends: { cols: 3, x0: 1.5 * S + G / 2, z0: 4 * S + G } };
+  const cityPos = {};
+  Object.entries(BLOCKS).forEach(([k, Bk]) => {
+    const ms = D.members.filter((m) => (BLOCKS[m.circle] ? m.circle : 'friends') === k);
+    const t = ms.find((m) => m.teacher), rest = ms.filter((m) => m !== t);
+    const slots = []; for (let r = 0; r < Math.ceil(ms.length / Bk.cols) + (t ? 1 : 0); r++) for (let c = 0; c < Bk.cols; c++) slots.push([c, r]);
+    const mid = Bk.cols === 3 ? 4 : 0;   // ο δάσκαλος στη μέση του τετραγώνου (2η σειρά, μεσαία θέση)
+    const order = t ? [slots[mid], ...slots.filter((_, j) => j !== mid)] : slots;
+    [t, ...rest].filter(Boolean).forEach((m, j) => { const [c, r] = order[j]; cityPos[m.slug] = new THREE.Vector3(Bk.x0 + c * S, 0, Bk.z0 + r * S); });
+  });
+  const ctr = new THREE.Vector3(); Object.values(cityPos).forEach((p) => ctr.add(p)); ctr.divideScalar(Math.max(1, Object.keys(cityPos).length));
+  Object.values(cityPos).forEach((p) => p.sub(ctr));
   D.members.forEach((m, i) => {
     const w = m.founder ? 2.3 : 1.35 + Math.min(m.works, 30) / 60;
     const h = m.founder ? 1.6 : 0.55 + Math.log(1 + m.works) * 0.32;
@@ -128,8 +145,7 @@ function init() {
     const top = tops;
     const lidEdges = flapLine;
     g.add(body, edges, card);
-    const cx = (i % cols) - (cols - 1) / 2, cz = Math.floor(i / cols) - (Math.ceil(n / cols) - 1) / 2;
-    const city = new THREE.Vector3(cx * 3.4 + (rng() - 0.5) * 0.9, 0, cz * 3.4 + (rng() - 0.5) * 0.9);
+    const city = cityPos[m.slug].clone().add(new THREE.Vector3((rng() - 0.5) * 0.8, 0, (rng() - 0.5) * 0.8));
     g.position.copy(city);
     g.rotation.y = (rng() - 0.5) * 0.35;
     scene.add(g);
@@ -291,7 +307,7 @@ function init() {
       const fit = Math.max(sz.x / camera.aspect, sz.z) * 1.2 + 6;
       controls.autoRotate = false;
       tweenCamera(new THREE.Vector3(c.x, fit * 1.05, c.z + fit * 0.62), c);
-    } else { tweenCamera(CITY.clone(), new THREE.Vector3(0, 0, 0)); controls.autoRotate = !reduce; }
+    } else { tweenCamera(CITY.clone(), CT.clone()); controls.autoRotate = !reduce; }
     setTimeout(buildThread, reduce ? 0 : 900);
     document.querySelectorAll('.views [data-view]').forEach((x) => x.setAttribute('aria-pressed', String(x === v)));
   }));
@@ -307,7 +323,7 @@ function init() {
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(host); resize();
-  if (camera.aspect < 1) { CITY.multiplyScalar(1.15 / Math.max(camera.aspect, 0.45)); camera.position.copy(CITY); }
+  if (camera.aspect < 1) { CT.set(0, 0, 0); controls.target.copy(CT); CITY.set(18.5, 16.5, 20.5).multiplyScalar(1.15 / Math.max(camera.aspect, 0.45)); camera.position.copy(CITY); }
   setRoute(route ? route.slug : null);
 
   const clock = new THREE.Clock(); const v = new THREE.Vector3();
