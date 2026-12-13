@@ -1,0 +1,48 @@
+# Μέλος της ομάδας. status: active | past · since/until: χρονιές · photo: διαδρομή στο uploads ή κενό
+slug: despoina-anastasopoulou
+order: 320
+status: active
+circle: dionysopoulou
+since: 2020
+until: null
+photo: null
+links: []
+website: null
+el:
+  name: Δέσποινα Αναστασοπούλου
+  quote: ''
+  pageTitle: ''
+  bio: <p>Σπούδασε Τεχνολογία Γραφικών Τεχνών στο Τ.Ε.Ι. Αθήνας, με ειδίκευση στη βιβλιοδεσία, και ασχολήθηκε με το μωσαϊκό στη Σχολή Καλών Τεχνών του Porto. Από το 2018 ασχολείται ενεργά με την καλλιτεχνική βιβλιοδεσία, με εργαστήριο στη Μυτιλήνη, και είναι μέλος της ARA Ελλάδος. Το 2018–2019 έκανε μαθήματα χαρακτικής με την Ελισσάβετ Διονυσοπούλου. Ασχολείται με την ταχυδρομική τέχνη (mail art).</p>
+en:
+  name: Despoina Anastasopoulou
+  quote: ''
+  pageTitle: ''
+  bio: <p>She studied Graphic Arts Technology at TEI of Athens, specialising in bookbinding, and worked with mosaic at the Faculty of Fine Arts in Porto. Since 2018 she has been active in artistic bookbinding, with a studio in Mytilene, and is a member of ARA Greece. In 2018–2019 she studied printmaking with Elissavet Dionysopoulou. She is involved in mail art.</p>
+sections:
+- exhibition: 2022-vouli-1922-epiviosi-ensomatosi
+  only: v2
+  title:
+    el: 'Πρόσφυγες: 1922+ επιβίωση – ενσωμάτωση · Βιβλιοθήκη της Βουλής'
+    en: 'Refugees: 1922+ survival – integration · Library of the Hellenic Parliament'
+  el:
+  - t: work
+    src: 2022/11/katalogos-1922-anastasopoulou-despoina.jpg
+    title: Δέσποινα
+    html: '<p>Δέσποινα, 2022<br>
+
+      Ξηρή χάραξη, μικτή τεχνική<br>
+
+      Διαστάσεις: 35 × 50 εκ.</p>
+
+      <p>Πατέρας ψαράς. Μητέρα αρχόντισσα. Μαζί έφτασαν από τη Σινώπη στην Πρέβεζα.<br>Συνέχισε τη ζωή της στην Καστέλα. Έφυγε στην Καλλιθέα.</p><p>Η θάλασσα την έχει θρέψει από μικρή. Την ξέρει κι απ’ την καλή κι απ’ την ανάποδη. Φτιάχνει δίχτυα και μαζεύει τα δώρα της. Τα μαντάρει και μελετάει παρελθόν και μέλλον. Δίχτυ η ίδια, δένει μαζί της τρία παιδιά κι έναν άντρα με αγάπη κι ελευθερία.</p><p>Δέσποινα. Όνομα και πράμα.</p>'
+  en:
+  - t: work
+    src: 2022/11/katalogos-1922-anastasopoulou-despoina.jpg
+    title: Despoina
+    html: '<p>Despoina, 2022<br>
+
+      Drypoint, mixed media<br>
+
+      Dimensions: 35 × 50 cm</p>
+
+      <p>A fisherman father, a noble mother, who came together from Sinope to Preveza. The sea has fed her since childhood; she makes nets, gathers its gifts, mends them. A net herself, she binds three children and a husband with love and freedom.</p>'
