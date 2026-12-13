@@ -1,0 +1,21 @@
+# Μέλος της ομάδας. status: active | past · since/until: χρονιές · photo: διαδρομή στο uploads ή κενό
+slug: giorgos-petrakis
+order: 400
+status: active
+circle: friends
+since: 2020
+until: null
+photo: null
+links: []
+website: null
+el:
+  name: Γιώργος Πετράκης
+  quote: ''
+  bio: ''
+  pageTitle: ''
+en:
+  name: Giorgos Petrakis
+  quote: ''
+  bio: ''
+  pageTitle: ''
+sections: []
