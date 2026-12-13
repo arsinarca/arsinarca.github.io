@@ -1,0 +1,21 @@
+# Μέλος της ομάδας. status: active | past · since/until: χρονιές · photo: διαδρομή στο uploads ή κενό
+slug: maria-alevizou
+order: 300
+status: active
+circle: dionysopoulou
+since: 2023
+until: null
+photo: null
+links: []
+website: null
+el:
+  name: Μαρία Αλεβίζου
+  quote: ''
+  bio: ''
+  pageTitle: ''
+en:
+  name: Maria Alevizou
+  quote: ''
+  bio: ''
+  pageTitle: ''
+sections: []
