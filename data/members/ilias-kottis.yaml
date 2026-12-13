@@ -1,0 +1,21 @@
+# Μέλος της ομάδας. status: active | past · since/until: χρονιές · photo: διαδρομή στο uploads ή κενό
+slug: ilias-kottis
+order: 310
+status: active
+circle: friends
+since: 2024
+until: null
+photo: null
+links: []
+website: null
+el:
+  name: Ηλίας Κώττης
+  quote: ''
+  bio: ''
+  pageTitle: ''
+en:
+  name: Ilias Kottis
+  quote: ''
+  bio: ''
+  pageTitle: ''
+sections: []
