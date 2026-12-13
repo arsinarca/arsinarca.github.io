@@ -199,6 +199,14 @@ def initials(m, lang):
     return B.initials(m[lang]['name'])
 
 
+def abc(m):
+    """Αλφαβητική σειρά κατά επώνυμο, χωρίς τόνους (πεδίο sort στο μέλος, αλλιώς η τελευταία λέξη)."""
+    import unicodedata
+    k = m.get('sort') or m['el']['name'].split()[-1]
+    k = ''.join(c for c in unicodedata.normalize('NFD', k) if unicodedata.category(c) != 'Mn').upper()
+    return (k, m['el']['name'])
+
+
 def lnk(it, lang):
     """Σύνδεσμος έργου (π.χ. προβολή AR): πεδίο link στο έργο, μέσα στο data/members/*.yaml."""
     u = it.get('link')
@@ -331,7 +339,7 @@ def build_home(lang):
     yrs = sorted({e['year'] for e in EXS}, reverse=True)   # οι νεότερες πρώτες: η λίστα μεγαλώνει προς τα κάτω χωρίς να κόβεται
     chips = ''.join('<div class="rt-year"><span class="y">%s</span><div>%s</div></div>' % (y, ''.join(chip(e) for e in EXS if e['year'] == y)) for y in yrs)
     arch_m = ''.join('<li><a href="%s">%s<small>%s</small></a></li>' % (rel(apath(m, lang), cur), E(m[lang]['name']), E(d['meta']))
-                     for m, d in zip(MEMBERS, data_m))
+                     for m, d in sorted(zip(MEMBERS, data_m), key=lambda md: (md[0].get('status') == 'past', md[0].get('status') != 'founder', abc(md[0]))))
     arch_e = ''.join('<li><a href="%s"><span><span class="y">%s</span> %s</span><small>%s</small></a></li>'
                      % (rel(epath(e, lang), cur), e['year'], E(ev_title(e, lang)), t['proposal'] if e.get('draft') else E(plain(tr(e.get('venue'), lang))))
                      for e in reversed(EXS))
@@ -392,8 +400,8 @@ TABLE_SVG = '''<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
 def build_artists(lang):
     cur = P[lang]['artists']
     t = T[lang]
-    act = [m for m in MEMBERS if m.get('status') == 'active']
-    past = [m for m in MEMBERS if m.get('status') == 'past']
+    act = sorted([m for m in MEMBERS if m.get('status') in ('active', 'founder')], key=lambda m: (m.get('status') != 'founder', abc(m)))
+    past = sorted([m for m in MEMBERS if m.get('status') == 'past'], key=abc)
 
     def tile(m):
         ph = ('<img src="%s" alt="" loading="lazy">' % img(m['photo'], 't', cur)) if m.get('photo') else '<span class="pi">%s</span>' % E(initials(m, lang))
