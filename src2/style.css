@@ -213,3 +213,5 @@ html{scrollbar-color:var(--ink-2) var(--kraft-2)}
 @media (max-width:760px){.osm-attr{bottom:auto;top:180px;right:16px;font-size:9px}}
 .work .w-link,.lb .w-link{display:inline-block;margin-top:8px;font-weight:600;color:var(--mag);text-decoration:none;border-bottom:1px solid currentColor}
 .lb .w-link{color:var(--hot)}
+.people .abc-l{grid-column:1/-1;margin:14px 0 -6px;font-family:var(--serif);font-style:italic;font-size:30px;font-weight:400;color:var(--mag);border-bottom:1px solid rgba(29,18,22,.18);padding-bottom:4px}
+.people a b{font-weight:700}

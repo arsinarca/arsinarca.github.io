@@ -1,7 +1,6 @@
 # Μέλος της ομάδας. status: active | past · since/until: χρονιές · photo: διαδρομή στο uploads ή κενό
 slug: archontoula-athanasiou
 order: 20
-sort: Αθανασίου
 status: active
 circle: dionysopoulou
 since: 2020
@@ -13,7 +12,7 @@ page:
   el: μέλη/athanasiou-arxontoula/
   en: en/team-members/athanasiou-arxontoula-en/
 el:
-  name: Αθανασίου Αρχοντούλα
+  name: Αρχοντούλα Αθανασίου
   quote: ''
   bio: '<p>Γεννήθηκε το 1983 στην Αθήνα, τελείωσε την Σχολή Αξιωματικών Νοσηλευτικής το 2004, είναι κάτοχος 2 μεταπτυχιακών διπλωμάτων στην Εντατική Φροντίδα στην Νοσηλευτική (ΕΚΠΑ) και εργάζεται στο 401 Γενικό Στρατιωτικό Νοσοκομείο Αθηνών.</p>
 
@@ -22,7 +21,7 @@ el:
     <p>Είναι μέλος της ομάδας Art in a box από το 2020 και συμμετείχε στην έκθεση Art in a box στη γκαλερί Εος τον Νοεμβρη 2022 με το έργο Αρχέτυπο.</p>'
   pageTitle: Αθανασίου Αρχοντούλα - Έργα, Εκθέσεις & Συμμετοχές
 en:
-  name: Athanasiou Arxontoula
+  name: Archontoula Athanasiou
   quote: ''
   bio: <p>Born in 1983 in Athens, she graduated from the School of Nursing Officers in 2004, holds 2 postgraduate diplomas in Intensive Care Nursing (University of Athens) and works at the 401 General Military Hospital of Athens. She has been involved in Printmaking as an amateur since 2018 with the Galatsi municipality group, under the supervision of the painter- printmaker Elizabeth Dionysopoulos. She is a member of the Art in a box group since 2020 and participated in the Art in a box exhibition at the Eos gallery in November 2022 with the work Archetype.</p>
   pageTitle: Athanasiou Arxontoula - Projects, Exhibitions & Participations

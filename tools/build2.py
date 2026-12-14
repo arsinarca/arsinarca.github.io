@@ -199,12 +199,19 @@ def initials(m, lang):
     return B.initials(m[lang]['name'])
 
 
-def abc(m):
-    """Αλφαβητική σειρά κατά επώνυμο, χωρίς τόνους (πεδίο sort στο μέλος, αλλιώς η τελευταία λέξη)."""
+def surname(m, lang='el'):
+    """Το επώνυμο όπως εμφανίζεται στο όνομα (πεδία sort / sort_en, αλλιώς η τελευταία λέξη)."""
+    name = m[lang]['name']
+    k = m.get('sort' if lang == 'el' else 'sort_en')
+    return k if k and k in name else name.split()[-1]
+
+
+def abc(m, lang='el'):
+    """Αλφαβητική σειρά κατά επώνυμο, χωρίς τόνους."""
     import unicodedata
-    k = m.get('sort') or m['el']['name'].split()[-1]
+    k = m.get('sort' if lang == 'el' else 'sort_en') or m[lang]['name'].split()[-1]
     k = ''.join(c for c in unicodedata.normalize('NFD', k) if unicodedata.category(c) != 'Mn').upper()
-    return (k, m['el']['name'])
+    return (k, m[lang]['name'])
 
 
 def lnk(it, lang):
@@ -339,7 +346,7 @@ def build_home(lang):
     yrs = sorted({e['year'] for e in EXS}, reverse=True)   # οι νεότερες πρώτες: η λίστα μεγαλώνει προς τα κάτω χωρίς να κόβεται
     chips = ''.join('<div class="rt-year"><span class="y">%s</span><div>%s</div></div>' % (y, ''.join(chip(e) for e in EXS if e['year'] == y)) for y in yrs)
     arch_m = ''.join('<li><a href="%s">%s<small>%s</small></a></li>' % (rel(apath(m, lang), cur), E(m[lang]['name']), E(d['meta']))
-                     for m, d in sorted(zip(MEMBERS, data_m), key=lambda md: (md[0].get('status') == 'past', md[0].get('status') != 'founder', abc(md[0]))))
+                     for m, d in sorted(zip(MEMBERS, data_m), key=lambda md: (md[0].get('status') == 'past', abc(md[0], lang))))
     arch_e = ''.join('<li><a href="%s"><span><span class="y">%s</span> %s</span><small>%s</small></a></li>'
                      % (rel(epath(e, lang), cur), e['year'], E(ev_title(e, lang)), t['proposal'] if e.get('draft') else E(plain(tr(e.get('venue'), lang))))
                      for e in reversed(EXS))
@@ -400,14 +407,26 @@ TABLE_SVG = '''<svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
 def build_artists(lang):
     cur = P[lang]['artists']
     t = T[lang]
-    act = sorted([m for m in MEMBERS if m.get('status') in ('active', 'founder')], key=lambda m: (m.get('status') != 'founder', abc(m)))
-    past = sorted([m for m in MEMBERS if m.get('status') == 'past'], key=abc)
+    act = sorted([m for m in MEMBERS if m.get('status') in ('active', 'founder')], key=lambda m: abc(m, lang))
+    past = sorted([m for m in MEMBERS if m.get('status') == 'past'], key=lambda m: abc(m, lang))
 
     def tile(m):
         ph = ('<img src="%s" alt="" loading="lazy">' % img(m['photo'], 't', cur)) if m.get('photo') else '<span class="pi">%s</span>' % E(initials(m, lang))
-        return '<a href="%s">%s<span>%s</span></a>' % (rel(apath(m, lang), cur), ph, E(m[lang]['name']))
+        nm, sn = m[lang]['name'], surname(m, lang)
+        i = nm.rfind(sn)
+        label = E(nm[:i]) + '<b>%s</b>' % E(sn) + E(nm[i + len(sn):])   # το επώνυμο έντονο: φαίνεται ότι η σειρά είναι κατά επώνυμο
+        return '<a href="%s">%s<span>%s</span></a>' % (rel(apath(m, lang), cur), ph, label)
+
+    def grouped(ms):   # ένα γράμμα πάνω από κάθε ομάδα επωνύμων
+        out, last = [], None
+        for m in ms:
+            ch = abc(m, lang)[0][:1]
+            if ch != last:
+                out.append('<h3 class="abc-l">%s</h3>' % E(ch)); last = ch
+            out.append(tile(m))
+        return ''.join(out)
     body = f'''<div class="wrap"><section class="hero"><h1>{t['artists']}</h1><p class="lede">{E(t['lede'])}</p></section>
-<section class="block"><div class="people">{''.join(tile(m) for m in act)}</div></section>
+<section class="block"><div class="people">{grouped(act)}</div></section>
 {('<section class="block"><h2>%s</h2><div class="people">%s</div></section>' % (t['former'], ''.join(tile(m) for m in past))) if past else ''}</div>'''
     write(cur, page(lang, cur, t['artists'] + ' — Ars in Arca', body, 'artists', P[other(lang)]['artists'], scripts='<script src="%s" defer></script>' % rel('assets/pages.js', cur)))
 
