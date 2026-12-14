@@ -278,7 +278,7 @@ def page(lang, cur, title, body, active, other, night=False, extra_head='', scri
 <link href="https://fonts.googleapis.com/css2?family=Commissioner:FLAR,VOLM,wght@0..100,0..100,300..900&amp;family=JetBrains+Mono:wght@400;600&amp;family=Piazzolla:ital,wght@1,400;1,500&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel('assets/style.css', cur)}">
 <link rel="icon" href="{rel('favicon.ico', cur)}" sizes="any">
-<link rel="icon" type="image/png" href="{rel('assets/favicon-32.png', cur)}">
+<link rel="icon" type="image/svg+xml" href="{rel('assets/favicon.svg', cur)}">
 <link rel="apple-touch-icon" href="{rel('assets/apple-touch-icon.png', cur)}">
 {extra_head}
 </head>
@@ -614,7 +614,7 @@ def main():
     os.makedirs(os.path.join(OUT, 'assets', 'vendor', 'addons', 'controls'), exist_ok=True)
     for f in ('style.css', 'app.bundle.js', 'pages.js'):
         shutil.copy2(os.path.join(SRC2, f), os.path.join(OUT, 'assets', f))
-    for f in ('favicon-32.png', 'apple-touch-icon.png', 'icon-512.png'):
+    for f in ('favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icon-512.png'):
         shutil.copy2(os.path.join(SRC2, 'icons', f), os.path.join(OUT, 'assets', f))
     shutil.copy2(os.path.join(SRC2, 'icons', 'favicon.ico'), os.path.join(OUT, 'favicon.ico'))
     shutil.copy2(os.path.join(SRC2, 'vendor', 'three.module.min.js'), os.path.join(OUT, 'assets', 'vendor', 'three.module.min.js'))
